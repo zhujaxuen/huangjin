@@ -74,7 +74,7 @@ Seção `formas`: 5 jogos tipo `s` em `tools/gx.js` (bloco 4): `sq-3erros` (4 op
 ## Rodada: home/menus/idiomas/jogos novos
 - Guias removidos (POSTS filtra kind "guide"). Rodapé voltou a ter mapa compacto + links (Sobre, Privacidade, Sugerir, Novidades, Mapa do site); o menu lateral não tem mais esses links.
 - /jogos/ mostra 4 por seção + "Ver todos"; anúncios: horizontal entre seções e `.adrail` fixo à direita (≥1300px) em todas as páginas.
-- Jogos novos (tools/gx.js, seção 1b): `ct-<continente>` (países por continente, recortados) e `top-pop50/pib50/area30`. Quizzes novos `nat-*`, `mar-*`, `rel-*` (data/kq-new.txt) aparecem na seção Mundo e natureza.
+- Jogos novos (tools/gx.js, seção 1b): `ct-<continente>` (países por continente, recortados), `ct-caribe` (13 países-ilha; `META.ctx=1` desenha o continente em volta como fundo) e `top-pop50/pib50/area30`. Quizzes novos `nat-*`, `mar-*`, `rel-*` (data/kq-new.txt) aparecem na seção Mundo e natureza.
 - Flashcards: lib/themes.js agrupa HSK por tema; flash.js monta rodadas por tema (≤12), trava rodadas em sequência na 1ª vez (`<id>:cleared`).
 - Mapa de símbolos por idioma: páginas `lang:<id>:map` (lib/lang.js).
 - Mar escuro: --sea #3E6E8F.

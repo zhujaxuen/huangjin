@@ -20,13 +20,16 @@ FC.forEach(([slug,pt,en,dePt,deEn],c)=>{const rows=countries.filter(r=>r[2]===c)
   x0-=25;x1+=25;y0-=25;y1+=25;let w=x1-x0,h=y1-y0;const a=w/h;if(a<1.45){const nw=h*1.45;x0-=(nw-w)/2;w=nw}else if(a>2.2){const nh=w/2.2;y0-=(nh-h)/2;h=nh}
   x0=Math.max(0,Math.min(world.VB[2]-w,x0));y0=Math.max(0,Math.min(world.VB[3]-h,y0));return[Math.round(x0),Math.round(y0),Math.round(w),Math.round(h)]};
  const ml=n=>60*Math.max(1,Math.round(n*10/60));
- const wgame=(id,name,desc,rows,slug,o={})=>{const lm=ml(rows.length),meta={id,t:"p",name,ph:["Digite um país…","Type a country…"],lim:lm,reg:CONT,flatReg:o.flat?1:0,zoom:o.zoom?1:0};
+ const wgame=(id,name,desc,rows,slug,o={})=>{const lm=ml(rows.length),meta={id,t:"p",name,ph:["Digite um país…","Type a country…"],lim:lm,reg:CONT,flatReg:o.flat?1:0,zoom:o.zoom?1:0};if(o.ctx)meta.ctx=1;
   const VB=o.crop?bb(rows):world.VB;
   out(id,"const D="+JSON.stringify(rows.map(r=>r.slice(0,9)))+";const CTX="+JSON.stringify(wctx0)+";const VB="+JSON.stringify(VB)+";const META="+JSON.stringify(meta)+";");
   games.push({id,sec:"mundo",slug,name,n:rows.length,lim:lm,type:"p",feat:!!o.feat,cc:o.cc||"",desc})};
  const wctx0=world.D.map(r=>r[4]).join("");
  FC.forEach(([slug,pt,en,dePt,deEn],c)=>{const rows=world.D.filter(r=>r[2]===c);if(!rows.length)return;
   wgame("ct-"+slug,["Países "+dePt,"Countries "+deEn],["Digite os "+rows.length+" países "+dePt+" e veja o mapa ser preenchido.","Type the "+rows.length+" countries "+deEn+" and watch the map fill in."],rows,["paises-"+slug,"countries-"+slug],{crop:1,flat:1,zoom:1,cc:["za","us","br","jp","fr","au"][c],feat:c===4});});
+ // Caribe: os 13 países-ilha independentes (recorte só das ilhas, sem a América Central).
+ {const CB="cu jm ht do bs bb tt gd lc vc dm ag kn".split(" "),rows=CB.map(c=>world.D.find(r=>r[6]===c)).filter(Boolean);
+  wgame("ct-caribe",["Países do Caribe","Countries of the Caribbean"],["Digite os "+rows.length+" países-ilha do Caribe e veja o mapa ser preenchido.","Type the "+rows.length+" island countries of the Caribbean and watch the map fill in."],rows,["paises-caribe","countries-caribbean"],{crop:1,flat:1,zoom:1,ctx:1,cc:"jm"});}
  const HL=JSON.parse(fs.readFileSync(R("data/hl.json"),"utf8")),byCc=Object.fromEntries(world.D.map(r=>[r[6],r]));
  const rank=(k,n)=>HL.filter(h=>byCc[h[0]]&&h[k]>0).sort((a,b)=>b[k]-a[k]).slice(0,n).map(h=>byCc[h[0]]);
  wgame("top-pop50",["50 países mais populosos","50 most populous countries"],["Os 50 países com mais habitantes: encontre todos no mapa-múndi.","The 50 countries with the most people: find them all on the world map."],rank(4,50),["50-paises-mais-populosos","50-most-populous-countries"],{zoom:1});

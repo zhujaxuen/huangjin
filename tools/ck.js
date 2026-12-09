@@ -13,7 +13,7 @@ const mk=(id,sec,slug,name,n,type,cc,src,metaOver,pre)=>{const L=lim(n),nm=[name
  out.push({id:"ck-"+id,sec,slug:[slug[0]+"-clique",slug[1]+"-click"],name:nm,n,lim:L,type,feat:false,desc:DESC[type],cc:cc||"",ck:1,of:id})};
 // jogos genéricos
 G.filter(g=>g.type!=="s"&&!/rand/.test(g.id)).forEach(g=>{const src=fs.readFileSync(R("data/gx/"+g.id+".js"),"utf8"),a=src.indexOf("const META="),m=JSON.parse(src.slice(a+11,src.lastIndexOf(";")));
- mk(g.id,g.sec,g.slug,g.name,g.n,g.type,g.cc,src,{reg:m.reg,zoom:m.zoom,flatReg:m.flatReg},src.slice(0,a))});
+ mk(g.id,g.sec,g.slug,g.name,g.n,g.type,g.cc,src,Object.assign({reg:m.reg,zoom:m.zoom,flatReg:m.flatReg},m.ctx?{ctx:1}:{}),src.slice(0,a))});
 // jogos antigos
 const leg=[["world","shape","mundo",["paises-do-mundo","countries-of-the-world"],["Países do mundo","Countries of the world"],195,"p","",CONT,1],
  ["flags","flags","bandeiras",["bandeiras-do-mundo","world-flags"],["Bandeiras do mundo","World flags"],194,"f","",CONT,0],
