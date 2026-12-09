@@ -1,4 +1,6 @@
 {
+"World countries": "Países del mundo",
+"States and provinces": "Estados y provincias",
 "_rules": [
 [
 "^› (.+)$",

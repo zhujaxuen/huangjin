@@ -1,6 +1,6 @@
 // Maior ou menor: duas bandeiras, um valor escondido. Sequência até errar.
 (()=>{const en=/^(en|es)/.test(document.documentElement.lang),i=en?1:0,U=window.U||{},root=document.getElementById("hlroot");if(!root||typeof HL==="undefined")return;
-const base=typeof U.base==="string"?U.base:"/",loc=(document.documentElement.lang.slice(0,2)==="es"?"es-ES":en?"en-US":"pt-BR");
+const loc=(document.documentElement.lang.slice(0,2)==="es"?"es-ES":en?"en-US":"pt-BR");
 const nf=new Intl.NumberFormat(loc),cf=new Intl.NumberFormat(loc,{notation:"compact",maximumFractionDigits:1});
 const MET={area:{k:3,n:["Área","Area"],f:v=>nf.format(v)+" km²",q:["tem mais área que","have more area than"]},
  pop:{k:4,n:["População","Population"],f:v=>nf.format(v),q:["tem mais gente que","have more people than"]},
@@ -15,7 +15,7 @@ function tick(){const e=document.getElementById("hlt");if(e){const l=left();e.te
 const best=()=>{try{return +localStorage.getItem("hl:"+m)||0}catch(e){return 0}},setBest=v=>{try{localStorage.setItem("hl:"+m,String(v))}catch(e){}};
 const val=(r)=>r[MET[m].k],pool=()=>HL.filter(r=>val(r)>0);
 function pick(not){const p=pool();for(let n=0;n<80;n++){const r=p[Math.floor(Math.random()*p.length)];if(r===not||recent.includes(r[0]))continue;if(not){const a=val(r),b=val(not),q=a>b?a/b:b/a;if(q<1.04)continue}return r}return p[Math.floor(Math.random()*p.length)]}
-function card(r,show,side){const c=$("div","hlc "+side),im=$("img");im.src=base+"flags/"+r[0]+".svg";im.alt="";c.append(im,$("h3",null,r[1+i]),$("p","v",show?MET[m].f(val(r)):"?"));return c}
+function card(r,show,side){const c=$("div","hlc "+side),im=$("img");im.src="/flags/"+r[0]+".svg";im.alt="";c.append(im,$("h3",null,r[1+i]),$("p","v",show?MET[m].f(val(r)):"?"));return c}
 function render(over,ok){root.innerHTML="";
  const bar=$("div","hlbar");Object.keys(MET).forEach(k=>{const b=$("button",k===m?"on":"",MET[k].n[i]);b.type="button";b.onclick=()=>{if(k!==m){m=k;newGame()}};bar.appendChild(b)});root.appendChild(bar);
  const st=$("p","hlst");st.append(t("streak")+": ",$("b",null,String(streak)),"  ·  "+t("best")+": ",$("b",null,String(best())),"  ·  ",$("b","hlt","⏱ "+mmss(left())));st.lastChild.id="hlt";root.appendChild(st);
