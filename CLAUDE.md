@@ -9,7 +9,7 @@ Site estático de jogos de mapas e quizzes (PT + EN), gerado por Node. **Leia PL
 
 ## Mapa do projeto
 - `build.js` gera todas as páginas (PT/EN), sitemap, manifest, ícones. Textos de páginas e rótulos ainda moram aqui e em `lib/`.
-- `src/app.js` (motor dos jogos de mapa + quiz do usuário), `src/style.css`, `src/sections.html`: **são a fonte da verdade** (não são gerados).
+- `src/app.js` (rotas, barra lateral, tema, idioma, quizzes de conhecimento e "Crie seu Quiz"), `src/style.css`, `src/sections.html`: **são a fonte da verdade** (não são gerados). Os jogos ficam em `src/client/fill.js` e `shapeq.js`, montados dentro de `#sh`.
 - `src/client/*.js`: scripts por página (`shared.js` = desafios, selos e jogos de preencher, usado no navegador e no Node; `fill.js` = modo preencher o mapa; `badges.js`; `hl.js`; `side.js`; `common.js`).
 - `lib/`: `feat.js` (Maior ou menor, Desafios, Selos), `cnx.js` (textos China/Brasil/contato), `shell.js` (menu lateral), `smx.js` (mapa do site).
 - `data/`: dados prontos. `tools/`: geradores desses dados (só rode para refazê-los).
@@ -24,9 +24,9 @@ Site estático de jogos de mapas e quizzes (PT + EN), gerado por Node. **Leia PL
 - Responda ao usuário em português do Brasil, de forma curta, sem muitas perguntas; ele quer progresso incremental e usa poucos tokens.
 - Todo texto visível existe em PT e EN. Novo jogo = texto nos dois idiomas.
 - Elementos SVG: `element.hidden` NÃO funciona; use `setAttribute("hidden","")` / `removeAttribute("hidden")`.
-- Tipos de jogo (`KIND`): `shape`, `flag`, `cnp`, `cnc`, `brp`, `brc` (todos em modo preencher; o motor antigo de `app.js` e `PRESETS` viraram código morto, a remover). `p` = regiões pintadas, `c` = ponto de capital. Novos mapas regionais: gerar dados com um molde de `tools/br.js`, registrar em `FILL` (`shared.js`), em `build.js` (lista dos 4 kinds com `fill.js`), `U`, `SM`, textos em `lib/cnx.js` e em `TX` de `src/app.js` (cartão da home).
-- Selos e quizzes: edite `src/client/shared.js` (FILL, QUIZ, BADGES) e `data/kq.json`. Cada selo junta quizzes **diferentes** (nunca o mesmo quiz com escopo menor) e cada item mostra um botão "Jogar →" (função `iurl`). `PRESETS` é legado e não é mais usado nas páginas.
-- localStorage: `fill:<kind>` (recordes dos jogos de preencher), `KIND:scope:diff:len:T|N` (recordes legados), `kq:<id>` (quizzes de conhecimento), `hl:<métrica>`, `badges`, `bprog`, `stats`, `missed`, `quizzes`, `theme`, `ck`.
+- Tipos de jogo (`KIND`): `shape`, `flag`, `cnp`, `cnc`, `brp`, `brc` (todos em modo preencher; o motor antigo de perguntas e os `PRESETS` foram removidos em dez/2026). `p` = regiões pintadas, `c` = ponto de capital. Novos mapas regionais: gerar dados com um molde de `tools/br.js`, registrar em `FILL` (`shared.js`), em `build.js` (lista dos 4 kinds com `fill.js`), `U`, `SM`, textos em `lib/cnx.js` e em `HM`/`lib/gx.js` (cartão da home).
+- Selos e quizzes: edite `src/client/shared.js` (FILL, QUIZ, BADGES) e `data/kq.json`. Cada selo junta quizzes **diferentes** (nunca o mesmo quiz com escopo menor) e cada item mostra um botão "Jogar →" (função `iurl`).
+- localStorage: `fill:<kind>` (recordes dos jogos de preencher), `kq:<id>` (quizzes de conhecimento), `hl:<métrica>`, `badges`, `bprog`, `stats`, `gn` (nome e endereço de cada jogo jogado, para "Seus recordes" na barra lateral), `quizzes`, `theme`, `ck`.
 - Não há backend. Não adicione dependência de servidor sem combinar com o usuário.
 - Contato está desligado de propósito (sem e-mail/formulário) até haver o que lançar.
 - Taiwan fica fora dos jogos da China por enquanto. Não use fotos de pessoas nem material com direitos autorais.

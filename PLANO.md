@@ -29,6 +29,7 @@ Um site grande, **barato de manter, rápido e simples**, com **muitos jogos** de
 - **Progressão:** 13 selos (Rei Macaco, Mestre do mundo, Curupira, Rota 66, Rota da Seda, Condor dos Andes, Grande Safári, Grand Tour, Navegador Polinésio, Pirata do Caribe, Enciclopédia Ambulante, Constância, Olho clínico), XP/nível, sequência de dias, estatísticas pessoais por item.
 - **Aprender:** idiomas (mandarim com HSK 1–3, radicais e tons; japonês, coreano, árabe, russo: escrita, palavras, frases com áudio, mapa de símbolos), blog (2 posts), passaportes e vistos, atlas com uma página por país.
 - **Idiomas do site:** PT (raiz), EN (`/en/`), ES (`/es/`, gerado a partir do EN, tradução automática).
+- **Código:** motor antigo de perguntas removido (dez/2026); `app.js` cuida só de rotas, barra lateral, tema e quizzes.
 - **Infra no código:** espaços de anúncio prontos (`lib/ads.js`), comentários via Giscus (desligados), envio de quiz (desligado), aviso de cookies.
 
 ## 4. Decisões tomadas
@@ -40,14 +41,13 @@ Um site grande, **barato de manter, rápido e simples**, com **muitos jogos** de
 - Sem fotos de pessoas nem material com direitos autorais (passaportes usam capas geradas por código).
 
 ## 5. Pendências (próximas rodadas)
-1. **Remover o motor antigo** de `src/app.js` (perguntas e respostas, `PRESETS`, `startPreset`, `FEAT.menu`, `?free=1`, textos `TX.*P/C/BP/BC`) e os textos de SEO que ainda falam de filtros e níveis.
-2. **Espanhol:** 1.323 textos caem para o inglês (`data/es-missing.json`), principalmente quizzes e idiomas novos. Revisão por falante nativo; slugs em espanhol.
-3. **Mais jogos:** bandeiras dos estados do Brasil (falta fonte de SVGs livres), capitais dos estados (EUA, Austrália, Canadá, México, Argentina…), "20 mais populosas" por continente, maiores cidades da China e do Brasil (`ne_10m_populated_places`), países com muitas unidades (França, Itália, Reino Unido: usar regiões).
-4. **Mais quizzes de conhecimento**, sobretudo Brasil e China (meta ~5 por tema, 10–20 perguntas), com fonte em `data/kq.json`.
-5. **Uma página por quiz** (`/quizzes/<slug>/`, PT/EN/ES) com texto de apoio para SEO; hoje abrem em `/quiz/?play=k:<id>`.
-6. **Crie seu Quiz:** quizzes de mapa (clicar), bandeira → nome, endpoint de envio.
-7. **Blog:** mais posts com texto próprio (importante para o AdSense).
-8. **`fill.js`:** dica opcional (primeira letra), mostrar nome ao clicar depois de desistir, ajuste para telas pequenas, acessibilidade do campo.
+1. **Espanhol:** 1.323 textos caem para o inglês (`data/es-missing.json`), principalmente quizzes e idiomas novos. Revisão por falante nativo; slugs em espanhol.
+2. **Mais jogos:** bandeiras dos estados do Brasil (falta fonte de SVGs livres), capitais dos estados (EUA, Austrália, Canadá, México, Argentina…), "20 mais populosas" por continente, maiores cidades da China e do Brasil (`ne_10m_populated_places`), países com muitas unidades (França, Itália, Reino Unido: usar regiões).
+3. **Mais quizzes de conhecimento**, sobretudo Brasil e China (meta ~5 por tema, 10–20 perguntas), com fonte em `data/kq.json`.
+4. **Uma página por quiz** (`/quizzes/<slug>/`, PT/EN/ES) com texto de apoio para SEO; hoje abrem em `/quiz/?play=k:<id>`.
+5. **Crie seu Quiz:** quizzes de mapa (clicar), bandeira → nome, endpoint de envio.
+6. **Blog:** mais posts com texto próprio (importante para o AdSense).
+7. **`fill.js`:** dica opcional (primeira letra), mostrar nome ao clicar depois de desistir, ajuste para telas pequenas, acessibilidade do campo.
 
 ## 6. Ideias guardadas
 - Modo duelo local (2 jogadores no mesmo aparelho).

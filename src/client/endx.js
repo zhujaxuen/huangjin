@@ -20,6 +20,7 @@ function adSlot(){const a=el("div","ad ad-h");a.setAttribute("role","complementa
 window.MVEND={end(box,gid,s,n,sec,name,items){if(!box||box.querySelector(".endx"))return;
  const h=load(gid).filter(x=>x&&typeof x.s==="number");const prev=h.slice();h.push({s:s,n:n||0,t:sec||0,d:Date.now()});while(h.length>40)h.shift();try{localStorage.setItem("hist:"+gid,JSON.stringify(h))}catch(e){}
  try{localStorage.setItem("last",JSON.stringify({u:location.pathname,n:name||document.title}))}catch(e){}
+ try{const N=JSON.parse(localStorage.getItem("gn")||"{}");N[gid]={n:name||document.title,u:location.pathname};localStorage.setItem("gn",JSON.stringify(N))}catch(e){}if(typeof side==="function")try{side()}catch(e){}
  const pct=x=>x.n?x.s/x.n:0,mx=Math.max.apply(null,h.map(x=>x.s))||1;
  const w=el("section","endx");w.appendChild(el("h3","",t("st")));
  const g=el("div","stg"),box1=(k,v)=>{const d=el("div","stb");d.appendChild(el("b","",v));d.appendChild(el("span","",t(k)));g.appendChild(d)};

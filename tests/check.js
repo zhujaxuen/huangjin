@@ -28,10 +28,12 @@ ok(html.length+" páginas e "+links+" links internos checados");
 const sm=fs.readFileSync(path.join(ROOT,"sitemap.xml"),"utf8");let n=0;for(const m of sm.matchAll(/<loc>https?:\/\/[^\/<]+([^<]*)<\/loc>/g)){n++;if(!exists(m[1]))bad("sitemap: "+m[1]+" não existe")}
 n===html.length?ok("sitemap cobre as "+n+" páginas"):bad("sitemap tem "+n+" URLs, mas há "+html.length+" páginas");
 // 5 dados e desafios
-const S=require("../src/client/shared.js"),ids=S.PRESETS.map(p=>p.id);
-new Set(ids).size===ids.length?ok(ids.length+" desafios com ids únicos"):bad("ids de desafio repetidos");
-for(const b of S.BADGES)for(const it of b.items)for(const id of it.pre||[])if(!ids.includes(id))bad("selo "+b.id+" usa desafio inexistente "+id);
-for(const f of html){const h=fs.readFileSync(f,"utf8");for(const m of h.matchAll(/\?q=([a-z0-9-]+)/g))if(!ids.includes(m[1]))bad(rel(f)+": ?q="+m[1]+" não existe")}
+const S=require("../src/client/shared.js");
+for(const f of html){const h=fs.readFileSync(f,"utf8");if(/[?&]q=[a-z0-9-]+"/.test(h)||/id="(menu|game|end)"/.test(h))bad(rel(f)+": resto do motor antigo (?q= ou painel #menu/#game/#end)")}
+for(const b of S.BADGES)for(const it of b.items){if(!(it.fill||it.kq||it.hl||it.days))bad("selo "+b.id+" tem item de tipo desconhecido");if(it.fill&&!S.FILL.some(z=>z.g===it.fill))bad("selo "+b.id+" usa jogo inexistente "+it.fill)}
+{const U=new Function(fs.readFileSync(path.join(ROOT,"index.html"),"utf8").match(/window\.U=(\{[^}]*\})/)[1].replace(/^/,"return "))();
+ for(const b of S.BADGES)for(const it of b.items)if(!S.iurl(it,U))bad("selo "+b.id+": botão Jogar sem endereço ("+JSON.stringify(it)+")")}
+ok(S.BADGES.length+" selos com itens válidos");
 const KQ=JSON.parse(fs.readFileSync(path.join(__dirname,"..","data","kq.json"),"utf8"));
 for(const z of S.QUIZ){const qs=KQ[z.id];if(!qs){bad("quiz sem perguntas: "+z.id);continue}
   qs.forEach((q,k)=>{if(!(q.o.length>=2&&q.o.length<=4&&q.c>=0&&q.c<q.o.length))bad("quiz "+z.id+" pergunta "+(k+1)+" inválida")})}

@@ -13,13 +13,12 @@ const all=D.map(d=>({pt:d[0],en:d[5],name:i?d[5]:d[0],keys:[d[0],d[5]].concat(d[
 const DEUS=new Set(M.deus||[]);
 const LIM=M.lim,CH=M.m==="c",LV=M.lives||3;
 const pool=()=>{if(CH)return shuf(all);const p=M.pool==="deus"?all.filter(r=>DEUS.has(r.cc)):all.filter(r=>r.diff===M.pool&&!DEUS.has(r.cc));return shuf(p).slice(0,M.n)};
-["menu","game","end"].forEach(x=>{const e=$(x);if(e)e.hidden=true});
 const sec=document.createElement("section");sec.id="fill";sec.className="sqgame";
 sec.innerHTML='<div class="top"><a class="link" id="fback"></a><div class="rec"><span id="fbl"></span> <b id="fbest">–</b></div></div><h1 id="ftitle"></h1>'+
  '<div class="fbar"><span class="fcount"><b id="fn">0</b>/<span id="ft"></span></span>'+(CH?'<span class="sqlv" id="sqlv"></span>':'')+'<span class="ftime" id="ftime"></span>'+(CH?'':'<button class="sm" id="fskip" type="button"></button>')+'<button class="sm" id="fgive" type="button"></button></div>'+
  '<p class="fhint" id="fhint"></p><div class="sqbox" id="sqbox"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path id="sqp"/></svg></div>'+
  (CH?'<div class="sqopts" id="sqopts"></div>':'<div class="fbar"><input id="fin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></div>')+'<div class="fend" id="fend" hidden></div>';
-const first=$("menu")||document.querySelector("main section");first.parentNode.insertBefore(sec,first);
+const host=$("sh");if(host)host.prepend(sec);else document.querySelector("main").prepend(sec);
 $("fback").href=U.home||"/";$("fback").textContent=s("back");$("ftitle").textContent=M.name[i];$("fgive").textContent=s("give");$("fbl").textContent=s("best")+":";$("fhint").textContent=s(CH?"hintC":"hintT");
 if(!CH){$("fin").placeholder=M.ph[i];$("fskip").textContent=s("skip")}
 document.title=M.name[i]+" — "+(document.title.split("—").pop()||"").trim();

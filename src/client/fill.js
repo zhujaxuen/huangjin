@@ -22,12 +22,11 @@ const RK=()=>"fill:"+GID+(blank?":v":"");
 const SRC=M&&M.rand?D.slice().sort(()=>Math.random()-.5).slice(0,M.rand):D;
 const rows=SRC.map((d,n)=>({n:n,pt:d[0],en:d[5]||d[0],name:i?d[5]:d[0],keys:(()=>{const a=[d[0],d[5]].concat(d[1]||[]),k=a.map(key).filter(Boolean);a.map(keyS).forEach(x=>{if(x.length>=4&&!k.includes(x))k.push(x)});return k.filter(x=>x.length>=3||x==="uk")})(),reg:d[2],xy:d[7],small:!!d[8],d:d[4],cc:d[6],alt:d[9],info:d[10]}));
 // UI
-["menu","game","end"].forEach(x=>{const e=$(x);if(e)e.hidden=true});
 const sec=document.createElement("section");sec.id="fill";
 sec.innerHTML='<div class="top"><a class="link" id="fback"></a><div class="rec"><span id="fbl"></span> <b id="fbest">–</b></div></div><h1 id="ftitle"></h1>'+
  '<div class="fbar"><input id="fin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="fcount"><b id="fn">0</b>/<span id="ft"></span></span><span class="ftime" id="ftime"></span><button class="sm" id="fgive" type="button"></button><button class="sm" id="fagain" type="button" hidden></button></div>'+
  '<div class="fmodes" id="fmodes" hidden><button type="button" id="fm0"></button><button type="button" id="fm1"></button></div><p class="fhint" id="fhint"></p><div class="fillwrap"><div class="map" id="fmap"><svg viewBox="'+W.join(' ')+'" aria-hidden="true"></svg></div><div id="flist"></div></div><div class="fend" id="fend" hidden></div>';
-const first=$("menu")||document.querySelector("main section");first.parentNode.insertBefore(sec,first);
+const host=$("sh");if(host)host.prepend(sec);else document.querySelector("main").prepend(sec);
 $("fback").href=U.home||"/";$("fback").textContent=s("back");$("ftitle").textContent=T[GID][i];$("fin").placeholder=PH[GID][i];$("fgive").textContent=s("give");$("fagain").textContent=s("again");$("fm0").textContent=S.mo[i][0];$("fm1").textContent=S.mo[i][1];$("fbl").textContent=s("best")+":";$("ft").textContent=rows.length;$("fhint").textContent=s(CK?(isF?"ckf":"ckh"):"hint");
 if(CK){$("fin").hidden=true;const pr=document.createElement("b");pr.id="fpr";pr.className="fprompt";$("fin").parentNode.insertBefore(pr,$("fin"))}
 document.title=T[GID][i]+" — "+(document.title.split("—").pop()||"").trim();
