@@ -244,3 +244,7 @@ main:has(.hm),main:has(#dpage){max-width:1240px}
 .thw:has(.th3){width:66px;height:52px}.th3{position:relative;width:66px;height:52px;display:block}
 .th3 img{position:absolute;width:40px;height:30px;object-fit:cover;border:2px solid var(--line);border-radius:4px;box-shadow:2px 2px 0 var(--line);background:var(--panel)}
 .th3 img:nth-child(1){left:0;top:0}.th3 img:nth-child(2){left:12px;top:11px}.th3 img:nth-child(3){left:24px;top:22px}
+/* home: três bandeiras sorteadas a cada visita nos jogos de continente */
+.th.fl3{background:none;border:0;overflow:visible;display:block}
+.th.fl3 img{position:absolute;width:44px;height:32px;object-fit:cover;border:2px solid var(--line);border-radius:4px;box-shadow:2px 2px 0 var(--line);background:var(--panel)}
+.th.fl3 img:nth-child(1){left:0;top:2px}.th.fl3 img:nth-child(2){left:10px;top:16px}.th.fl3 img:nth-child(3){left:20px;top:30px}

@@ -1,6 +1,14 @@
 {
 "World countries": "Países del mundo",
 "States and provinces": "Estados y provincias",
+"World": "Mundo",
+"The world map, countries by continent and rankings.": "El mapamundi, los países por continente y rankings.",
+"Questions on history, geography, nature, languages and world cultures.": "Preguntas de historia, geografía, naturaleza, idiomas y culturas del mundo.",
+"World — geography games | Meridian": "Mundo — juegos de geografía | Meridiano",
+"Quizzes — geography games | Meridian": "Quizzes — juegos de geografía | Meridiano",
+"All: World": "Todos: Mundo",
+"All: Quizzes": "Todos: Quizzes",
+"Build your own quiz, test it here and send it to the site.": "Crea tu propio quiz, pruébalo aquí y envíalo al sitio.",
 "_rules": [
 [
 "^› (.+)$",

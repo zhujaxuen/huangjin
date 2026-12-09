@@ -19,7 +19,7 @@ function route(){
 }
 document.querySelectorAll("#lang button").forEach(b=>b.onclick=()=>{const l=document.querySelector('link[hreflang="'+b.dataset.l+'"]');if(l)location.href=l.href});
 const Q={name:["Crie seu Quiz","Make a Quiz"],desc:["Crie um quiz para outras pessoas jogarem. Nós revisamos antes de publicar.","Create a quiz for others to play. We review it before publishing."],
-sub:["Quizzes do site: jogue à vontade.","Site quizzes: play away."],
+sub:["Monte o seu próprio quiz, teste aqui e envie para o site.","Build your own quiz, test it here and send it to the site."],
 qs:["perguntas","questions"],play:["Jogar","Play"],h2a:["Quizzes do site","Site quizzes"],h2b:["Crie o seu","Create yours"],how:["1) Monte as perguntas (múltipla escolha ou resposta digitada). 2) Teste aqui mesmo. 3) Envie para avaliação: se estiver bom, entra no site para todo mundo jogar. Rascunhos ficam só neste navegador.","1) Write questions (multiple choice or typed answer). 2) Test it here. 3) Send it for review: if it’s good, it goes on the site for everyone. Drafts stay in this browser only."],send:["Enviar para avaliação","Send for review"],sent:["Enviado ✔","Sent ✔"],nosend:["O envio ainda não está ativo neste site.","Submitting isn’t enabled on this site yet."],sending:["Enviando…","Sending…"],senderr:["Não deu para enviar. Tente de novo.","Couldn’t send. Try again."],sentok:["Enviado! Vamos avaliar.","Sent! We’ll review it."],typed:["Resposta digitada","Typed answer"],mc:["Múltipla escolha","Multiple choice"],aph:["Respostas aceitas (separe por ;)","Accepted answers (separate with ;)"],tph2:["Digite a resposta","Type the answer"],chk:["Responder","Answer"],edit:["Editar","Edit"],del:["Excluir","Delete"],
 new:["+ Criar quiz","+ Create quiz"],
 hub:["← Jogos","← Games"],quit:["← Quizzes","← Quizzes"],eh:["Novo quiz","New quiz"],tph:["Título do quiz","Quiz title"],qph:["Pergunta","Question"],oph:["Opção","Option"],
@@ -51,8 +51,7 @@ function item(z,box,mine){
   box.appendChild(d);
 }
 function hub(){
-  $("qlist").innerHTML="";$("qmine").innerHTML="";
-  [...KZ,sample()].forEach(z=>item(z,$("qlist"),false));
+  $("qmine").innerHTML="";
   QS.forEach(z=>item(z,$("qmine"),true));
 }
 async function qsend(z){
@@ -147,7 +146,7 @@ function qfinish(){
 }
 function qapply(){
   $("qh1").textContent=q("name");$("qsub").textContent=q("sub");$("qhome").textContent=q("hub");$("qnew").textContent=q("new");
-  $("qh2a").textContent=q("h2a");$("qh2b").textContent=q("h2b");$("qhow").textContent=q("how");
+  $("qh2b").textContent=q("h2b");$("qhow").textContent=q("how");
   $("eh1").textContent=q("eh");$("etitle").placeholder=q("tph");$("eadd").textContent=q("add");$("esave").textContent=q("save");$("ecancel").textContent=q("cancel");
   $("qquit").textContent=q("quit");$("qagain").textContent=q("again");$("qback").textContent=q("back");
   if(!$("qhub").hidden)hub();
