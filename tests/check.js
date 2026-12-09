@@ -14,7 +14,9 @@ for(const[f,max]of Object.entries(LIMITS.gz)){const n=zlib.gzipSync(fs.readFileS
 for(const f of files.filter(f=>/assets\/.*\.js$/.test(f)))try{new vm.Script(fs.readFileSync(f,"utf8"),{filename:rel(f)})}catch(e){bad("sintaxe "+rel(f)+": "+e.message)}
 ok("sintaxe dos scripts verificada");
 // 3 páginas
-const html=files.filter(f=>f.endsWith(".html")),exists=u=>{u=u.split("#")[0].split("?")[0];if(!u)return true;if(u.endsWith("/"))u+="index.html";return set.has(u.replace(/^\//,""))};
+// SITE_URL pode ter subcaminho (ex.: GitHub Pages em /huangjin): as URLs absolutas do sitemap e do hreflang vêm com ele.
+const PFX=(()=>{try{return new URL(process.env.SITE_URL||"http://x").pathname.replace(/\/$/,"")}catch(e){return ""}})();
+const html=files.filter(f=>f.endsWith(".html")),exists=u=>{u=u.split("#")[0].split("?")[0];if(PFX&&u.startsWith(PFX+"/"))u=u.slice(PFX.length);if(!u)return true;if(u.endsWith("/"))u+="index.html";return set.has(u.replace(/^\//,""))};
 let links=0;const alt={};
 for(const f of html){const h=fs.readFileSync(f,"utf8"),r=rel(f);
   if(!/<title>[^<]{5,}<\/title>/.test(h))bad(r+": sem <title>");
