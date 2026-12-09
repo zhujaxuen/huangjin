@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><rect width="1000" height="1000" rx="200" fill="#2A1F18"/><defs><radialGradient id="ig" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#FBE6A2"/><stop offset=".45" stop-color="#E2AE45"/><stop offset="1" stop-color="#9A6418"/></radialGradient>
+<clipPath id="ic"><circle cx="500" cy="500" r="330"/></clipPath></defs>
+<circle cx="500" cy="500" r="330" fill="url(#ig)"/>
+<g clip-path="url(#ic)" fill="none" stroke="#5E3B0C" stroke-opacity=".55" stroke-width="15.4">
+<ellipse cx="500" cy="500" rx="118.8" ry="330"/><ellipse cx="500" cy="500" rx="244.2" ry="330"/><line x1="500" y1="170" x2="500" y2="830"/>
+<line x1="170" y1="500" x2="830" y2="500"/><path d="M170 335Q500 374.6 830 335M170 665Q500 704.6 830 665"/></g>
+<path d="M295.4 328.4A270.59999999999997 270.59999999999997 0 0 1 516.5 216.2" fill="none" stroke="#FFF6D6" stroke-opacity=".7" stroke-width="24.2" stroke-linecap="round"/>
+<circle cx="500" cy="500" r="330" fill="none" stroke="#5E3B0C" stroke-width="17.6"/></svg>

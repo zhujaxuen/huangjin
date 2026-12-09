@@ -229,7 +229,8 @@ main:has(.hm),main:has(#dpage){max-width:1240px}
 #qch input.ok{border-color:#3a7d44}#qch input.bad{border-color:#b3412f}
 .flinks{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin:26px 0 0;font:500 13px var(--mono)}.flinks a{color:var(--mute)}
 .adrail{display:none}
-@media (min-width:1300px){.adrail{display:grid;position:fixed;right:14px;top:90px;width:160px;min-height:600px;z-index:5}}
+/* anúncio lateral fixo: em telas largas ganha uma coluna própria, para não cobrir o conteúdo */
+@media (min-width:1300px){.adrail{display:grid;position:fixed;right:14px;top:90px;width:160px;min-height:600px;z-index:5}.app:has(.adrail){grid-template-columns:284px minmax(0,1fr) 188px}}
 .gxpage .more{margin:6px 0 22px;font-weight:700}.gxpage .more a{color:var(--acc)}
 .rchip.lock{opacity:.45;cursor:not-allowed}
 .symg{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:10px 0 18px}.syc{border:2px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;background:var(--panel);display:grid;gap:2px;min-width:0}.syc b{font:700 1.7rem/1.1 "Noto Sans CJK SC","Noto Sans SC","PingFang SC","Microsoft YaHei","Noto Sans Arabic","Noto Sans KR",var(--serif),sans-serif}.syc span{font:600 .8rem var(--mono);color:var(--acc);overflow-wrap:anywhere}.syc em{font-style:normal;font-size:.74rem;color:var(--mute);overflow-wrap:anywhere}.gxpage.wide{max-width:none}

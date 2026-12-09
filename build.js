@@ -1,7 +1,7 @@
 const fs=require("fs"),path=require("path"),sharp=require("sharp");
 const GXL=require("./lib/gx.js"),LRN=require("./lib/learn.js"),ADSX=require("./lib/ads.js");let GXDYN=null;
 const SITE=(process.env.SITE_URL||"https://SEU-DOMINIO.com").replace(/\/$/,""),ADS=process.env.ADSENSE||"",MAIL=process.env.CONTACT_EMAIL||"contato@SEU-DOMINIO.com";
-const OUT=process.env.OUT||path.join(__dirname,"site");fs.rmSync(OUT,{recursive:true,force:true});
+const OUT=process.env.OUT||path.join(__dirname,"site");fs.rmSync(OUT,{recursive:true,force:true,maxRetries:10,retryDelay:300});
 const rd=f=>fs.readFileSync(path.join(__dirname,f),"utf8"),D=JSON.parse(rd("data/data2.json")),M=JSON.parse(rd("data/meta.json"));
 const w=(p,c)=>{const f=path.join(OUT,p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,c)};
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
@@ -30,8 +30,8 @@ en:{brand:"Meridian",play:"Play",home:"Games",all:"All games",daily:"Game of the
 const shell=require("./lib/shell.js")(LB,U);
 const head=o=>`<!DOCTYPE html><html lang="${o.l==="en"?"en":"pt-BR"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${esc(o.title)}</title><meta name="description" content="${esc(o.desc)}"><link rel="canonical" href="${SITE}${o.url}">
 <link rel="alternate" hreflang="pt" href="${SITE}${o.alt.pt}"><link rel="alternate" hreflang="en" href="${SITE}${o.alt.en}"><link rel="alternate" hreflang="es" href="${SITE}${o.alt.en.replace(/^\/en\//,"/es/")}"><link rel="alternate" hreflang="x-default" href="${SITE}${o.alt.pt}">
-<meta property="og:type" content="website"><meta property="og:title" content="${esc(o.title)}"><meta property="og:description" content="${esc(o.desc)}"><meta property="og:url" content="${SITE}${o.url}"><meta property="og:image" content="${SITE}/og.png"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#2A1F18"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-192.png">
+<meta property="og:type" content="website"><meta property="og:title" content="${esc(o.title)}"><meta property="og:description" content="${esc(o.desc)}"><meta property="og:url" content="${SITE}${o.url}"><meta property="og:image" content="${SITE}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${o.l==="en"?"Meridian: map games and quizzes":"Meridiano: jogos de mapas e quizzes"}"><meta property="og:site_name" content="Meridiano"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2A1F18"><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=IBM+Plex+Mono:wght@500&display=swap"><link rel="stylesheet" href="/assets/style.css">${ADS?`<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS}" crossorigin="anonymous"></script>`:""}
 <script>(function(){try{var h=localStorage.getItem("theme");if(h)document.documentElement.dataset.theme=h}catch(e){}})();window.U=${JSON.stringify(o.u)}</script></head>`;
 const DYN='</main></div><script src="/assets/data.js"></script><script src="/assets/shared.js"></script><script src="/assets/app.js"></script><script src="/assets/side.js"></script><script src="/assets/badges.js"></script><script src="/assets/consent.js"></script><script src="/assets/common.js"></script>',LITE='</main></div><script src="/assets/lite.js"></script><script src="/assets/side.js"></script><script src="/assets/badges.js"></script><script src="/assets/consent.js"></script><script src="/assets/common.js"></script>';
@@ -91,9 +91,8 @@ require("./lib/es-site.js")(OUT,SITE);
 w("robots.txt",`User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 if(ADS)w("ads.txt",`google.com, ${ADS.replace(/^ca-/,"")}, DIRECT, f08c47fec0942fa0\n`);
 
-const br=D.find(d=>d[6]==="br")[4];
-const ico=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><rect width="1000" height="1000" rx="180" fill="#2F3B2B"/><path d="${br}" fill="#E6D4A8" stroke="#E6D4A8" stroke-width="8" stroke-linejoin="round" transform="translate(130 130) scale(.74)"/></svg>`;
-w("icon.svg",ico);
-const og=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#2A1F18"/><rect x="40" y="40" width="1120" height="550" fill="none" stroke="#EBDDC0" stroke-width="4"/><rect x="760" y="90" width="340" height="450" fill="#2F3B2B" stroke="#EBDDC0" stroke-width="4"/><path d="${br}" fill="#E6D4A8" stroke="#E6D4A8" stroke-width="8" transform="translate(790 150) scale(.28)"/><text x="100" y="300" font-family="Georgia, serif" font-weight="bold" font-size="104" fill="#EBDDC0">Meridiano</text><text x="104" y="380" font-family="Georgia, serif" font-size="46" fill="#D9A441">Jogos de mapas e quizzes</text><text x="104" y="440" font-family="Georgia, serif" font-size="32" fill="#A69679">Map games and quizzes</text></svg>`;
-(async()=>{for(const n of[192,512])await sharp(Buffer.from(ico)).resize(n,n).png().toFile(path.join(OUT,`icon-${n}.png`));await sharp(Buffer.from(og)).png().toFile(path.join(OUT,"og.png"));
+// Ícone e prévia de link vêm de src/brand/ (gerados por tools/brand.js).
+const ico=rd("src/brand/icon.svg");
+w("icon.svg",ico);fs.copyFileSync(path.join(__dirname,"src/brand/og.png"),path.join(OUT,"og.png"));
+(async()=>{for(const n of[192,512])await sharp(Buffer.from(ico)).resize(n,n).png().toFile(path.join(OUT,`icon-${n}.png`));
 console.log("paginas:",sitemap.length)})();
