@@ -14,13 +14,16 @@ const s=k=>S[k][i],fmt=x=>Math.floor(x/60)+":"+String(x%60).padStart(2,"0");
 const keyS=x=>String(x).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/\b(de|del|la|las|el|los|le|les|da|do|das|dos|di|the|of)\b/g," ").replace(/[^a-z0-9]+/g,"");
 const key=x=>String(x).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"");
 const osa=(a,b)=>{const n=a.length,m=b.length,d=[];for(let i=0;i<=n;i++){d[i]=[i];for(let j=1;j<=m;j++)d[i][j]=i?0:j}for(let i=1;i<=n;i++)for(let j=1;j<=m;j++){let c=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c=Math.min(c,d[i-2][j-2]+1);d[i][j]=c}return d[n][m]};
-const fuzzy=(v,cs)=>{let b=null,bd=9,tie=false;cs.forEach(r=>{let m=9;r.keys.forEach(k=>{const al=k.length>=10?2:k.length>=5?1:0;if(al&&Math.abs(k.length-v.length)<=al){const x=osa(v,k);if(x<=al&&x<m)m=x}});if(m<bd){bd=m;b=r;tie=false}else if(m===bd&&m<9)tie=true});return tie?null:b};
+// Nome cortado não vale: apelido que é só o começo do nome oficial ("Saudi", "Trinidad", "Bosnia") sai da lista.
+const ksp=x=>String(x||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim(),CUTOK=["vatican","macedonia"];
+const cut=(x,d)=>{const a=ksp(x);return !CUTOK.includes(a)&&[d[0],d[5]].some(m=>ksp(m).startsWith(a+" "))};
+const fuzzy=(v,cs)=>{let b=null,bd=9,tie=false;cs.forEach(r=>{let m=9;r.keys.forEach(k=>{const al=k.length>=10?2:k.length>=5?1:0;if(al&&Math.abs(k.length-v.length)<=al&&!k.startsWith(v)){const x=osa(v,k);if(x<=al&&x<m)m=x}});if(m<bd){bd=m;b=r;tie=false}else if(m===bd&&m<9)tie=true});return tie?null:b};
 const col=r=>{const h=[330,38,95,170,215,280,195][r%7];return "hsl("+h+" 48% 56%)"};
 const CK=!!(M&&M.ck);
 const HASMODE=!CK&&!isF&&!isM;let blank=false;if(HASMODE)try{blank=localStorage.getItem("fmode:"+GID)==="1"}catch(e){}
 const RK=()=>"fill:"+GID+(blank?":v":"");
 const SRC=M&&M.rand?D.slice().sort(()=>Math.random()-.5).slice(0,M.rand):D;
-const rows=SRC.map((d,n)=>({n:n,pt:d[0],en:d[5]||d[0],name:i?d[5]:d[0],keys:(()=>{const a=[d[0],d[5]].concat(d[1]||[]),k=a.map(key).filter(Boolean);a.map(keyS).forEach(x=>{if(x.length>=4&&!k.includes(x))k.push(x)});return k.filter(x=>x.length>=3||x==="uk")})(),reg:d[2],xy:d[7],small:!!d[8],d:d[4],cc:d[6],alt:d[9],info:d[10]}));
+const rows=SRC.map((d,n)=>({n:n,pt:d[0],en:d[5]||d[0],name:i?d[5]:d[0],keys:(()=>{const a=[d[0],d[5]].concat((d[1]||[]).filter(x=>!cut(x,d))),k=a.map(key).filter(Boolean);a.map(keyS).forEach(x=>{if(x.length>=4&&!k.includes(x))k.push(x)});return k.filter(x=>x.length>=3||x==="uk")})(),reg:d[2],xy:d[7],small:!!d[8],d:d[4],cc:d[6],alt:d[9],info:d[10]}));
 // UI
 const sec=document.createElement("section");sec.id="fill";
 sec.innerHTML='<div class="top"><a class="link" id="fback"></a><div class="rec"><span id="fbl"></span> <b id="fbest">–</b></div></div><h1 id="ftitle"></h1>'+
