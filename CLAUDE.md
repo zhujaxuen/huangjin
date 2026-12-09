@@ -6,6 +6,7 @@ Site estático de jogos de mapas e quizzes (PT + EN), gerado por Node. **Leia PL
 - `npm install` (uma vez) · `npm run build` (gera `site/`) · `npm test` (build + `tests/check.js`)
 - Teste de navegador (opcional): `python3 -m http.server 8099 -d site` e, em outro terminal, `python3 tests/e2e.py` (precisa de `pip install playwright && playwright install chromium`)
 - Rode `npm test` antes de dizer que terminou qualquer mudança.
+- **Varredura de navegador:** `npm run sweep` (depois do build) abre todas as páginas do menu/jogos num Chrome, falha com erro de JavaScript, confere que palavra errada não conta e nome certo conta nos 75 jogos de digitar, que os de clicar mostram o nome e que os 43 quizzes abrem. Roda também no GitHub a cada envio, antes de publicar (~1 min). Rode depois de mexer em `fill.js`, `shapeq.js`, `app.js` ou dados de jogos.
 - **Prévia pública:** https://zhujaxuen.github.io/huangjin/ (GitHub Pages). `.github/workflows/pages.yml` roda `npm test` com `SITE_URL` do Pages e depois `node tools/base.js /huangjin`, que prefixa os endereços absolutos e marca as páginas como `noindex`. Endereço novo no código continua absoluto (`/assets/...`); o `base.js` só reconhece caminhos que começam por uma pasta/arquivo do primeiro nível de `site/` logo depois de aspas, crase, `(` ou `=`.
 
 ## Mapa do projeto

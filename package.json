@@ -4,7 +4,8 @@
   "scripts": {
     "build": "node build.js",
     "test": "node build.js && node tests/check.js",
-    "preview": "node tools/preview.js"
+    "preview": "node tools/preview.js",
+    "sweep": "node tests/sweep.js"
   },
   "dependencies": {
     "flag-icons": "*",
@@ -13,5 +14,8 @@
     "topojson-client": "*",
     "world-atlas": "*",
     "world-countries": "*"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
   }
 }

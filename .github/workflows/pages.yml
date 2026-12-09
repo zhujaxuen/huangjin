@@ -30,6 +30,10 @@ jobs:
         run: npm test
         env:
           SITE_URL: https://zhujaxuen.github.io/huangjin
+      - name: Instalar o navegador da varredura
+        run: npx playwright install --with-deps chromium
+      - name: Varredura no navegador (todos os jogos e quizzes)
+        run: npm run sweep
       - name: Ajustar endereços para /huangjin/
         run: node tools/base.js /huangjin
       - uses: actions/upload-pages-artifact@v3
