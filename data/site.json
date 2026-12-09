@@ -1,0 +1,25 @@
+{
+ "giscus": {
+  "repo": "",
+  "repoId": "",
+  "category": "Comentarios",
+  "categoryId": ""
+ },
+ "adsense": {
+  "slots": {
+   "home_top": "",
+   "home_mid": "",
+   "rail": "",
+   "hub": "",
+   "end": "",
+   "article": ""
+  }
+ },
+ "quizSubmit": {"url": ""},
+ "partner": {
+  "name": "CAOZ ATELIER",
+  "url": "https://ateliercaoz.com/2024/10/05/conheca-a-historia-da-ceramica-chinesa/",
+  "title": "História da cerâmica chinesa: tudo o que você precisa saber",
+  "summary": "Do Neolítico às dinastias Shang, Han, Tang e Ming, até a porcelana azul e branca que a China exportou para o mundo."
+ }
+}

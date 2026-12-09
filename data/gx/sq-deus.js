@@ -1,0 +1,1 @@
+const META={"id":"sq-deus","sq":1,"m":"t","lim":100,"n":10,"pool":"deus","lives":3,"deus":["nr","tv","ki","mh","pw","fm","sc","km","st","mv","kn","ag","dm","to","vu","sb","bn","sz","ls","dj","bh","mt","li","ad","sm","mc","va","mu","cv","gd","vc","lc","bb","ws","gq","gm","gw","tl"],"name":["Escreva a forma: DEUS","Type the shape: GOD"],"ph":["Digite o país…","Type the country…"]};

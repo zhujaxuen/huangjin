@@ -1,0 +1,88 @@
+# CLAUDE.md — instruções para trabalhar neste projeto
+
+Site estático de jogos de mapas e quizzes (PT + EN), gerado por Node. **Leia PLANO.md antes de qualquer tarefa grande**: ele tem o contexto, as decisões, o que já foi feito e o roteiro.
+
+## Comandos
+- `npm install` (uma vez) · `npm run build` (gera `site/`) · `npm test` (build + `tests/check.js`)
+- Teste de navegador (opcional): `python3 -m http.server 8099 -d site` e, em outro terminal, `python3 tests/e2e.py` (precisa de `pip install playwright && playwright install chromium`)
+- Rode `npm test` antes de dizer que terminou qualquer mudança.
+
+## Mapa do projeto
+- `build.js` gera todas as páginas (PT/EN), sitemap, manifest, ícones. Textos de páginas e rótulos ainda moram aqui e em `lib/`.
+- `src/app.js` (motor dos jogos de mapa + quiz do usuário), `src/style.css`, `src/sections.html`: **são a fonte da verdade** (não são gerados).
+- `src/client/*.js`: scripts por página (`shared.js` = desafios, selos e jogos de preencher, usado no navegador e no Node; `fill.js` = modo preencher o mapa; `badges.js`; `hl.js`; `side.js`; `common.js`).
+- `lib/`: `feat.js` (Maior ou menor, Desafios, Selos), `cnx.js` (textos China/Brasil/contato), `shell.js` (menu lateral), `smx.js` (mapa do site).
+- `data/`: dados prontos. `tools/`: geradores desses dados (só rode para refazê-los).
+
+## REGRA DE OURO (não quebre)
+**Cada jogo é uma coisa só.** Sem filtros, categorias, níveis, tamanhos ou qualquer personalização dentro de um jogo, e sem menu de "desafios" na página do jogo. Jogos de mapa seguem o modelo **"preencher o mapa"**: o mapa inteiro aparece, o jogador digita os nomes e cada acerto pinta a região (ou revela o ponto da capital); contador, cronômetro, lista por região, "Desistir". Já feito em TODOS os jogos de mapa: `shape` (mapa-múndi, `data/world.js`), `flag` (grade de bandeiras, `data/flags.js`), `brp`, `brc`, `cnp`, `cnc` (`src/client/fill.js`). **O tempo é SEMPRE regressivo**: cada jogo tem um limite (`lim` em `FILL`, `shared.js`: Brasil 4–5 min, China 5 min, mundo 15 min; quizzes de conhecimento 15 s/pergunta; Maior ou menor 90 s) e o jogo termina quando zera. O usuário já pediu "um jogo só, preencher o mapa" várias vezes: não proponha variações personalizáveis.
+
+## Jogos genéricos (a forma de criar jogos novos)
+`tools/gx.js` gera `data/gx/<id>.js` + `data/gx.json` (bandeiras por continente, estados/regiões de ~40 países, capitais: mundo, continentes, 20 aleatórias, 20/50 mais populosas). `lib/gx.js` cria as páginas (`/jogos/<seção>/<jogo>/`, `/en/games/...`), as seções (hubs `/jogos/`, `/jogos/bandeiras/` etc.), o mapa do site e os cartões da home (`feat:true`, máx. 12). `src/client/fill.js` lê `META` do arquivo de dados (nome, limite de tempo, tipo `p`=pintar regiões, `c`=pontos de capitais, `f`=grade de bandeiras). **Novo país de estados = uma linha na tabela `CFG` de `tools/gx.js`.** `python3 tests/gx.py` abre e joga os ~54 jogos (rodar com `http.server` na porta 8099). Bolinhas só aparecem DEPOIS do acerto e só em cidades-estado/regiões minúsculas. Não é app: sem manifest, sem service worker, sem botão de instalar.
+
+## Convenções e armadilhas
+- Responda ao usuário em português do Brasil, de forma curta, sem muitas perguntas; ele quer progresso incremental e usa poucos tokens.
+- Todo texto visível existe em PT e EN. Novo jogo = texto nos dois idiomas.
+- Elementos SVG: `element.hidden` NÃO funciona; use `setAttribute("hidden","")` / `removeAttribute("hidden")`.
+- Tipos de jogo (`KIND`): `shape`, `flag`, `cnp`, `cnc`, `brp`, `brc` (todos em modo preencher; o motor antigo de `app.js` e `PRESETS` viraram código morto, a remover). `p` = regiões pintadas, `c` = ponto de capital. Novos mapas regionais: gerar dados com um molde de `tools/br.js`, registrar em `FILL` (`shared.js`), em `build.js` (lista dos 4 kinds com `fill.js`), `U`, `SM`, textos em `lib/cnx.js` e em `TX` de `src/app.js` (cartão da home).
+- Selos e quizzes: edite `src/client/shared.js` (FILL, QUIZ, BADGES) e `data/kq.json`. Cada selo junta quizzes **diferentes** (nunca o mesmo quiz com escopo menor) e cada item mostra um botão "Jogar →" (função `iurl`). `PRESETS` é legado e não é mais usado nas páginas.
+- localStorage: `fill:<kind>` (recordes dos jogos de preencher), `KIND:scope:diff:len:T|N` (recordes legados), `kq:<id>` (quizzes de conhecimento), `hl:<métrica>`, `badges`, `bprog`, `stats`, `missed`, `quizzes`, `theme`, `ck`.
+- Não há backend. Não adicione dependência de servidor sem combinar com o usuário.
+- Contato está desligado de propósito (sem e-mail/formulário) até haver o que lançar.
+- Taiwan fica fora dos jogos da China por enquanto. Não use fotos de pessoas nem material com direitos autorais.
+- `tools/preview.js` só serve para o preview do Claude.ai (artifact); ignore no Claude Code.
+
+## Formas dos países (adivinhe a forma)
+Seção `formas`: 5 jogos tipo `s` em `tools/gx.js` (bloco 4): `sq-3erros` (4 opções, morte súbita em 3 erros) e `sq-facil` (20), `sq-medio` (25), `sq-dificil` (15), `sq-deus` (10; lista DEUS de países/ilhas obscuros). Motor: `src/client/shapeq.js` (lê `META` de `data/gx/sq-*.js` e `D` do data.js). Teste: `python3 tests/sq.py`.
+- `data/sqp.js` (tools/sqp.js): silhuetas 10m dos países pequenos; tempo dos jogos de forma = 10 s por país. Home tem "Jogo do dia" (sorteio pela data, `GXALL`).
+
+## Home em painel, fim de jogo, Aprender (dez/2026)
+- **Home** (`src/client/home.js`, dados em `window.HM` de `lib/gx.js`): Jogo do dia (sorteio pela data, também em `/jogo-do-dia/`), progresso local, temas, destaques, rapidinhos, desafio, aprender e coluna lateral. Espaços de anúncio: `lib/ads.js` (`slot(kind,name)`; tamanhos h/v/r; ativar com `ADSENSE=ca-pub-…` + ids em `data/site.json`).
+- **Fim de jogo** (`src/client/endx.js`, vai dentro de `assets/common.js`): estatísticas pessoais (`hist:<jogo>` no localStorage), compartilhar, anúncio e comentários via **Giscus** (GitHub Discussions): preencha `giscus` em `data/site.json` (repo, repoId, categoryId) depois de criar o repositório e ativar Discussions. Sem backend. Estatísticas globais (de todos os jogadores) exigiriam servidor.
+- **Aprender** (`lib/learn.js`): 3 guias, 3 posts (dados reais calculados de world-countries), flashcards HSK 1 (`data/hsk1.js`, `src/client/flash.js`), passaportes. Para novo artigo, acrescente em `POSTS`.
+- Mapa do site: grupos Jogos / Quizzes e desafios / Aprender / Explorar / O site; versão completa lista cada seção. Não há mais itens "em breve" no site.
+- Removidos: "Desafio do dia" legado (`?d=1`) e "Revisar meus erros" (`?r=1`), que só abriam o mapa comum.
+
+## Atualização: estatísticas por item, clicar no mapa, idiomas, passaportes, espanhol
+
+**Ordem do pipeline de dados** (o `npm test` NÃO regenera dados): `node tools/aliases.js && node tools/world.js && node tools/gx.js && node tools/ck.js && node tools/passports.js /caminho/passport-index-tidy-iso2.csv` e depois `npm test`. `tools/ck.js` precisa rodar DEPOIS de `gx.js` (ele relê `data/gx.json` e acrescenta os gêmeos).
+
+- **Estatísticas pessoais por item**: `MVEND.end(box,gid,score,total,sec,name,items)`; `items=[[id,namePt,nameEn,acertou 0/1],...]`. Guarda `items:<gid>` = `{id:[tentativas,acertos,pt,en]}` no localStorage; mostra acerto total, "itens mais difíceis" e tabela por item. A coluna "% de todos os jogadores" NÃO existe (exige backend) — há só um aviso.
+- **Jogos "clicar no mapa"**: gêmeos `ck-<id>` gerados por `tools/ck.js` (META.ck=1). Mesmo `fill.js`: aparece o nome, clica-se no mapa (regiões por `elementsFromPoint`, capitais/pequenos por distância ≈2,2%/1,6% da largura visível); bandeiras = grade com todas as imagens. Uma tentativa por item. Cartão único com botão extra "Clicar no mapa" (`.gxc`). `lib/gx.js` separa `GM` (jogos "de digitar") de `GA` (todos).
+- **Aprender › Idiomas › Mandarim** (`lib/learn.js`): hubs `idiomas`, `mandarim`, `hsk` (flashcards) e `frases` (24 frases com áudio via speechSynthesis). HSK 1 continua direto no menu, home e hub Aprender.
+- **Blog**: post do mapa-múndi removido. `data/site.json › partner` ({name,url,title,summary}) mostra um cartão "Leitura de fora" no blog quando `url` está preenchida (CAOZ ATELIER: o blog não foi achado na web; preencher).
+- **Passaportes** (`/passaportes/`): `data/pass.js` vem de passport-index-dataset (MIT, passportindex.org, 2025-01-12). `src/client/pass.js` = ranking (top 10 em destaque, "ver todos") + explorador por passaporte (sem visto, eTA, visto na chegada, e-visa, visto prévio, não admitido). Ranking = livre de visto + eTA + visto na chegada.
+- **Espanhol (`/es/`)**: gerado em pós-processamento por `lib/es-site.js` (chamado no fim do `build.js`) a partir de `/en/`. Textos: `lib/es.js` (países/idiomas/moedas/capitais por ICU + modelos programáticos) + `data/es-dict.json` (dicionário manual EN→ES, `_cap` capitais, `_rules`) + `data/es-client.json` (textos gerados pelo JS: `E` exato, `P` prefixos, `R` regex) usado por `src/client/es.js` (MutationObserver) + `data/es-hsk.json` + `data/es-kq.json`. Nomes de países nos jogos vêm de cópias dos dados em `assets/es/*`. `lang="es"` usa os textos "en" do cliente (`/^(en|es)/`). URLs mantêm slugs em inglês (`/es/games/...`). Textos novos em EN que faltarem no dicionário ficam em inglês: `data/es-missing.json` lista o que faltou no último build. Ao criar texto novo: escreva PT, EN e adicione EN→ES no dicionário.
+
+## Rodada: oficiais, cursor, idiomas, selos, quizzes
+- Países "oficiais" apenas: removidos Porto Rico, Taiwan, Palestina, Saara Ocidental (tools/world.js EX). world.js agora com 1 casa decimal (tolerância 0.32) para o zoom do clicar-no-mapa não ficar serrilhado.
+- Mapas de preencher: cursor padrão (não "grab"); botão ⤢ no .fzoom amplia a altura (HH=W[3]*1.7) sem tela cheia.
+- Pinyin/romanização usam fonte sans (var PY em .hp/.phrow span) para os acentos ficarem sobre a letra.
+- Idiomas: data/langs.js + lib/lang.js (ja, ko, ar, ru; mandarim ganhou radicais e tons). Baralhos viram assets/deck-<id>.js (const DECK) lidos por src/client/flash.js (HSK continua com const HSK). Frases usam os mesmos 24 conceitos (PHR) em todos os idiomas.
+- Quizzes: edite data/kq-new.txt e rode `node tools/kqnew.js` (mescla em data/kq.json; primeira opção = certa, "pt~en" quando muda). Registre o id em QUIZ (src/client/shared.js).
+- Selos novos: EUA, Ásia, América do Sul, África, Europa, Oceania, América do Norte+Caribe, Enciclopédia Ambulante (antes "Sabichão"). Itens `{fill:"<gx id>"}` usam FILL com gx:1 (URL por u["gx:"+id]).
+- tests/gx.py trata jogos ck (só confere o prompt #fpr).
+- Pendente: traduções ES dos novos quizzes/idiomas (caem para inglês; ver data/es-missing.json).
+
+## Rodada: Crie seu Quiz
+- Sem "copiar código". Rascunhos em localStorage (`quizzes`); perguntas `{p,o,c}` (múltipla) ou `{p,a:[...]}` (digitada).
+- Envio: `data/site.json` → `quizSubmit.url` (ex.: endpoint Formspree). Vazio = botão avisa que o envio não está ativo.
+- Pendente: quizzes de mapa (clicar), bandeiras antigas, bandeira→nome, bandeiras dos estados BR, tradução ES completa.
+
+## Rodada: home/menus/idiomas/jogos novos
+- Guias removidos (POSTS filtra kind "guide"). Rodapé voltou a ter mapa compacto + links (Sobre, Privacidade, Sugerir, Novidades, Mapa do site); o menu lateral não tem mais esses links.
+- /jogos/ mostra 4 por seção + "Ver todos"; anúncios: horizontal entre seções e `.adrail` fixo à direita (≥1300px) em todas as páginas.
+- Jogos novos (tools/gx.js, seção 1b): `ct-<continente>` (países por continente, recortados) e `top-pop50/pib50/area30`. Quizzes novos `nat-*`, `mar-*`, `rel-*` (data/kq-new.txt) aparecem na seção Mundo e natureza.
+- Flashcards: lib/themes.js agrupa HSK por tema; flash.js monta rodadas por tema (≤12), trava rodadas em sequência na 1ª vez (`<id>:cleared`).
+- Mapa de símbolos por idioma: páginas `lang:<id>:map` (lib/lang.js).
+- Mar escuro: --sea #3E6E8F.
+
+## Rodada: correções de jogo, XP e sequência (dez/2026)
+- Erro no clicar-no-mapa = listras (padrão `#badp` em fill.js); "desistir" pinta os faltantes de `--bad` sólido. Cor da África agora hue 330.
+- Zoom: `clamp()` respeita a origem do viewBox (mapas recortados dos continentes). Tema: script no `<head>` aplica `localStorage.theme` antes do desenho.
+- Respostas de 2 letras (ISO/siglas) removidas em tools/aliases.js e filtradas em fill.js (≥3, exceto "UK"). "Congo" = República do Congo; vira RDC se a outra já foi achada.
+- Dois modos nos jogos de digitar (não em bandeiras/clicar/Sete Cumes): "Com contornos" e "Mapa vazio" (`fmode:<jogo>`; recorde separado `fill:<jogo>:v`; selos só no modo normal). Botão "Jogar de novo" fica na barra, no lugar de Desistir.
+- Groenlândia vira parte da Dinamarca (path unido em tools/world.js; bb() de tools/gx.js ignora a parte x<950 do dk); Macau removido; Hong Kong fica → 195 países no mapa-múndi.
+- XP/nível/sequência: `MVXP` em src/client/badges.js (chave `xp` = jogos/quizzes DIFERENTES com ≥60%; nível L pede 5·L·(L+1)/2 no total: 5, 15, 30, 50…; sequência usa a chave `stats`). Widget `#xpw` no topo do menu, linha no fim de jogo/quiz, caixa "nível" na home.
+- Quizzes novos `mun-*` (idiomas, escritas, moedas ×2, capitais, bandeiras, recordes, fronteiras); aparecem em Mundo e natureza. Pendente: tradução ES deles.
+- tests/fill2.py cobre 2 letras, Congo, zoom, modos, tema e XP.

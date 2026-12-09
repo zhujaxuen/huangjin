@@ -1,0 +1,148 @@
+吧|ba|partícula de sugestão|particle for suggestion
+白|bái|branco|white
+百|bǎi|cem|hundred
+帮助|bāngzhù|ajudar|to help
+报纸|bàozhǐ|jornal|newspaper
+比|bǐ|comparar; mais do que|than; to compare
+别|bié|não (imperativo)|don't
+长|cháng|longo|long
+唱歌|chànggē|cantar|to sing
+出|chū|sair|to go out
+穿|chuān|vestir|to wear
+次|cì|vez|time (occasion)
+从|cóng|de, desde|from
+错|cuò|errado|wrong
+打篮球|dǎ lánqiú|jogar basquete|to play basketball
+大家|dàjiā|todos|everyone
+到|dào|chegar|to arrive
+得|de|partícula de resultado|complement particle
+等|děng|esperar|to wait
+弟弟|dìdi|irmão mais novo|younger brother
+第一|dì yī|primeiro|first
+懂|dǒng|entender|to understand
+对|duì|correto|correct
+房间|fángjiān|quarto|room
+非常|fēicháng|muito, extremamente|very
+服务员|fúwùyuán|garçom|waiter
+高|gāo|alto|tall; high
+告诉|gàosu|contar, dizer|to tell
+哥哥|gēge|irmão mais velho|older brother
+给|gěi|dar; para|to give; for
+公共汽车|gōnggòng qìchē|ônibus|bus
+公司|gōngsī|empresa|company
+贵|guì|caro|expensive
+过|guò|passar; já (experiência)|to pass; ever
+还|hái|ainda; também|still; also
+孩子|háizi|criança|child
+好吃|hǎochī|gostoso|tasty
+黑|hēi|preto|black
+红|hóng|vermelho|red
+火车站|huǒchēzhàn|estação de trem|train station
+机场|jīchǎng|aeroporto|airport
+鸡蛋|jīdàn|ovo|egg
+件|jiàn|classificador de roupas|measure word for clothes
+教室|jiàoshì|sala de aula|classroom
+姐姐|jiějie|irmã mais velha|older sister
+介绍|jièshào|apresentar|to introduce
+进|jìn|entrar|to enter
+近|jìn|perto|near
+就|jiù|então; logo|then; right away
+觉得|juéde|achar, sentir|to feel; to think
+咖啡|kāfēi|café|coffee
+开始|kāishǐ|começar|to begin
+考试|kǎoshì|prova|exam
+可能|kěnéng|talvez, possível|maybe; possible
+可以|kěyǐ|poder, pode|can; may
+课|kè|aula|class; lesson
+快|kuài|rápido|fast
+快乐|kuàilè|feliz|happy
+累|lèi|cansado|tired
+离|lí|distante de|away from
+两|liǎng|dois (contagem)|two (counting)
+零|líng|zero|zero
+路|lù|caminho, rua|road
+旅游|lǚyóu|viajar|to travel
+卖|mài|vender|to sell
+慢|màn|devagar|slow
+忙|máng|ocupado|busy
+每|měi|cada|every
+妹妹|mèimei|irmã mais nova|younger sister
+门|mén|porta|door
+面条|miàntiáo|macarrão|noodles
+男|nán|homem, masculino|male
+您|nín|você (formal)|you (polite)
+牛奶|niúnǎi|leite|milk
+女|nǚ|mulher, feminino|female
+旁边|pángbiān|ao lado|beside
+跑步|pǎobù|correr|to run
+便宜|piányi|barato|cheap
+票|piào|ingresso, passagem|ticket
+妻子|qīzi|esposa|wife
+起床|qǐchuáng|levantar da cama|to get up
+千|qiān|mil|thousand
+晴|qíng|ensolarado|sunny
+去年|qùnián|ano passado|last year
+让|ràng|deixar, mandar|to let; to make
+日|rì|dia; sol|day; sun
+上班|shàngbān|ir trabalhar|to go to work
+身体|shēntǐ|corpo, saúde|body; health
+生病|shēngbìng|ficar doente|to get sick
+生日|shēngrì|aniversário|birthday
+时间|shíjiān|tempo|time
+事情|shìqing|assunto, coisa|matter; thing
+手表|shǒubiǎo|relógio de pulso|wristwatch
+手机|shǒujī|celular|mobile phone
+说话|shuōhuà|falar|to speak
+送|sòng|dar de presente; levar|to give; to send
+虽然|suīrán|embora|although
+但是|dànshì|mas|but
+它|tā|ele/ela (coisa, animal)|it
+踢足球|tī zúqiú|jogar futebol|to play football
+题|tí|questão|question; problem
+跳舞|tiàowǔ|dançar|to dance
+外|wài|fora|outside
+完|wán|terminar|to finish
+玩|wán|brincar, passear|to play
+晚上|wǎnshang|noite|evening
+为什么|wèishénme|por quê|why
+问|wèn|perguntar|to ask
+问题|wèntí|pergunta, problema|question; problem
+西瓜|xīguā|melancia|watermelon
+希望|xīwàng|esperança; esperar|hope; to hope
+洗|xǐ|lavar|to wash
+小时|xiǎoshí|hora|hour
+笑|xiào|rir|to laugh
+新|xīn|novo|new
+姓|xìng|sobrenome|surname
+休息|xiūxi|descansar|to rest
+雪|xuě|neve|snow
+颜色|yánsè|cor|color
+眼睛|yǎnjing|olho|eye
+羊肉|yángròu|carne de carneiro|mutton
+药|yào|remédio|medicine
+要|yào|querer; precisar|to want; to need
+也|yě|também|also
+一下|yíxià|um pouco; uma vez|a bit
+已经|yǐjīng|já|already
+一起|yìqǐ|juntos|together
+意思|yìsi|significado|meaning
+因为|yīnwèi|porque|because
+所以|suǒyǐ|portanto|so; therefore
+阴|yīn|nublado|overcast
+游泳|yóuyǒng|nadar|to swim
+右边|yòubian|direita|right side
+鱼|yú|peixe|fish
+远|yuǎn|longe|far
+运动|yùndòng|esporte, exercício|sport; exercise
+再|zài|de novo|again
+早上|zǎoshang|manhã|morning
+丈夫|zhàngfu|marido|husband
+找|zhǎo|procurar|to look for
+着|zhe|partícula de estado contínuo|continuous particle
+真|zhēn|realmente|really
+正在|zhèngzài|estar fazendo|in the middle of
+知道|zhīdào|saber|to know
+准备|zhǔnbèi|preparar|to prepare
+走|zǒu|andar, ir|to walk; to go
+最|zuì|o mais|most
+左边|zuǒbian|esquerda|left side

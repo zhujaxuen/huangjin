@@ -1,0 +1,10 @@
+// Mescla data/kq-new.txt (DSL compacto) em data/kq.json. Formato: "#id" e linhas "pt?|en?|certa;errada;errada;errada" (opção "pt~en" quando muda entre idiomas).
+const fs=require("fs"),F=__dirname+"/../data/kq.json",K=JSON.parse(fs.readFileSync(F,"utf8"));
+const h=s=>{let x=0;for(const c of s)x=(x*31+c.charCodeAt(0))>>>0;return x};
+let id=null,n=0;
+for(const ln of fs.readFileSync(__dirname+"/../data/kq-new.txt","utf8").split("\n")){if(!ln.trim())continue;
+ if(ln[0]==="#"){id=ln.slice(1).trim();K[id]=[];continue}
+ const [p,e,o]=ln.split("|"),ops=o.split(";").map(x=>x.includes("~")?x.split("~"):x);
+ if(ops.length!==4)throw new Error("4 opções: "+ln);
+ const c=h(p)%4,ord=ops.slice(1);ord.splice(c,0,ops[0]);K[id].push({p:[p,e],o:ord,c});n++}
+fs.writeFileSync(F,JSON.stringify(K));console.log(Object.keys(K).length,"quizzes;",n,"perguntas novas");

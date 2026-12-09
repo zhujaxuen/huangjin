@@ -1,0 +1,434 @@
+#usa-geo
+Qual é a capital dos Estados Unidos?|What is the capital of the United States?|Washington, D.C.;Nova York~New York;Los Angeles;Filadélfia~Philadelphia
+Qual é o maior estado dos EUA em área?|Which is the largest US state by area?|Alasca~Alaska;Texas;Califórnia~California;Montana
+Qual dos Grandes Lagos fica inteiramente em território dos EUA?|Which of the Great Lakes lies entirely within the United States?|Lago Michigan~Lake Michigan;Lago Superior~Lake Superior;Lago Erie~Lake Erie;Lago Ontário~Lake Ontario
+Qual rio forma boa parte da fronteira entre EUA e México?|Which river forms much of the border between the US and Mexico?|Rio Grande;Colorado;Mississippi;Columbia
+Qual estado americano é um arquipélago no Pacífico?|Which US state is an archipelago in the Pacific?|Havaí~Hawaii;Alasca~Alaska;Flórida~Florida;Maine
+Qual cadeia de montanhas percorre o leste dos EUA?|Which mountain range runs through the eastern US?|Apalaches~Appalachians;Rochosas~Rocky Mountains;Sierra Nevada;Cascades
+Em que estado fica o Grand Canyon?|In which state is the Grand Canyon?|Arizona;Utah;Nevada;Colorado
+Qual é a cidade mais populosa dos EUA?|What is the most populous US city?|Nova York~New York City;Los Angeles;Chicago;Houston
+Quantos estados tem os Estados Unidos?|How many states does the United States have?|50;48;52;51
+Qual estado é conhecido como "Estado do Sol" (Sunshine State)?|Which state is nicknamed the "Sunshine State"?|Flórida~Florida;Califórnia~California;Arizona;Texas
+#usa-hist
+Em que ano foi assinada a Declaração de Independência dos EUA?|In what year was the US Declaration of Independence signed?|1776;1789;1812;1492
+Quem foi o primeiro presidente dos EUA?|Who was the first US president?|George Washington;Thomas Jefferson;Abraham Lincoln;John Adams
+Qual presidente governou os EUA durante a Guerra Civil (1861–1865)?|Which president led the US during the Civil War (1861–1865)?|Abraham Lincoln;Ulysses Grant;Theodore Roosevelt;James Madison
+De qual país os EUA compraram o território da Louisiana em 1803?|From which country did the US buy the Louisiana Territory in 1803?|França~France;Espanha~Spain;Reino Unido~United Kingdom;Rússia~Russia
+De qual país os EUA compraram o Alasca em 1867?|From which country did the US buy Alaska in 1867?|Rússia~Russia;Canadá~Canada;França~France;Reino Unido~United Kingdom
+Em que ano ocorreu o ataque a Pearl Harbor?|In what year did the attack on Pearl Harbor happen?|1941;1939;1945;1937
+Quem foi o primeiro homem a pisar na Lua, em 1969?|Who was the first man to walk on the Moon, in 1969?|Neil Armstrong;Buzz Aldrin;John Glenn;Yuri Gagarin
+A 13ª Emenda (1865) aboliu o quê?|What did the 13th Amendment (1865) abolish?|A escravidão~Slavery;O imposto de renda~The income tax;A venda de álcool~The sale of alcohol;O serviço militar~Military service
+Qual império colonizou as Treze Colônias originais?|Which empire colonized the original Thirteen Colonies?|Britânico~British;Espanhol~Spanish;Francês~French;Holandês~Dutch
+Qual evento de 1929 marcou o início da Grande Depressão?|Which 1929 event marked the start of the Great Depression?|A quebra da bolsa de Nova York~The New York stock market crash;A queda do Muro de Berlim~The fall of the Berlin Wall;O fim da Primeira Guerra~The end of World War I;A Lei Seca~Prohibition
+#asia-geo
+Qual é o país mais populoso da Ásia atualmente?|Which is Asia's most populous country today?|Índia~India;China;Indonésia~Indonesia;Paquistão~Pakistan
+Em qual cadeia de montanhas fica o Monte Everest?|In which mountain range is Mount Everest?|Himalaia~Himalayas;Andes;Alpes~Alps;Cáucaso~Caucasus
+Qual é a capital do Japão?|What is the capital of Japan?|Tóquio~Tokyo;Osaka;Quioto~Kyoto;Nagoia~Nagoya
+Qual país é formado pelo maior arquipélago do mundo?|Which country consists of the world's largest archipelago?|Indonésia~Indonesia;Filipinas~Philippines;Japão~Japan;Maldivas~Maldives
+Qual mar tem a superfície mais baixa da Terra em terra firme?|Which sea has the lowest land surface on Earth?|Mar Morto~Dead Sea;Mar Cáspio~Caspian Sea;Mar Negro~Black Sea;Mar Arábico~Arabian Sea
+Qual rio passa por Bangkok?|Which river runs through Bangkok?|Chao Phraya;Mekong;Irauádi~Irrawaddy;Ganges
+Qual estreito separa a Península Malaia da ilha de Sumatra?|Which strait separates the Malay Peninsula from Sumatra?|Estreito de Malaca~Strait of Malacca;Estreito de Ormuz~Strait of Hormuz;Bósforo~Bosphorus;Estreito de Bering~Bering Strait
+Qual é a capital da Coreia do Sul?|What is the capital of South Korea?|Seul~Seoul;Busan;Pyongyang;Incheon
+Ulan Bator é a capital de qual país?|Ulaanbaatar is the capital of which country?|Mongólia~Mongolia;Cazaquistão~Kazakhstan;Quirguistão~Kyrgyzstan;Butão~Bhutan
+Qual destes países NÃO tem litoral?|Which of these countries has NO coastline?|Butão~Bhutan;Vietnã~Vietnam;Tailândia~Thailand;Japão~Japan
+#asia-hist
+Qual dinastia unificou a China em 221 a.C. com o primeiro imperador, Qin Shi Huang?|Which dynasty unified China in 221 BC under the first emperor, Qin Shi Huang?|Qin;Han;Tang;Ming
+Edo é o antigo nome de qual cidade japonesa?|Edo is the old name of which Japanese city?|Tóquio~Tokyo;Osaka;Quioto~Kyoto;Nagoia~Nagoya
+Em que ano a bomba atômica atingiu Hiroshima?|In what year was Hiroshima hit by the atomic bomb?|1945;1941;1950;1939
+Quem liderou a Marcha do Sal, na Índia, em 1930?|Who led the Salt March in India in 1930?|Mahatma Gandhi;Jawaharlal Nehru;Muhammad Ali Jinnah;Subhas Chandra Bose
+Em que ano a Índia se tornou independente do Reino Unido?|In what year did India become independent from the United Kingdom?|1947;1950;1930;1962
+Quem fundou o Império Mongol?|Who founded the Mongol Empire?|Gengis Khan~Genghis Khan;Kublai Khan;Tamerlão~Tamerlane;Átila~Attila
+Qual cidade caiu em 1975, encerrando a Guerra do Vietnã?|Which city fell in 1975, ending the Vietnam War?|Saigon;Hanói~Hanoi;Da Nang;Huế
+Como se chamava a rede de rotas que ligava a China ao Mediterrâneo?|What was the network of routes linking China to the Mediterranean called?|Rota da Seda~Silk Road;Rota do Chá~Tea Road;Rota das Especiarias~Spice Route;Caminho Real~Royal Road
+Em que ano foi proclamada a República Popular da China?|In what year was the People's Republic of China proclaimed?|1949;1911;1937;1966
+Qual cidade foi a capital imperial do Japão por mais de mil anos, até 1868?|Which city was Japan's imperial capital for over a thousand years, until 1868?|Quioto~Kyoto;Osaka;Nara;Nagoia~Nagoya
+#sa-geo
+Qual é a capital do Chile?|What is the capital of Chile?|Santiago;Valparaíso;Concepción;Lima
+Qual é o maior país da América do Sul em área?|Which is the largest South American country by area?|Brasil~Brazil;Argentina;Peru;Colômbia~Colombia
+Qual é o rio de maior vazão do mundo?|Which river has the greatest discharge in the world?|Amazonas~Amazon;Nilo~Nile;Mississippi;Yangtzé~Yangtze
+Qual cordilheira acompanha a costa oeste da América do Sul?|Which mountain range follows South America's west coast?|Andes;Rochosas~Rockies;Alpes~Alps;Himalaia~Himalayas
+O Lago Titicaca fica na fronteira entre quais países?|Lake Titicaca lies on the border between which countries?|Peru e Bolívia~Peru and Bolivia;Chile e Argentina~Chile and Argentina;Brasil e Paraguai~Brazil and Paraguay;Equador e Colômbia~Ecuador and Colombia
+Qual deserto chileno é um dos mais áridos do mundo?|Which Chilean desert is one of the driest in the world?|Atacama;Patagônia~Patagonia;Gobi;Sonora
+Quais países sul-americanos não têm litoral?|Which South American countries are landlocked?|Bolívia e Paraguai~Bolivia and Paraguay;Peru e Equador~Peru and Ecuador;Uruguai e Paraguai~Uruguay and Paraguay;Bolívia e Chile~Bolivia and Chile
+Em que país fica o Salto Ángel, a cachoeira mais alta do mundo?|In which country is Angel Falls, the world's tallest waterfall?|Venezuela;Brasil~Brazil;Colômbia~Colombia;Guiana~Guyana
+Qual é a capital constitucional da Bolívia?|What is Bolivia's constitutional capital?|Sucre;La Paz;Santa Cruz;Cochabamba
+Qual estreito separa a Terra do Fogo do continente?|Which strait separates Tierra del Fuego from the mainland?|Estreito de Magalhães~Strait of Magellan;Canal de Beagle~Beagle Channel;Passagem de Drake~Drake Passage;Canal do Panamá~Panama Canal
+#sa-hist
+Quem é conhecido como "O Libertador" de Venezuela, Colômbia e outros países andinos?|Who is known as "The Liberator" of Venezuela, Colombia and other Andean countries?|Simón Bolívar;José de San Martín;Bernardo O'Higgins;Túpac Amaru
+Em que ano o Brasil declarou independência de Portugal?|In what year did Brazil declare independence from Portugal?|1822;1808;1889;1500
+Qual era a capital do Império Inca?|What was the capital of the Inca Empire?|Cusco;Lima;Quito;La Paz
+Quem liderou a libertação da Argentina, do Chile e do Peru?|Who led the liberation of Argentina, Chile and Peru?|José de San Martín;Simón Bolívar;Pedro I;Francisco Pizarro
+Quem chegou ao Brasil em 1500?|Who reached Brazil in 1500?|Pedro Álvares Cabral;Cristóvão Colombo~Christopher Columbus;Américo Vespúcio~Amerigo Vespucci;Vasco da Gama
+Qual tratado (1494) dividiu as terras novas entre Portugal e Espanha?|Which treaty (1494) divided the new lands between Portugal and Spain?|Tordesilhas;Utrecht;Versalhes~Versailles;Madri~Madrid
+Na Guerra do Paraguai (1864–1870), Brasil e Argentina lutaram ao lado de qual país?|In the Paraguayan War (1864–1870), Brazil and Argentina fought alongside which country?|Uruguai~Uruguay;Chile;Bolívia~Bolivia;Peru
+Qual conquistador derrubou o Império Inca?|Which conquistador overthrew the Inca Empire?|Francisco Pizarro;Hernán Cortés;Pedro de Valdivia;Diego de Almagro
+Machu Picchu fica em qual país?|In which country is Machu Picchu?|Peru;Bolívia~Bolivia;Equador~Ecuador;Chile
+Qual país sul-americano foi colônia holandesa?|Which South American country was a Dutch colony?|Suriname;Equador~Ecuador;Paraguai~Paraguay;Uruguai~Uruguay
+#africa-geo
+Qual é o maior país da África em área?|Which is the largest African country by area?|Argélia~Algeria;Congo (RDC)~DR Congo;Sudão~Sudan;Líbia~Libya
+Qual é o rio mais longo da África?|Which is the longest river in Africa?|Nilo~Nile;Congo;Níger~Niger;Zambeze~Zambezi
+Qual é o maior deserto quente do mundo?|What is the world's largest hot desert?|Saara~Sahara;Kalahari;Namibe~Namib;Gobi
+Qual é a montanha mais alta da África?|What is the highest mountain in Africa?|Kilimanjaro;Monte Quênia~Mount Kenya;Atlas~Atlas Mountains;Monte Stanley~Mount Stanley
+Qual é a capital do Egito?|What is the capital of Egypt?|Cairo;Alexandria;Luxor;Gizé~Giza
+Qual é o maior lago da África?|What is the largest lake in Africa?|Vitória~Victoria;Tanganica~Tanganyika;Malawi;Chade~Chad
+Qual é o país mais populoso da África?|Which is Africa's most populous country?|Nigéria~Nigeria;Etiópia~Ethiopia;Egito~Egypt;África do Sul~South Africa
+As Cataratas Vitória ficam em qual rio?|On which river are the Victoria Falls?|Zambeze~Zambezi;Nilo~Nile;Congo;Limpopo
+Qual país africano é uma grande ilha no Oceano Índico?|Which African country is a large island in the Indian Ocean?|Madagascar;Maurício~Mauritius;Seicheles~Seychelles;Comores~Comoros
+Qual é a capital do Quênia?|What is the capital of Kenya?|Nairóbi~Nairobi;Mombaça~Mombasa;Kampala;Dar es Salaam
+#africa-hist
+Quem foi eleito em 1994 o primeiro presidente negro da África do Sul?|Who was elected in 1994 as South Africa's first Black president?|Nelson Mandela;Desmond Tutu;Thabo Mbeki;Jacob Zuma
+De que faraó era a tumba descoberta em 1922 por Howard Carter?|Whose tomb did Howard Carter discover in 1922?|Tutancâmon~Tutankhamun;Ramsés II~Ramses II;Cleópatra~Cleopatra;Quéops~Khufu
+Como se chamava o regime de segregação racial na África do Sul?|What was South Africa's system of racial segregation called?|Apartheid;Pan-africanismo~Pan-Africanism;Negritude;Ubuntu
+A Conferência de Berlim (1884–1885) regulou o quê?|What did the Berlin Conference (1884–1885) regulate?|A partilha da África entre potências europeias~The partition of Africa among European powers;O comércio do Atlântico~Atlantic trade;O fim da Primeira Guerra~The end of World War I;A construção do Canal de Suez~The construction of the Suez Canal
+Qual foi o primeiro país da África subsaariana a se tornar independente, em 1957?|Which was the first sub-Saharan African country to gain independence, in 1957?|Gana~Ghana;Nigéria~Nigeria;Quênia~Kenya;Senegal
+Qual imperador do Mali ficou famoso por sua peregrinação a Meca com enorme riqueza em ouro?|Which Mali emperor became famous for a pilgrimage to Mecca with enormous gold wealth?|Mansa Musa;Sundiata Keita;Askia Mohamed;Shaka Zulu
+Em que ano foi inaugurado o Canal de Suez?|In what year did the Suez Canal open?|1869;1914;1798;1956
+Qual país africano resistiu à colonização europeia e manteve independência (salvo breve ocupação italiana)?|Which African country resisted European colonization and stayed independent (apart from a brief Italian occupation)?|Etiópia~Ethiopia;Nigéria~Nigeria;Congo;Angola
+Cartago, grande rival de Roma, ficava no território de qual país atual?|Carthage, Rome's great rival, lay in the territory of which present-day country?|Tunísia~Tunisia;Egito~Egypt;Líbia~Libya;Marrocos~Morocco
+Qual destes países africanos tem o português como língua oficial?|Which of these African countries has Portuguese as an official language?|Angola;Gana~Ghana;Quênia~Kenya;Senegal
+#eu-geo
+Qual é a capital da Alemanha?|What is the capital of Germany?|Berlim~Berlin;Munique~Munich;Hamburgo~Hamburg;Frankfurt
+Qual é o rio mais longo da Europa?|Which is the longest river in Europe?|Volga;Danúbio~Danube;Reno~Rhine;Sena~Seine
+Qual é o menor país do mundo em área?|What is the world's smallest country by area?|Vaticano~Vatican City;Mônaco~Monaco;San Marino;Liechtenstein
+Qual mar separa a Itália dos Bálcãs?|Which sea separates Italy from the Balkans?|Mar Adriático~Adriatic Sea;Mar Egeu~Aegean Sea;Mar Báltico~Baltic Sea;Mar do Norte~North Sea
+Qual cadeia de montanhas inclui o Mont Blanc?|Which mountain range includes Mont Blanc?|Alpes~Alps;Pireneus~Pyrenees;Cárpatos~Carpathians;Apeninos~Apennines
+Qual é a capital da Polônia?|What is the capital of Poland?|Varsóvia~Warsaw;Cracóvia~Kraków;Gdańsk;Praga~Prague
+O Estreito de Gibraltar separa a Espanha de qual país?|The Strait of Gibraltar separates Spain from which country?|Marrocos~Morocco;Argélia~Algeria;Tunísia~Tunisia;Portugal
+Qual país europeu é famoso por seus fiordes?|Which European country is famous for its fjords?|Noruega~Norway;Hungria~Hungary;Áustria~Austria;Bélgica~Belgium
+Qual grande cidade fica em dois continentes?|Which major city lies on two continents?|Istambul~Istanbul;Moscou~Moscow;Atenas~Athens;Viena~Vienna
+Qual é a capital da Islândia?|What is the capital of Iceland?|Reykjavik;Oslo;Helsinque~Helsinki;Dublin
+#eu-hist
+Em que ano começou a Revolução Francesa?|In what year did the French Revolution begin?|1789;1776;1815;1848
+Em que ano caiu o Muro de Berlim?|In what year did the Berlin Wall fall?|1989;1961;1991;1975
+Quem foi derrotado na Batalha de Waterloo, em 1815?|Who was defeated at the Battle of Waterloo in 1815?|Napoleão Bonaparte~Napoleon Bonaparte;Luís XVI~Louis XVI;Carlos Magno~Charlemagne;Frederico, o Grande~Frederick the Great
+Em qual século a Peste Negra devastou a Europa?|In which century did the Black Death devastate Europe?|Século XIV~14th century;Século X~10th century;Século XVII~17th century;Século XIX~19th century
+Em que ano começou a Primeira Guerra Mundial?|In what year did World War I begin?|1914;1918;1905;1939
+O Tratado de Roma (1957) criou qual organização?|Which organization did the Treaty of Rome (1957) create?|Comunidade Econômica Europeia~European Economic Community;OTAN~NATO;ONU~United Nations;Pacto de Varsóvia~Warsaw Pact
+Em que ano caiu o Império Romano do Ocidente?|In what year did the Western Roman Empire fall?|476;410;800;1453
+Em qual país começou o Renascimento?|In which country did the Renaissance begin?|Itália~Italy;França~France;Inglaterra~England;Alemanha~Germany
+Quem pintou a Mona Lisa?|Who painted the Mona Lisa?|Leonardo da Vinci;Michelangelo;Rafael~Raphael;Botticelli
+Em qual país começou a Revolução Industrial?|In which country did the Industrial Revolution begin?|Reino Unido~United Kingdom;França~France;Alemanha~Germany;Estados Unidos~United States
+#oc-geo
+Qual é a capital da Austrália?|What is the capital of Australia?|Camberra~Canberra;Sydney;Melbourne;Perth
+Qual é a capital da Nova Zelândia?|What is the capital of New Zealand?|Wellington;Auckland;Christchurch;Hamilton
+Qual é o maior recife de coral do mundo?|What is the world's largest coral reef system?|Grande Barreira de Corais~Great Barrier Reef;Recife de Belize~Belize Barrier Reef;Recife de Ningaloo~Ningaloo Reef;Mar Vermelho~Red Sea Reef
+Qual monólito sagrado fica no centro da Austrália?|Which sacred monolith stands in the centre of Australia?|Uluru;Kata Tjuta;Monte Kosciuszko~Mount Kosciuszko;Sigiriya
+Qual país da Oceania tem a capital Suva?|Which Oceanian country has Suva as its capital?|Fiji;Samoa;Tonga;Vanuatu
+A Ilha de Páscoa pertence a qual país?|Which country does Easter Island belong to?|Chile;Peru;Nova Zelândia~New Zealand;Polinésia Francesa~French Polynesia
+Qual é a maior ilha da Oceania?|What is the largest island in Oceania?|Nova Guiné~New Guinea;Tasmânia~Tasmania;Ilha Sul~South Island;Havaí~Hawaii Island
+Qual é a capital de Papua-Nova Guiné?|What is the capital of Papua New Guinea?|Port Moresby;Honiara;Apia;Nuku'alofa
+Como se chama o povo indígena da Nova Zelândia?|What is the Indigenous people of New Zealand called?|Maori~Māori;Aborígines~Aboriginal Australians;Samoanos~Samoans;Havaianos~Hawaiians
+Qual é o menor país insular do mundo?|Which is the world's smallest island nation?|Nauru;Tuvalu;Palau;Tonga
+#na-geo
+Qual é a capital do Canadá?|What is the capital of Canada?|Ottawa;Toronto;Montreal;Vancouver
+Qual é a capital do México?|What is the capital of Mexico?|Cidade do México~Mexico City;Guadalajara;Monterrey;Cancún
+Qual é a maior ilha do Caribe?|What is the largest island in the Caribbean?|Cuba;Jamaica;Porto Rico~Puerto Rico;Hispaniola
+Qual país divide a ilha de Hispaniola com o Haiti?|Which country shares the island of Hispaniola with Haiti?|República Dominicana~Dominican Republic;Cuba;Jamaica;Bahamas
+Qual canal liga o Atlântico ao Pacífico na América Central?|Which canal links the Atlantic and the Pacific in Central America?|Canal do Panamá~Panama Canal;Canal de Suez~Suez Canal;Canal de Corinto~Corinth Canal;Canal de Kiel~Kiel Canal
+Quais famosas cataratas ficam na fronteira entre Canadá e EUA?|Which famous falls lie on the Canada–US border?|Niágara~Niagara;Iguaçu~Iguazu;Vitória~Victoria;Ángel
+Qual é a capital de Cuba?|What is the capital of Cuba?|Havana;Santiago de Cuba;Varadero;Kingston
+Qual é o maior país da América do Norte em área?|Which is the largest country in North America by area?|Canadá~Canada;Estados Unidos~United States;México~Mexico;Groenlândia~Greenland
+Qual é a capital da Jamaica?|What is the capital of Jamaica?|Kingston;Montego Bay;Nassau;Port-au-Prince
+Qual destes é um vulcão ativo do México?|Which of these is an active volcano in Mexico?|Popocatépetl;Cotopaxi;Etna;Krakatoa
+#world-fisico
+Qual é o maior oceano da Terra?|What is the largest ocean on Earth?|Pacífico~Pacific;Atlântico~Atlantic;Índico~Indian;Ártico~Arctic
+Qual é a maior ilha do mundo?|What is the largest island in the world?|Groenlândia~Greenland;Madagascar;Nova Guiné~New Guinea;Bornéu~Borneo
+Qual é o maior deserto do mundo, contando os polares?|What is the world's largest desert, counting polar ones?|Antártida~Antarctica;Saara~Sahara;Ártico~Arctic;Gobi
+Qual é o ponto mais profundo dos oceanos?|What is the deepest point of the oceans?|Fossa das Marianas~Mariana Trench;Fossa de Porto Rico~Puerto Rico Trench;Fossa de Java~Java Trench;Fossa das Aleutas~Aleutian Trench
+Qual é o maior lago de água doce do mundo em área?|Which is the world's largest freshwater lake by area?|Lago Superior~Lake Superior;Lago Vitória~Lake Victoria;Lago Baikal~Lake Baikal;Lago Huron~Lake Huron
+Qual é o único continente sem nenhum país?|Which is the only continent with no countries?|Antártida~Antarctica;Oceania;Europa~Europe;América do Sul~South America
+Qual é o lago mais profundo do mundo?|What is the world's deepest lake?|Baikal;Tanganica~Tanganyika;Titicaca;Vitória~Victoria
+Qual é a montanha mais alta do mundo acima do nível do mar?|What is the world's highest mountain above sea level?|Everest;K2;Kangchenjunga;Aconcágua~Aconcagua
+Qual é o nome da linha imaginária de 0° de latitude?|What is the imaginary 0° line of latitude called?|Equador~Equator;Trópico de Câncer~Tropic of Cancer;Meridiano de Greenwich~Prime Meridian;Círculo Polar Ártico~Arctic Circle
+Qual é o maior país do mundo em área?|Which is the largest country in the world by area?|Rússia~Russia;Canadá~Canada;China;Estados Unidos~United States
+#world-hist
+A primeira volta ao mundo (1519–1522) foi iniciada sob o comando de quem?|Who commanded the first circumnavigation (1519–1522) at its start?|Fernão de Magalhães~Ferdinand Magellan;Vasco da Gama;Cristóvão Colombo~Christopher Columbus;James Cook
+Em que ano terminou a Segunda Guerra Mundial?|In what year did World War II end?|1945;1939;1918;1950
+Qual civilização construiu as pirâmides de Gizé?|Which civilization built the pyramids of Giza?|Egípcia~Egyptian;Maia~Maya;Mesopotâmica~Mesopotamian;Romana~Roman
+Em que ano foi fundada a ONU?|In what year was the United Nations founded?|1945;1919;1957;1960
+Quem inventou a prensa de tipos móveis na Europa, por volta de 1450?|Who invented the movable-type printing press in Europe around 1450?|Johannes Gutenberg;Leonardo da Vinci;Martinho Lutero~Martin Luther;Galileu~Galileo
+Em que ano Constantinopla caiu para os otomanos?|In what year did Constantinople fall to the Ottomans?|1453;1204;1492;1683
+Em que ano ocorreu a Revolução Russa que derrubou o czar?|In what year did the Russian Revolution that toppled the tsar occur?|1917;1905;1922;1945
+Em que ano Colombo chegou à América?|In what year did Columbus reach the Americas?|1492;1500;1453;1519
+Em que ano a União Soviética se dissolveu?|In what year did the Soviet Union dissolve?|1991;1989;1985;2000
+Quem foi o primeiro ser humano a ir ao espaço, em 1961?|Who was the first human in space, in 1961?|Yuri Gagarin;Neil Armstrong;Alan Shepard;Valentina Tereshkova
+#brasil-geo
+Qual é a capital do Brasil?|What is the capital of Brazil?|Brasília~Brasília;Rio de Janeiro;São Paulo;Salvador
+Qual é o maior estado brasileiro em área?|Which is Brazil's largest state by area?|Amazonas;Pará;Mato Grosso;Minas Gerais
+Qual é o ponto mais alto do Brasil?|What is Brazil's highest point?|Pico da Neblina;Pico da Bandeira;Monte Roraima;Pedra da Mina
+Qual bioma ocupa a maior parte do território brasileiro?|Which biome covers most of Brazil's territory?|Amazônia~Amazon;Cerrado;Mata Atlântica~Atlantic Forest;Caatinga
+Quantos estados tem o Brasil (sem contar o Distrito Federal)?|How many states does Brazil have (not counting the Federal District)?|26;27;25;24
+Qual é o maior rio inteiramente brasileiro?|Which is the longest river lying entirely in Brazil?|São Francisco;Tocantins;Paraná~Paraná;Madeira
+As Cataratas do Iguaçu ficam na fronteira com qual país?|The Iguazu Falls lie on the border with which country?|Argentina;Paraguai~Paraguay;Uruguai~Uruguay;Bolívia~Bolivia
+Qual é o menor estado brasileiro em área?|Which is Brazil's smallest state by area?|Sergipe;Alagoas;Rio de Janeiro;Espírito Santo
+Qual é a região brasileira mais populosa?|Which is Brazil's most populous region?|Sudeste~Southeast;Nordeste~Northeast;Sul~South;Norte~North
+Qual é a capital do Rio Grande do Norte?|What is the capital of Rio Grande do Norte?|Natal;Mossoró;Fortaleza;João Pessoa
+#brasil-hist
+Quem proclamou a independência do Brasil, em 1822?|Who proclaimed Brazil's independence in 1822?|Dom Pedro I;Dom João VI;Dom Pedro II;Tiradentes
+Qual lei aboliu a escravidão no Brasil, em 1888?|Which law abolished slavery in Brazil in 1888?|Lei Áurea~Golden Law;Lei do Ventre Livre~Law of the Free Womb;Lei Eusébio de Queirós~Eusébio de Queirós Law;Lei dos Sexagenários~Sexagenarian Law
+Em que ano foi proclamada a República no Brasil?|In what year was the Republic proclaimed in Brazil?|1889;1822;1888;1930
+Qual cidade foi a capital do Brasil de 1763 a 1960?|Which city was Brazil's capital from 1763 to 1960?|Rio de Janeiro;Salvador;São Paulo;Brasília
+Em que ano foi inaugurada Brasília?|In what year was Brasília inaugurated?|1960;1956;1964;1950
+Qual foi a primeira capital do Brasil colonial?|What was the first capital of colonial Brazil?|Salvador;Rio de Janeiro;Olinda;São Vicente
+Quem liderou o Brasil durante o Estado Novo (1937–1945)?|Who led Brazil during the Estado Novo (1937–1945)?|Getúlio Vargas;Juscelino Kubitschek;Eurico Gaspar Dutra;Jânio Quadros
+Em que ano ocorreu o golpe militar que iniciou a ditadura no Brasil?|In what year did the military coup that began Brazil's dictatorship occur?|1964;1930;1968;1985
+Em que ano foi promulgada a atual Constituição brasileira?|In what year was Brazil's current Constitution promulgated?|1988;1946;1967;1824
+Em que ano foi lançado o Plano Real?|In what year was the Plano Real launched?|1994;1986;1990;1999
+#japan
+Qual é a capital do Japão?|What is the capital of Japan?|Tóquio~Tokyo;Quioto~Kyoto;Osaka;Hiroshima
+Qual é a montanha mais alta e símbolo do Japão?|Which is Japan's highest mountain and national symbol?|Monte Fuji~Mount Fuji;Monte Aso~Mount Aso;Monte Ontake~Mount Ontake;Monte Tate~Mount Tate
+Quantos sistemas de escrita o japonês usa no dia a dia?|How many writing systems does Japanese use day to day?|Três (kanji, hiragana e katakana)~Three (kanji, hiragana and katakana);Um~One;Dois~Two;Quatro~Four
+Quais são as quatro ilhas principais do Japão: Honshu, Hokkaido, Kyushu e...?|What are Japan's four main islands: Honshu, Hokkaido, Kyushu and...?|Shikoku;Okinawa;Sado;Awaji
+Como se chama o trem-bala japonês?|What is Japan's bullet train called?|Shinkansen;Maglev;TGV;Eurostar
+Qual é a moeda do Japão?|What is Japan's currency?|Iene~Yen;Won;Yuan;Rupia~Rupee
+Qual é o esporte tradicional japonês de lutadores de grande porte?|Which traditional Japanese sport features large-bodied wrestlers?|Sumô~Sumo;Judô~Judo;Caratê~Karate;Kendo
+Como se chamava o comandante militar que governava o Japão feudal?|What was the military ruler of feudal Japan called?|Xogum~Shogun;Samurai;Daimyo;Mikado
+Qual flor simboliza a primavera no Japão?|Which flower symbolizes spring in Japan?|Cerejeira (sakura)~Cherry blossom (sakura);Lótus~Lotus;Crisântemo~Chrysanthemum;Peônia~Peony
+Em que ano os Jogos Olímpicos de Tóquio estavam originalmente marcados (e foram adiados)?|In which year were the Tokyo Olympics originally scheduled (before being postponed)?|2020;2016;2024;2012
+
+#nat-oceanos
+Qual é o maior oceano do planeta?|Which is the largest ocean on Earth?|Pacífico~Pacific;Atlântico~Atlantic;Índico~Indian;Ártico~Arctic
+Qual é o ponto mais profundo dos oceanos?|What is the deepest point in the oceans?|Fossa das Marianas~Mariana Trench;Fossa de Porto Rico~Puerto Rico Trench;Fossa de Java~Java Trench;Fossa das Filipinas~Philippine Trench
+Qual mar é tão salgado que se flutua com facilidade?|Which sea is so salty that people float easily?|Mar Morto~Dead Sea;Mar Báltico~Baltic Sea;Mar Negro~Black Sea;Mar Vermelho~Red Sea
+Qual oceano banha a costa leste do Brasil?|Which ocean washes Brazil's east coast?|Atlântico~Atlantic;Pacífico~Pacific;Índico~Indian;Ártico~Arctic
+Qual é o maior sistema de recifes de coral do mundo?|What is the world's largest coral reef system?|Grande Barreira de Corais~Great Barrier Reef;Recife de Belize~Belize Barrier Reef;Recifes de Abrolhos~Abrolhos Reefs;Recife do Mar Vermelho~Red Sea Reef
+Qual é o menor oceano?|Which is the smallest ocean?|Ártico~Arctic;Índico~Indian;Atlântico~Atlantic;Pacífico~Pacific
+Qual mar separa a Europa da África?|Which sea lies between Europe and Africa?|Mar Mediterrâneo~Mediterranean Sea;Mar Negro~Black Sea;Mar do Norte~North Sea;Mar Cáspio~Caspian Sea
+Que parte da superfície da Terra é coberta por água, aproximadamente?|Roughly how much of Earth's surface is covered by water?|71%;50%;60%;85%
+
+#nat-rios
+Qual rio tem a maior vazão do mundo?|Which river has the greatest discharge in the world?|Amazonas~Amazon;Nilo~Nile;Mississippi;Yangtzé~Yangtze
+Qual rio atravessa o Egito?|Which river flows through Egypt?|Nilo~Nile;Níger~Niger;Congo;Zambeze~Zambezi
+Qual lago de água doce tem o maior volume do mundo?|Which freshwater lake has the greatest volume in the world?|Baikal;Superior;Vitória~Victoria;Tanganica~Tanganyika
+Qual cachoeira fica na fronteira entre Zâmbia e Zimbábue?|Which waterfall lies on the Zambia–Zimbabwe border?|Cataratas Vitória~Victoria Falls;Cataratas do Iguaçu~Iguazu Falls;Cataratas do Niágara~Niagara Falls;Salto Ángel~Angel Falls
+Qual é a cachoeira mais alta do mundo?|What is the tallest waterfall in the world?|Salto Ángel~Angel Falls;Cataratas Vitória~Victoria Falls;Tugela;Yosemite
+Qual rio passa por Paris?|Which river runs through Paris?|Sena~Seine;Reno~Rhine;Danúbio~Danube;Loire
+Qual é o rio mais longo da Europa?|Which is the longest river in Europe?|Volga;Danúbio~Danube;Reno~Rhine;Elba
+Os Grandes Lagos ficam na fronteira dos EUA com qual país?|The Great Lakes lie on the border between the US and which country?|Canadá~Canada;México~Mexico;Cuba;Groenlândia~Greenland
+
+#nat-vulcoes
+O "Círculo de Fogo" cerca qual oceano?|The "Ring of Fire" surrounds which ocean?|Pacífico~Pacific;Atlântico~Atlantic;Índico~Indian;Ártico~Arctic
+Qual vulcão destruiu Pompeia no ano 79?|Which volcano destroyed Pompeii in AD 79?|Vesúvio~Vesuvius;Etna;Estrômboli~Stromboli;Santorini
+Qual vulcão ativo da Sicília é o mais alto da Europa?|Which active volcano in Sicily is the tallest in Europe?|Etna;Vesúvio~Vesuvius;Estrômboli~Stromboli;Teide
+Em que país fica o monte Fuji?|In which country is Mount Fuji?|Japão~Japan;China;Coreia do Sul~South Korea;Indonésia~Indonesia
+O que a escala Richter mede?|What does the Richter scale measure?|A magnitude de terremotos~The magnitude of earthquakes;A velocidade do vento~Wind speed;A temperatura~Temperature;A quantidade de chuva~Rainfall
+Qual ilha do Atlântico Norte é famosa por gêiseres e vulcões?|Which North Atlantic island is famous for geysers and volcanoes?|Islândia~Iceland;Irlanda~Ireland;Groenlândia~Greenland;Terra Nova~Newfoundland
+Qual é o maior vulcão do Sistema Solar, em Marte?|What is the largest volcano in the Solar System, on Mars?|Monte Olimpo~Olympus Mons;Monte Everest;Mauna Loa;Monte Fuji
+Qual erupção de 1883, na Indonésia, foi ouvida a milhares de quilômetros?|Which 1883 eruption in Indonesia was heard thousands of kilometres away?|Krakatoa;Tambora;Pinatubo;Merapi
+
+#nat-desertos
+Qual é o maior deserto quente do mundo?|Which is the world's largest hot desert?|Saara~Sahara;Arábia~Arabian;Gobi;Kalahari
+Qual deserto do Chile é um dos mais secos do planeta?|Which Chilean desert is one of the driest on Earth?|Atacama;Mojave;Namibe~Namib;Thar
+Qual deserto fica entre a China e a Mongólia?|Which desert lies between China and Mongolia?|Gobi;Saara~Sahara;Kalahari;Sonora
+Contando os desertos frios, qual é o maior do planeta?|Counting cold deserts, which is the largest on Earth?|Antártico~Antarctic;Saara~Sahara;Ártico~Arctic;Gobi
+Em que continente fica o deserto do Kalahari?|On which continent is the Kalahari Desert?|África~Africa;Ásia~Asia;Oceania;América do Sul~South America
+O que é um oásis?|What is an oasis?|Uma área fértil no deserto, com água~A fertile spot in the desert with water;Uma duna gigante~A giant dune;Uma tempestade de areia~A sandstorm;Um tipo de camelo~A type of camel
+Qual deserto norte-americano abriga o Vale da Morte?|Which North American desert contains Death Valley?|Mojave;Sonora;Chihuahua;Gobi
+Em que país fica o Salar de Uyuni, o maior deserto de sal do mundo?|In which country is Salar de Uyuni, the world's largest salt flat?|Bolívia~Bolivia;Chile;Argentina;Peru
+
+#nat-animais
+Qual é o maior animal do planeta?|What is the largest animal on Earth?|Baleia-azul~Blue whale;Elefante-africano~African elephant;Tubarão-baleia~Whale shark;Girafa~Giraffe
+Qual é o animal terrestre mais rápido?|What is the fastest land animal?|Guepardo~Cheetah;Leão~Lion;Antílope~Antelope;Avestruz~Ostrich
+Qual ave que não voa vive na Antártida?|Which flightless bird lives in Antarctica?|Pinguim~Penguin;Avestruz~Ostrich;Kiwi;Emu
+Em qual país vivem cangurus selvagens?|In which country do wild kangaroos live?|Austrália~Australia;Nova Zelândia~New Zealand;África do Sul~South Africa;Brasil~Brazil
+Qual é o único mamífero capaz de voar de verdade?|Which is the only mammal capable of true flight?|Morcego~Bat;Esquilo-voador~Flying squirrel;Pangolim~Pangolin;Colugo
+Qual grande felino vive no Pantanal?|Which big cat lives in the Pantanal?|Onça-pintada~Jaguar;Leão~Lion;Tigre~Tiger;Leopardo~Leopard
+Qual animal tem o pescoço mais longo?|Which animal has the longest neck?|Girafa~Giraffe;Avestruz~Ostrich;Camelo~Camel;Cisne~Swan
+Onde vivem os pandas-gigantes em estado selvagem?|Where do wild giant pandas live?|China;Japão~Japan;Índia~India;Vietnã~Vietnam
+
+#nat-florestas
+Qual é a maior floresta tropical do mundo?|Which is the world's largest tropical rainforest?|Amazônia~Amazon;Congo;Daintree;Sundarbans
+Qual bioma do Brasil central tem árvores de troncos retorcidos?|Which biome of central Brazil has twisted-trunk trees?|Cerrado;Caatinga;Pampa;Mata Atlântica~Atlantic Forest
+Qual é o maior bioma do Brasil em área?|Which is Brazil's largest biome by area?|Amazônia~Amazon;Cerrado;Mata Atlântica~Atlantic Forest;Caatinga
+Qual bioma de coníferas é típico do norte do Canadá e da Sibéria?|Which conifer biome is typical of northern Canada and Siberia?|Taiga;Savana~Savanna;Tundra;Pradaria~Prairie
+O Serengeti, na Tanzânia, é exemplo de qual bioma?|The Serengeti in Tanzania is an example of which biome?|Savana~Savanna;Taiga;Deserto~Desert;Manguezal~Mangrove
+Qual árvore gigante da Califórnia está entre os maiores seres vivos?|Which giant Californian tree is among the largest living things?|Sequoia;Baobá~Baobab;Eucalipto~Eucalyptus;Ipê~Trumpet tree
+Qual gás as plantas absorvem na fotossíntese?|Which gas do plants absorb in photosynthesis?|Gás carbônico~Carbon dioxide;Oxigênio~Oxygen;Nitrogênio~Nitrogen;Hélio~Helium
+Qual bioma, exclusivo do Brasil, cobre o Nordeste semiárido?|Which biome, found only in Brazil, covers the semi-arid Northeast?|Caatinga;Pampa;Pantanal;Cerrado
+
+#nat-clima
+Como se chama o aquecimento anormal das águas do Pacífico que altera o clima?|What is the abnormal warming of Pacific waters that alters climate called?|El Niño;La Niña;Monção~Monsoon;Corrente do Golfo~Gulf Stream
+Como são chamados os furacões do Pacífico noroeste?|What are hurricanes called in the northwest Pacific?|Tufões~Typhoons;Tornados~Tornadoes;Tsunamis;Monções~Monsoons
+Qual é o lugar mais frio da Terra?|What is the coldest place on Earth?|Antártida~Antarctica;Sibéria~Siberia;Groenlândia~Greenland;Alasca~Alaska
+O que causa as estações do ano?|What causes the seasons?|A inclinação do eixo da Terra~The tilt of Earth's axis;A distância do Sol~The distance from the Sun;As manchas solares~Sunspots;As fases da Lua~The Moon's phases
+Qual linha imaginária divide a Terra nos hemisférios Norte e Sul?|Which imaginary line splits Earth into the northern and southern hemispheres?|Equador~Equator;Meridiano de Greenwich~Prime Meridian;Trópico de Capricórnio~Tropic of Capricorn;Círculo Polar Ártico~Arctic Circle
+A aurora boreal acontece principalmente perto de qual região?|The northern lights occur mainly near which region?|Polo Norte~North Pole;Equador~Equator;Polo Sul~South Pole;Trópicos~Tropics
+Em qual camada da atmosfera ocorre o clima?|In which atmospheric layer does weather occur?|Troposfera~Troposphere;Estratosfera~Stratosphere;Mesosfera~Mesosphere;Exosfera~Exosphere
+Qual instrumento mede a pressão do ar?|Which instrument measures air pressure?|Barômetro~Barometer;Termômetro~Thermometer;Higrômetro~Hygrometer;Anemômetro~Anemometer
+
+#nat-ilhas
+Qual é a maior ilha do mundo, sem contar continentes?|Which is the world's largest island, not counting continents?|Groenlândia~Greenland;Nova Guiné~New Guinea;Bornéu~Borneo;Madagascar
+Qual arquipélago do Equador inspirou Darwin?|Which Ecuadorian archipelago inspired Darwin?|Galápagos;Fernando de Noronha;Canárias~Canary Islands;Açores~Azores
+Qual país é formado por mais de 17 mil ilhas?|Which country is made up of more than 17,000 islands?|Indonésia~Indonesia;Filipinas~Philippines;Japão~Japan;Maldivas~Maldives
+Qual é a maior ilha do Mediterrâneo?|What is the largest island in the Mediterranean?|Sicília~Sicily;Sardenha~Sardinia;Creta~Crete;Chipre~Cyprus
+A ilha de Páscoa pertence a qual país?|To which country does Easter Island belong?|Chile;Peru;Equador~Ecuador;Polinésia Francesa~French Polynesia
+Qual país insular fica ao sul da Índia?|Which island nation lies south of India?|Sri Lanka;Madagascar;Cuba;Filipinas~Philippines
+Qual arquipélago de Pernambuco é famoso pelo mergulho?|Which archipelago off Pernambuco is famous for diving?|Fernando de Noronha;Abrolhos;Ilhabela;Marajó
+Qual país insular é o menor do mundo em área?|Which island country is the smallest in area?|Nauru;Tuvalu;Maldivas~Maldives;Malta
+
+#nat-montanhas
+Qual é a cordilheira mais longa do mundo em terra?|Which is the longest mountain range on land?|Andes;Himalaia~Himalayas;Rochosas~Rocky Mountains;Alpes~Alps
+Qual é a montanha mais alta da África?|Which is the highest mountain in Africa?|Quilimanjaro~Kilimanjaro;Monte Quênia~Mount Kenya;Monte Stanley;Atlas
+Qual é a montanha mais alta do Brasil?|Which is the highest mountain in Brazil?|Pico da Neblina;Pico da Bandeira;Monte Roraima;Pedra da Mina
+Qual cordilheira da Rússia separa a Europa da Ásia?|Which Russian range separates Europe from Asia?|Montes Urais~Ural Mountains;Cáucaso~Caucasus;Alpes~Alps;Cárpatos~Carpathians
+Qual é a montanha mais alta da América do Norte?|Which is the highest mountain in North America?|Denali;Monte Logan;Monte Whitney;Pico de Orizaba
+Qual é a montanha mais alta do mundo acima do nível do mar?|What is the world's highest mountain above sea level?|Everest;K2;Kangchenjunga;Lhotse
+Qual é o pico mais alto dos Alpes?|Which is the highest peak in the Alps?|Monte Branco~Mont Blanc;Matterhorn;Eiger;Jungfrau
+Como se chama a grande rocha vermelha sagrada no centro da Austrália?|What is the great sacred red rock in central Australia called?|Uluru;Monte Kosciuszko~Mount Kosciuszko;Monte Cook~Mount Cook;Monte Warning~Mount Warning
+
+#nat-planeta
+Qual é o maior continente em área?|Which is the largest continent by area?|Ásia~Asia;África~Africa;América do Norte~North America;Europa~Europe
+Qual continente não tem população permanente?|Which continent has no permanent population?|Antártida~Antarctica;Oceania;Europa~Europe;América do Sul~South America
+Qual camada da Terra fica entre a crosta e o núcleo?|Which layer of Earth lies between the crust and the core?|Manto~Mantle;Litosfera~Lithosphere;Atmosfera~Atmosphere;Hidrosfera~Hydrosphere
+Quanto tempo a Terra leva para dar uma volta ao redor do Sol?|How long does Earth take to orbit the Sun?|Cerca de 365 dias~About 365 days;Cerca de 30 dias~About 30 days;24 horas~24 hours;10 anos~10 years
+Qual é o ponto mais baixo em terra firme?|What is the lowest point on dry land?|Mar Morto (margem)~Dead Sea shore;Vale da Morte~Death Valley;Depressão de Qattara~Qattara Depression;Lago Assal
+Qual é o satélite natural da Terra?|What is Earth's natural satellite?|Lua~Moon;Fobos~Phobos;Titã~Titan;Europa
+Quantos países-membros tem a ONU?|How many member states does the UN have?|193;195;180;204
+Qual é o maior planeta do Sistema Solar?|Which is the largest planet in the Solar System?|Júpiter~Jupiter;Saturno~Saturn;Netuno~Neptune;Terra~Earth
+
+#mar-antigo
+Qual é a única das Sete Maravilhas do Mundo Antigo que ainda existe?|Which of the Seven Wonders of the Ancient World still exists?|Grande Pirâmide de Gizé~Great Pyramid of Giza;Colosso de Rodes~Colossus of Rhodes;Farol de Alexandria~Lighthouse of Alexandria;Mausoléu de Halicarnasso~Mausoleum at Halicarnassus
+Onde ficavam, segundo a tradição, os Jardins Suspensos?|According to tradition, where were the Hanging Gardens?|Babilônia~Babylon;Atenas~Athens;Roma~Rome;Cartago~Carthage
+O Farol de Alexandria ficava em qual país atual?|In which present-day country stood the Lighthouse of Alexandria?|Egito~Egypt;Grécia~Greece;Turquia~Turkey;Líbia~Libya
+O Colosso de Rodes representava qual deus?|Which god did the Colossus of Rhodes represent?|Hélio~Helios;Zeus;Apolo~Apollo;Posêidon~Poseidon
+Em que local ficava a estátua de Zeus, uma das maravilhas?|Where did the statue of Zeus, one of the wonders, stand?|Olímpia~Olympia;Delfos~Delphi;Atenas~Athens;Esparta~Sparta
+O Templo de Ártemis ficava em Éfeso, hoje em qual país?|The Temple of Artemis stood at Ephesus, now in which country?|Turquia~Turkey;Grécia~Greece;Egito~Egypt;Itália~Italy
+O Mausoléu de Halicarnasso foi construído para qual governante?|For which ruler was the Mausoleum at Halicarnassus built?|Mausolo~Mausolus;Dario~Darius;Ciro~Cyrus;Xerxes
+Quantas eram as maravilhas do mundo antigo?|How many wonders were there in the ancient world?|7;5;10;12
+
+#mar-moderno
+Qual país abriga Petra, a cidade esculpida na rocha?|Which country is home to Petra, the city carved into rock?|Jordânia~Jordan;Egito~Egypt;Síria~Syria;Israel
+Machu Picchu fica em qual país?|In which country is Machu Picchu?|Peru;Bolívia~Bolivia;Equador~Ecuador;Colômbia~Colombia
+Em que cidade fica o Cristo Redentor?|In which city is Christ the Redeemer?|Rio de Janeiro;São Paulo;Salvador;Brasília
+O Taj Mahal foi construído como túmulo para quem?|For whom was the Taj Mahal built as a tomb?|Mumtaz Mahal;Nur Jahan;Cleópatra~Cleopatra;Hatshepsut
+Chichén Itzá foi uma cidade de qual civilização?|Chichén Itzá was a city of which civilization?|Maia~Maya;Asteca~Aztec;Inca;Olmeca~Olmec
+O Coliseu fica em qual cidade?|In which city is the Colosseum?|Roma~Rome;Atenas~Athens;Milão~Milan;Nápoles~Naples
+A Grande Muralha fica em qual país?|In which country is the Great Wall?|China;Mongólia~Mongolia;Coreia do Sul~South Korea;Japão~Japan
+Em que ano foram escolhidas as Novas Sete Maravilhas do Mundo?|In what year were the New Seven Wonders of the World chosen?|2007;1999;2015;1985
+
+#mar-natureza
+As Cataratas do Iguaçu ficam na fronteira do Brasil com qual país?|The Iguazu Falls lie on Brazil's border with which country?|Argentina;Paraguai~Paraguay;Uruguai~Uruguay;Bolívia~Bolivia
+A baía de Ha Long, famosa por rochedos de calcário, fica em qual país?|Ha Long Bay, famous for limestone karsts, is in which country?|Vietnã~Vietnam;Tailândia~Thailand;China;Filipinas~Philippines
+Os dragões-de-komodo vivem em ilhas de qual país?|Komodo dragons live on islands of which country?|Indonésia~Indonesia;Austrália~Australia;Filipinas~Philippines;Madagascar
+A Montanha da Mesa (Table Mountain) fica em qual cidade?|In which city is Table Mountain?|Cidade do Cabo~Cape Town;Joanesburgo~Johannesburg;Durban;Nairóbi~Nairobi
+O Monte Everest fica na fronteira entre quais países?|On the border of which countries does Mount Everest stand?|Nepal e China~Nepal and China;Índia e Paquistão~India and Pakistan;Butão e Índia~Bhutan and India;Nepal e Índia~Nepal and India
+A Grande Barreira de Corais fica na costa de qual país?|Off the coast of which country is the Great Barrier Reef?|Austrália~Australia;Indonésia~Indonesia;Filipinas~Philippines;Brasil~Brazil
+As Cataratas do Niágara ficam na fronteira dos EUA com qual país?|Niagara Falls lies on the US border with which country?|Canadá~Canada;México~Mexico;Cuba;Groenlândia~Greenland
+O Grand Canyon fica em qual estado americano?|In which US state is the Grand Canyon?|Arizona;Califórnia~California;Utah;Nevada
+
+#rel-mundo
+Qual é a religião com mais seguidores no mundo?|Which religion has the most followers in the world?|Cristianismo~Christianity;Islamismo~Islam;Hinduísmo~Hinduism;Budismo~Buddhism
+Qual é o livro sagrado do Islã?|What is the holy book of Islam?|Alcorão~Quran;Torá~Torah;Bíblia~Bible;Vedas
+Qual religião tem Sidarta Gautama (Buda) como fundador?|Which religion has Siddhartha Gautama (the Buddha) as its founder?|Budismo~Buddhism;Hinduísmo~Hinduism;Jainismo~Jainism;Siquismo~Sikhism
+Qual é a cidade mais sagrada do Islã, destino da peregrinação?|Which is Islam's holiest city, the destination of pilgrimage?|Meca~Mecca;Medina;Jerusalém~Jerusalem;Bagdá~Baghdad
+Qual livro sagrado do judaísmo traz os cinco primeiros livros da Bíblia?|Which Jewish holy book contains the first five books of the Bible?|Torá~Torah;Talmude~Talmud;Alcorão~Quran;Upanixades~Upanishads
+O hinduísmo surgiu em qual região?|In which region did Hinduism arise?|Subcontinente indiano~Indian subcontinent;China;Arábia~Arabia;Egito~Egypt
+Qual cidade é sagrada para judeus, cristãos e muçulmanos?|Which city is holy to Jews, Christians and Muslims?|Jerusalém~Jerusalem;Roma~Rome;Meca~Mecca;Benares~Varanasi
+O xintoísmo é a religião tradicional de qual país?|Shinto is the traditional religion of which country?|Japão~Japan;Coreia do Sul~South Korea;China;Tailândia~Thailand
+Quantos são os pilares do Islã?|How many pillars does Islam have?|5;3;7;10
+
+#rel-festas
+Qual festa cristã celebra o nascimento de Jesus?|Which Christian holiday celebrates the birth of Jesus?|Natal~Christmas;Páscoa~Easter;Pentecostes~Pentecost;Epifania~Epiphany
+O Ramadã é o mês de jejum de qual religião?|Ramadan is the fasting month of which religion?|Islamismo~Islam;Judaísmo~Judaism;Hinduísmo~Hinduism;Budismo~Buddhism
+O Diwali, festival das luzes, é celebrado principalmente por qual religião?|Diwali, the festival of lights, is celebrated mainly by which religion?|Hinduísmo~Hinduism;Islamismo~Islam;Cristianismo~Christianity;Xintoísmo~Shinto
+Qual símbolo de seis pontas representa o judaísmo?|Which six-pointed symbol represents Judaism?|Estrela de Davi~Star of David;Crescente~Crescent;Om;Yin-yang
+O símbolo "Om" é associado principalmente a qual religião?|The "Om" symbol is mainly associated with which religion?|Hinduísmo~Hinduism;Islamismo~Islam;Judaísmo~Judaism;Cristianismo~Christianity
+O Yom Kipur é um dia de jejum e perdão de qual religião?|Yom Kippur is a day of fasting and atonement in which religion?|Judaísmo~Judaism;Islamismo~Islam;Hinduísmo~Hinduism;Budismo~Buddhism
+O Vesak celebra o nascimento, a iluminação e a morte de quem?|Vesak celebrates the birth, enlightenment and death of whom?|Buda~Buddha;Maomé~Muhammad;Jesus;Guru Nanak
+Em que país fica a Basílica de São Pedro?|In which country is St. Peter's Basilica?|Vaticano~Vatican City;Itália~Italy;Espanha~Spain;Israel
+
+#mun-idiomas
+Qual idioma é oficial em Angola e em Moçambique?|Which language is official in both Angola and Mozambique?|Português~Portuguese;Espanhol~Spanish;Francês~French;Inglês~English
+Qual país sul-americano tem o holandês como idioma oficial?|Which South American country has Dutch as its official language?|Suriname;Guiana~Guyana;Uruguai~Uruguay;Paraguai~Paraguay
+Quantos idiomas nacionais tem a Suíça?|How many national languages does Switzerland have?|4;2;3;5
+Qual é o idioma nativo mais falado do mundo?|Which is the most spoken native language in the world?|Mandarim~Mandarin;Espanhol~Spanish;Inglês~English;Hindi
+Em qual destes países o suaíli é língua oficial?|In which of these countries is Swahili an official language?|Tanzânia~Tanzania;Nigéria~Nigeria;Gana~Ghana;Egito~Egypt
+Qual é a língua oficial do Irã?|What is the official language of Iran?|Persa (farsi)~Persian (Farsi);Árabe~Arabic;Turco~Turkish;Urdu
+Qual língua indígena é oficial no Peru junto com o espanhol?|Which indigenous language is official in Peru alongside Spanish?|Quíchua~Quechua;Guarani;Maia~Maya;Mapudungun
+Qual é a língua nacional das Filipinas, baseada no tagalo?|What is the national language of the Philippines, based on Tagalog?|Filipino;Cebuano;Espanhol~Spanish;Malaio~Malay
+Qual idioma é oficial na Áustria?|Which language is official in Austria?|Alemão~German;Húngaro~Hungarian;Italiano~Italian;Tcheco~Czech
+Qual língua é oficial na Argélia, no Egito e no Marrocos?|Which language is official in Algeria, Egypt and Morocco?|Árabe~Arabic;Francês~French;Berbere~Berber;Inglês~English
+
+#mun-escritas
+Qual alfabeto é usado para escrever o russo?|Which alphabet is used to write Russian?|Cirílico~Cyrillic;Latino~Latin;Grego~Greek;Árabe~Arabic
+O hangul é a escrita de qual idioma?|Hangul is the writing system of which language?|Coreano~Korean;Japonês~Japanese;Mandarim~Mandarin;Vietnamita~Vietnamese
+Qual destas escritas é lida da direita para a esquerda?|Which of these scripts is read from right to left?|Árabe~Arabic;Cirílico~Cyrillic;Latino~Latin;Grego~Greek
+Quantos sons básicos tem o hiragana (sem variações)?|How many basic sounds does hiragana have (without variants)?|46;26;51;100
+Qual idioma usa os caracteres chamados kanji?|Which language uses characters called kanji?|Japonês~Japanese;Coreano~Korean;Tailandês~Thai;Vietnamita~Vietnamese
+Pinyin é um sistema de romanização de qual idioma?|Pinyin is a romanization system for which language?|Mandarim~Mandarin;Japonês~Japanese;Coreano~Korean;Tailandês~Thai
+Qual destes países usa oficialmente o alfabeto cirílico?|Which of these countries officially uses the Cyrillic alphabet?|Bulgária~Bulgaria;Romênia~Romania;Grécia~Greece;Eslováquia~Slovakia
+Qual alfabeto escreve o vietnamita?|Which alphabet writes Vietnamese?|Latino com acentos~Latin with accents;Chinês~Chinese;Cirílico~Cyrillic;Khmer
+Qual rei é creditado pela criação do hangul no século XV?|Which king is credited with creating hangul in the 15th century?|Sejong;Taejo;Kublai Khan;Kangxi
+Quantos tons tem o mandarim padrão (sem contar o neutro)?|How many tones does standard Mandarin have (not counting the neutral one)?|4;3;5;6
+
+#mun-moedas
+Qual é a moeda do Japão?|What is the currency of Japan?|Iene~Yen;Won;Yuan;Rupia~Rupee
+Qual é a moeda da Suíça?|What is the currency of Switzerland?|Franco suíço~Swiss franc;Euro;Coroa suíça~Swiss krone;Libra~Pound
+Qual é a moeda da Índia?|What is the currency of India?|Rupia~Rupee;Rial;Taka;Dinar
+Qual é a moeda da Rússia?|What is the currency of Russia?|Rublo~Ruble;Zloty;Hryvnia;Lari
+Qual é a moeda da África do Sul?|What is the currency of South Africa?|Rand;Naira;Shilling;Cedi
+Qual país da União Europeia usa o zloty?|Which European Union country uses the zloty?|Polônia~Poland;República Tcheca~Czech Republic;Hungria~Hungary;Romênia~Romania
+Qual é a moeda da Turquia?|What is the currency of Turkey?|Lira;Dinar;Rial;Dirham
+Qual é a moeda da Coreia do Sul?|What is the currency of South Korea?|Won;Iene~Yen;Yuan;Baht
+Qual é a moeda da Tailândia?|What is the currency of Thailand?|Baht;Dong;Ringgit;Kip
+Qual é a moeda do Vietnã?|What is the currency of Vietnam?|Dong;Baht;Riel;Kip
+
+#mun-moedas2
+Qual é a moeda mais negociada do mundo?|Which is the most traded currency in the world?|Dólar americano~US dollar;Euro;Iene~Yen;Libra esterlina~Pound sterling
+Em que ano o real foi lançado no Brasil?|In what year was the real launched in Brazil?|1994;1986;1990;2000
+Qual país sul-americano usa o dólar americano como moeda oficial?|Which South American country uses the US dollar as its official currency?|Equador~Ecuador;Chile;Colômbia~Colombia;Peru
+O que significa "renminbi", nome oficial da moeda chinesa?|What does "renminbi", the official name of China's currency, mean?|Moeda do povo~The people's currency;Ouro do imperador~The emperor's gold;Prata do rio~River silver;Dinheiro do céu~Heaven's money
+Qual é a moeda em uso mais antiga do mundo?|Which is the oldest currency still in use?|Libra esterlina~Pound sterling;Dólar~Dollar;Euro;Rupia~Rupee
+Qual moeda tem o maior valor unitário em relação ao dólar?|Which currency has the highest unit value against the dollar?|Dinar do Kuwait~Kuwaiti dinar;Libra esterlina~Pound sterling;Euro;Franco suíço~Swiss franc
+O franco CFA é usado em países de qual região?|In which region are CFA franc countries found?|África Ocidental e Central~West and Central Africa;Sudeste Asiático~Southeast Asia;América Central~Central America;Oriente Médio~Middle East
+Qual é a moeda do México?|What is the currency of Mexico?|Peso mexicano~Mexican peso;Dólar mexicano~Mexican dollar;Real;Quetzal
+Qual é a moeda do Reino Unido?|What is the currency of the United Kingdom?|Libra esterlina~Pound sterling;Euro;Coroa~Krone;Franco~Franc
+Qual é a moeda da Argentina?|What is the currency of Argentina?|Peso argentino~Argentine peso;Austral;Guarani;Sol
+
+#mun-capitais
+Qual é a capital da Austrália?|What is the capital of Australia?|Camberra~Canberra;Sydney;Melbourne;Perth
+Qual é a capital do Canadá?|What is the capital of Canada?|Ottawa;Toronto;Vancouver;Montreal
+Qual é a capital da Turquia?|What is the capital of Turkey?|Ancara~Ankara;Istambul~Istanbul;Izmir;Bursa
+Qual é a capital da Suíça?|What is the capital of Switzerland?|Berna~Bern;Zurique~Zurich;Genebra~Geneva;Basileia~Basel
+Qual é a capital da Nova Zelândia?|What is the capital of New Zealand?|Wellington;Auckland;Christchurch;Hamilton
+Qual é a capital da Nigéria?|What is the capital of Nigeria?|Abuja;Lagos;Kano;Ibadã~Ibadan
+Qual é a capital do Paquistão?|What is the capital of Pakistan?|Islamabade~Islamabad;Karachi;Lahore;Peshawar
+Qual é a capital do Marrocos?|What is the capital of Morocco?|Rabat;Casablanca;Marrakech;Fez
+Qual é a capital da Tanzânia?|What is the capital of Tanzania?|Dodoma;Dar es Salaam;Zanzibar;Arusha
+Qual é a capital de Mianmar?|What is the capital of Myanmar?|Naipidó~Naypyidaw;Yangon;Mandalay;Bagan
+
+#mun-bandeiras
+Qual destes países tem bandeira quadrada?|Which of these countries has a square flag?|Suíça~Switzerland;Dinamarca~Denmark;Áustria~Austria;Suécia~Sweden
+Qual país tem um dragão na bandeira?|Which country has a dragon on its flag?|Butão~Bhutan;Japão~Japan;Camboja~Cambodia;Laos
+Qual animal aparece no escudo da bandeira do México?|Which animal appears on the coat of arms on Mexico's flag?|Águia~Eagle;Leão~Lion;Condor;Jaguar
+Qual país tem um fuzil AK-47 na bandeira?|Which country has an AK-47 on its flag?|Moçambique~Mozambique;Angola;Zimbábue~Zimbabwe;Quênia~Kenya
+Qual bandeira é considerada a mais antiga em uso contínuo?|Which flag is considered the oldest in continuous use?|Dinamarca~Denmark;Reino Unido~United Kingdom;Japão~Japan;França~France
+Quantas estrelas tem a bandeira dos Estados Unidos?|How many stars are on the flag of the United States?|50;48;52;13
+Qual país africano inspirou as cores pan-africanas (verde, amarelo e vermelho)?|Which African country inspired the pan-African colors (green, yellow and red)?|Etiópia~Ethiopia;Gana~Ghana;Nigéria~Nigeria;Egito~Egypt
+Qual país tem uma folha de bordo na bandeira?|Which country has a maple leaf on its flag?|Canadá~Canada;Nova Zelândia~New Zealand;Líbano~Lebanon;Austrália~Australia
+Qual é o lema escrito na bandeira do Brasil?|What motto is written on the flag of Brazil?|Ordem e Progresso~Order and Progress;Deus e Pátria~God and Homeland;Paz e Amor~Peace and Love;União e Força~Union and Strength
+Qual país tem a única bandeira nacional que não é retangular nem quadrada?|Which country has the only national flag that is neither rectangular nor square?|Nepal;Butão~Bhutan;Sri Lanka;Mongólia~Mongolia
+
+#mun-recordes
+Qual é o maior país do mundo em área?|Which is the largest country in the world by area?|Rússia~Russia;Canadá~Canada;China;Estados Unidos~United States
+Qual é o menor país do mundo?|Which is the smallest country in the world?|Vaticano~Vatican City;Mônaco~Monaco;San Marino;Liechtenstein
+Qual é a maior ilha do mundo (que não é continente)?|Which is the largest island in the world (not counting continents)?|Groenlândia~Greenland;Nova Guiné~New Guinea;Bornéu~Borneo;Madagascar
+Qual é o maior deserto quente do mundo?|Which is the largest hot desert in the world?|Saara~Sahara;Gobi;Kalahari;Arábico~Arabian
+Qual é o maior lago do mundo em área?|Which is the largest lake in the world by area?|Mar Cáspio~Caspian Sea;Lago Superior~Lake Superior;Lago Vitória~Lake Victoria;Lago Baikal~Lake Baikal
+Qual é o ponto mais alto da Terra acima do nível do mar?|What is the highest point on Earth above sea level?|Monte Everest~Mount Everest;K2;Aconcágua~Aconcagua;Kilimanjaro
+Qual é o ponto mais profundo dos oceanos?|What is the deepest point in the oceans?|Fossa das Marianas~Mariana Trench;Fossa de Porto Rico~Puerto Rico Trench;Fossa de Java~Java Trench;Abismo de Tonga~Tonga Trench
+Qual é o maior oceano?|Which is the largest ocean?|Pacífico~Pacific;Atlântico~Atlantic;Índico~Indian;Ártico~Arctic
+Qual é o maior país da África em área?|Which is the largest country in Africa by area?|Argélia~Algeria;Congo (RDC)~DR Congo;Sudão~Sudan;Líbia~Libya
+Qual país tem mais ilhas no mundo?|Which country has the most islands in the world?|Suécia~Sweden;Indonésia~Indonesia;Filipinas~Philippines;Japão~Japan
+
+#mun-fronteiras
+Qual país tem mais fusos horários, contando seus territórios?|Which country has the most time zones, counting its territories?|França~France;Rússia~Russia;Estados Unidos~United States;China
+Quantos fusos horários a China usa oficialmente?|How many time zones does China officially use?|1;2;3;5
+Qual destes países NÃO faz fronteira com o Brasil?|Which of these countries does NOT border Brazil?|Chile;Peru;Colômbia~Colombia;Bolívia~Bolivia
+Qual é a fronteira terrestre mais longa do mundo?|Which is the longest land border in the world?|Canadá–EUA~Canada–USA;Rússia–Cazaquistão~Russia–Kazakhstan;China–Mongólia~China–Mongolia;Argentina–Chile
+Qual destes países não tem litoral?|Which of these countries is landlocked?|Bolívia~Bolivia;Chile;Peru;Equador~Ecuador
+Qual destes países é atravessado pela Linha do Equador?|Which of these countries does the Equator cross?|Brasil~Brazil;Argentina;Chile;México~Mexico
+Qual destes países fica entre a Europa e a Ásia?|Which of these countries lies between Europe and Asia?|Turquia~Turkey;Grécia~Greece;Itália~Italy;Polônia~Poland
+Qual estreito separa a Europa da África?|Which strait separates Europe from Africa?|Gibraltar;Bósforo~Bosphorus;Ormuz~Hormuz;Málaca~Malacca
+Qual canal liga o Mediterrâneo ao Mar Vermelho?|Which canal links the Mediterranean to the Red Sea?|Suez;Panamá~Panama;Kiel;Corinto~Corinth
+Qual destes países faz fronteira com mais vizinhos terrestres?|Which of these countries borders the most neighbors by land?|China;Brasil~Brazil;Argentina;Índia~India

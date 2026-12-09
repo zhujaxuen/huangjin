@@ -1,0 +1,155 @@
+// Gera os jogos "genéricos": bandeiras por continente, estados/regiões de vários países e capitais.
+// Fontes: /tmp/ne1.geojson (admin-1), /tmp/ne2/ppf.geojson (lugares povoados) — ver PLANO.md para baixar.
+const fs=require("fs"),path=require("path");
+const R=p=>path.join(__dirname,"..",p),NE1=process.env.NE1||"/tmp/ne1.geojson",PP=process.env.PP||"/tmp/ne2/ppf.geojson";
+const world=new Function(fs.readFileSync(R("data/world.js"),"utf8")+";return{D,VB}")();
+const countries=JSON.parse(fs.readFileSync(R("data/data2.json"),"utf8")); // [pt,aliases,cont,diff,path,en,cca2]
+const minv=a=>a.reduce((x,y)=>x<y?x:y,Infinity),maxv=a=>a.reduce((x,y)=>x>y?x:y,-Infinity);const games=[],out=(id,src)=>fs.writeFileSync(R("data/gx/"+id+".js"),src);
+const CONT=[["África","América do Norte","América do Sul","Ásia","Europa","Oceania"],["Africa","North America","South America","Asia","Europe","Oceania"]];
+const capLim=n=>60*Math.max(1,Math.ceil(n*10/60-0.5));
+const lim=(n,per)=>Math.max(120,Math.min(900,Math.round(n*per/30)*30));
+// ---------- 1) bandeiras por continente
+const FC=[["africa","África","Africa","da África","of Africa"],["america-do-norte","América do Norte","North America","da América do Norte","of North America"],["america-do-sul","América do Sul","South America","da América do Sul","of South America"],["asia","Ásia","Asia","da Ásia","of Asia"],["europa","Europa","Europe","da Europa","of Europe"],["oceania","Oceania","Oceania","da Oceania","of Oceania"]];
+FC.forEach(([slug,pt,en,dePt,deEn],c)=>{const rows=countries.filter(r=>r[2]===c).map(r=>[r[0],r[1],c,1,"",r[5],r[6]]);
+ const meta={id:"fl-"+slug,t:"f",name:["Bandeiras "+dePt,"Flags "+deEn],ph:["Digite um país…","Type a country…"],lim:lim(rows.length,14),reg:[[pt],[en]],flatReg:1};
+ out(meta.id,"const D="+JSON.stringify(rows.map(r=>[r[0],r[1],0,r[3],r[4],r[5],r[6]]))+";const META="+JSON.stringify(meta)+";");
+ games.push({cc:["za","us","br","jp","fr","au"][c],id:meta.id,sec:"bandeiras",slug:["bandeiras-"+slug,"flags-"+slug],name:meta.name,n:rows.length,lim:meta.lim,type:"f",feat:c===4||c===2,
+  desc:["Digite os "+rows.length+" países "+dePt+" e veja as bandeiras serem reveladas.","Type all "+rows.length+" countries "+deEn+" and watch the flags appear."]});});
+// ---------- 1b) países por continente e rankings (mapa-múndi recortado)
+{let skip=false;const bb=rows=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;rows.forEach(r=>{const re=/([Mlz])([^Mlz]*)/g;let m,cx=0,cy=0,sub=-1;while((m=re.exec(r[4]))){if(m[1]==="z")continue;if(m[1]==="M"){sub++;const n0=(m[2].match(/-?\d*\.?\d+/g)||[]).map(Number);skip=r[6]==="dk"&&n0[0]<950}if(skip)continue;const n=(m[2].match(/-?\d*\.?\d+/g)||[]).map(Number);for(let i=0;i+1<n.length;i+=2){if(m[1]==="M"){cx=n[i];cy=n[i+1]}else{cx+=n[i];cy+=n[i+1]}x0=Math.min(x0,cx);x1=Math.max(x1,cx);y0=Math.min(y0,cy);y1=Math.max(y1,cy)}}});
+  x0-=25;x1+=25;y0-=25;y1+=25;let w=x1-x0,h=y1-y0;const a=w/h;if(a<1.45){const nw=h*1.45;x0-=(nw-w)/2;w=nw}else if(a>2.2){const nh=w/2.2;y0-=(nh-h)/2;h=nh}
+  x0=Math.max(0,Math.min(world.VB[2]-w,x0));y0=Math.max(0,Math.min(world.VB[3]-h,y0));return[Math.round(x0),Math.round(y0),Math.round(w),Math.round(h)]};
+ const ml=n=>60*Math.max(1,Math.round(n*10/60));
+ const wgame=(id,name,desc,rows,slug,o={})=>{const lm=ml(rows.length),meta={id,t:"p",name,ph:["Digite um país…","Type a country…"],lim:lm,reg:CONT,flatReg:o.flat?1:0,zoom:o.zoom?1:0};
+  const VB=o.crop?bb(rows):world.VB;
+  out(id,"const D="+JSON.stringify(rows.map(r=>r.slice(0,9)))+";const CTX="+JSON.stringify(wctx0)+";const VB="+JSON.stringify(VB)+";const META="+JSON.stringify(meta)+";");
+  games.push({id,sec:"mundo",slug,name,n:rows.length,lim:lm,type:"p",feat:!!o.feat,cc:o.cc||"",desc})};
+ const wctx0=world.D.map(r=>r[4]).join("");
+ FC.forEach(([slug,pt,en,dePt,deEn],c)=>{const rows=world.D.filter(r=>r[2]===c);if(!rows.length)return;
+  wgame("ct-"+slug,["Países "+dePt,"Countries "+deEn],["Digite os "+rows.length+" países "+dePt+" e veja o mapa ser preenchido.","Type the "+rows.length+" countries "+deEn+" and watch the map fill in."],rows,["paises-"+slug,"countries-"+slug],{crop:1,flat:1,zoom:1,cc:["za","us","br","jp","fr","au"][c],feat:c===4});});
+ const HL=JSON.parse(fs.readFileSync(R("data/hl.json"),"utf8")),byCc=Object.fromEntries(world.D.map(r=>[r[6],r]));
+ const rank=(k,n)=>HL.filter(h=>byCc[h[0]]&&h[k]>0).sort((a,b)=>b[k]-a[k]).slice(0,n).map(h=>byCc[h[0]]);
+ wgame("top-pop50",["50 países mais populosos","50 most populous countries"],["Os 50 países com mais habitantes: encontre todos no mapa-múndi.","The 50 countries with the most people: find them all on the world map."],rank(4,50),["50-paises-mais-populosos","50-most-populous-countries"],{zoom:1});
+ wgame("top-pib50",["50 maiores economias","50 biggest economies"],["Os 50 países com maior PIB: encontre todos no mapa-múndi.","The 50 countries with the highest GDP: find them all on the world map."],rank(5,50),["50-maiores-economias","50-biggest-economies"],{zoom:1});
+ wgame("top-area30",["30 maiores países em área","30 largest countries by area"],["Os 30 maiores países do mundo em extensão territorial.","The 30 largest countries in the world by land area."],rank(3,30),["30-maiores-paises","30-largest-countries"],{zoom:1});
+}
+// ---------- 2) estados e regiões
+const CFG=[ // iso_a2, unidades PT, unidades EN, "de" PT, "de" EN, singular PT, singular EN, clip, regiões(PT)
+["US","Estados","states","dos Estados Unidos","of the United States","estado","state",null,{Midwest:"Meio-Oeste",South:"Sul",West:"Oeste",Northeast:"Nordeste"}],
+["JP","Prefeituras","prefectures","do Japão","of Japan","prefeitura","prefecture",null,{Hokkaido:"Hokkaido",Tohoku:"Tohoku",Kanto:"Kanto",Chubu:"Chubu",Kinki:"Kinki",Chugoku:"Chugoku",Shikoku:"Shikoku",Kyushu:"Kyushu"}],
+["CA","Províncias e territórios","provinces and territories","do Canadá","of Canada","província","province",null,{"Eastern Canada":"Leste","Western Canada":"Oeste","Northern Canada":"Norte"}],
+["MX","Estados","states","do México","of Mexico","estado","state"],
+["AU","Estados e territórios","states and territories","da Austrália","of Australia","estado","state"],
+["RU","Regiões","regions","da Rússia","of Russia","região","region",null,{Volga:"Volga",Central:"Central",Siberian:"Sibéria",Northwestern:"Noroeste",["Far Eastern"]:"Extremo Oriente",Urals:"Urais",Southern:"Sul","North Caucasus":"Cáucaso Norte"}],
+["PY","Departamentos","departments","do Paraguai","of Paraguay","departamento","department"],
+["AR","Províncias","provinces","da Argentina","of Argentina","província","province"],
+["IN","Estados e territórios","states and territories","da Índia","of India","estado","state",null,{Northeast:"Nordeste",Central:"Centro",South:"Sul",East:"Leste",North:"Norte",West:"Oeste"}],
+["DE","Estados","states","da Alemanha","of Germany","estado","state"],
+["CO","Departamentos","departments","da Colômbia","of Colombia","departamento","department"],
+["CL","Regiões","regions","do Chile","of Chile","região","region",[-77,-56.5,-65,-17]],
+["PE","Regiões","regions","do Peru","of Peru","região","region"],
+["ID","Províncias","provinces","da Indonésia","of Indonesia","província","province"],
+["TR","Províncias","provinces","da Turquia","of Turkey","província","province"],
+["UY","Departamentos","departments","do Uruguai","of Uruguay","departamento","department"],
+["BO","Departamentos","departments","da Bolívia","of Bolivia","departamento","department"],
+["VE","Estados","states","da Venezuela","of Venezuela","estado","state"],
+["ZA","Províncias","provinces","da África do Sul","of South Africa","província","province",[16,-35,33,-22]],
+["PL","Voivodias","voivodeships","da Polônia","of Poland","voivodia","voivodeship"],
+["UA","Regiões","regions","da Ucrânia","of Ukraine","região","region"],
+["KZ","Regiões","regions","do Cazaquistão","of Kazakhstan","região","region"],
+["NG","Estados","states","da Nigéria","of Nigeria","estado","state"],
+["EG","Governadorias","governorates","do Egito","of Egypt","governadoria","governorate"],
+["KR","Províncias","provinces","da Coreia do Sul","of South Korea","província","province"],
+["VN","Províncias","provinces","do Vietnã","of Vietnam","província","province"],
+["TH","Províncias","provinces","da Tailândia","of Thailand","província","province"],
+["PH","Províncias","provinces","das Filipinas","of the Philippines","província","province"],
+["IR","Províncias","provinces","do Irã","of Iran","província","province"],
+["SA","Regiões","regions","da Arábia Saudita","of Saudi Arabia","região","region"],
+["CH","Cantões","cantons","da Suíça","of Switzerland","cantão","canton"],
+["AT","Estados","states","da Áustria","of Austria","estado","state"],
+["BE","Províncias","provinces","da Bélgica","of Belgium","província","province"],
+["NL","Províncias","provinces","dos Países Baixos","of the Netherlands","província","province",[3,50.5,7.5,53.8]],
+["SE","Condados","counties","da Suécia","of Sweden","condado","county"],
+["FI","Regiões","regions","da Finlândia","of Finland","região","region"],
+["CU","Províncias","provinces","de Cuba","of Cuba","província","province"],
+["EC","Províncias","provinces","do Equador","of Ecuador","província","province",[-82,-5.5,-74,2]],
+["PT","Distritos","districts","de Portugal","of Portugal","distrito","district",[-10,36,-6,42.5]]];
+const ne=JSON.parse(fs.readFileSync(NE1,"utf8")).features;
+const area=r=>Math.abs(r.reduce((s,p,i)=>{const q=r[(i+1)%r.length];return s+p[0]*q[1]-q[0]*p[1]},0)/2);
+function dp(p,t){if(p.length<3)return p;let m=0,i=0;const a=p[0],b=p[p.length-1],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1e-9;for(let k=1;k<p.length-1;k++){const d=Math.abs(dy*p[k][0]-dx*p[k][1]+b[0]*a[1]-b[1]*a[0])/l;if(d>m){m=d;i=k}}return m>t?dp(p.slice(0,i+1),t).slice(0,-1).concat(dp(p.slice(i),t)):[a,b]}
+const ring=(q,t)=>{q=q.slice(0,-1);const h=q.length>>1;return dp(q.slice(0,h+1),t).slice(0,-1).concat(dp(q.slice(h).concat([q[0]]),t).slice(0,-1))};
+const clean=(s,en)=>String(s||"").replace(/ (Prefecture|Province|State|Governorate|Region|Oblast|Department|County|Canton)$/i,"").replace(/^de /,"").replace(/^del /,"").trim();
+const key=x=>String(x).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"");
+const sl=t=>String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const rep=[];
+const OVR={"US|District of Columbia":["Distrito de Columbia","District of Columbia",["dc","washington dc"]],"RU|Altay":["Krai de Altai","Altai Krai",[]],"RU|Gorno-Altay":["República de Altai","Altai Republic",[]],"RU|Moskovskaya":["Oblast de Moscou","Moscow Oblast",[]],"RU|Moskva":["Moscou","Moscow City",["moscow","moscovo"]],
+"AR|Buenos Aires":["Buenos Aires","Buenos Aires Province",[]],"AR|Ciudad de Buenos Aires":["Cidade de Buenos Aires","Buenos Aires City",["caba"]],"PE|Lima":["Lima","Lima Region",[]],"PE|Lima Province":["Província de Lima","Lima Province",[]],
+"UA|Kiev":["Oblast de Kiev","Kyiv Oblast",[]],"UA|Kiev City":["Kiev","Kyiv City",["kyiv"]],"KZ|Almaty":["Região de Almaty","Almaty Region",[]],"KZ|Almaty City":["Almaty","Almaty City",[]]};
+for(const [iso,uPt,uEn,dePt,deEn,sPt,sEn,clip,regPt] of CFG){
+ let fs1=ne.filter(f=>f.properties.iso_a2===iso&&f.geometry);
+ const cr=countries.find(r=>r[6]===iso.toLowerCase());if(!cr){rep.push(iso+": país não encontrado");continue}
+ const units=[];
+ for(const f of fs1){let polys=(f.geometry.type==="Polygon"?[f.geometry.coordinates]:f.geometry.coordinates).map(p=>p[0].map(q=>[iso==="RU"&&q[0]<0?q[0]+360:q[0],q[1]]));
+  if(clip)polys=polys.filter(p=>{const cx=p.reduce((s,q)=>s+q[0],0)/p.length,cy=p.reduce((s,q)=>s+q[1],0)/p.length;return cx>=clip[0]&&cx<=clip[2]&&cy>=clip[1]&&cy<=clip[3]});
+  if(!polys.length)continue;
+  polys.sort((a,b)=>area(b)-area(a));const big=area(polys[0]);polys=polys.filter(p=>area(p)>=big*0.003).slice(0,20);
+  const p=f.properties,o=OVR[iso+"|"+p.name];units.push({p,polys,pt:o?o[0]:clean(p.name_pt||p.name),en:o?o[1]:clean(p.name_en||p.name),nm:o?o[1]:clean(p.name),ex:o?o[2]:[]});}
+ if(units.length<5||units.length>110){rep.push(iso+": "+units.length+" unidades, ignorado");continue}
+ // inset EUA: Alasca e Havaí
+ let tr=(lon,lat,u)=>[lon,lat];
+ if(iso==="US"){tr=(lon,lat,u)=>{const n=u.p.name;if(n==="Alaska"){const l=lon<0?lon:lon-360;return[-124+(l+150)*0.33,25.5+(lat-62)*0.5]}if(n==="Hawaii")return[-107+(lon+157)*1.2,24.5+(lat-20.5)*1.2];return[lon,lat]}}
+ const pts=[];units.forEach(u=>u.polys.forEach(r=>r.forEach(q=>{const z=tr(q[0],q[1],u);q[0]=z[0];q[1]=z[1];pts.push(q)})));
+ const lat0=pts.reduce((s,q)=>s+q[1],0)/pts.length,K=Math.cos(lat0*Math.PI/180);
+ const X=pts.map(q=>q[0]*K),Y=pts.map(q=>-q[1]),X0=minv(X),X1=maxv(X),Y0=minv(Y),Y1=maxv(Y);
+ const S=900/Math.max(X1-X0,Y1-Y0),W=Math.round((X1-X0)*S)+100,H=Math.round((Y1-Y0)*S)+100,OX=50,OY=50;
+ const pj=(lon,lat)=>[Math.round((lon*K-X0)*S+OX),Math.round((-lat-Y0)*S+OY)];
+ const pathOf=rs=>rs.map(r=>{const q=ring(r.map(p=>pj(p[0],p[1])),0.8);let rel=[],px=q[0][0],py=q[0][1];for(let i=1;i<q.length;i++){const dx=q[i][0]-px,dy=q[i][1]-py;if(dx||dy){rel.push(dx+" "+dy);px=q[i][0];py=q[i][1]}}return rel.length<3?"":"M"+q[0][0]+" "+q[0][1]+"l"+rel.join(" ").replace(/ -/g,"-")+"z"}).join("");
+ // regiões
+ const rg=[...new Set(units.map(u=>u.p.region).filter(Boolean))];let useReg=regPt&&rg.length>=2&&rg.length<=8&&units.every(u=>u.p.region);
+ const regs=useReg?rg.filter(x=>regPt[x]):[];if(useReg&&regs.length!==rg.length)useReg=false;
+ const D=units.map(u=>{const d=pathOf(u.polys),b=u.polys[0].map(q=>pj(q[0],q[1])),xs=b.map(q=>q[0]),ys=b.map(q=>q[1]);
+  const al=[u.nm,u.en,u.pt].concat(u.ex).filter(Boolean);const nmPt=u.pt,nmEn=u.en;
+  return[nmPt,al,useReg?rg.indexOf(u.p.region):0,1,d,nmEn,iso+"-"+key(u.nm),[Math.round((minv(xs)+maxv(xs))/2),Math.round((minv(ys)+maxv(ys))/2)],(maxv(xs)-minv(xs))<45&&(maxv(ys)-minv(ys))<45?1:0]});
+ // nomes duplicados
+ const seen={};D.forEach(r=>{const k=key(r[0]);seen[k]=(seen[k]||0)+1});const dup=Object.keys(seen).filter(k=>seen[k]>1);if(dup.length)rep.push(iso+": nomes repetidos "+dup.join(","));
+ const ctx=D.map(r=>r[4]).join("");const id="adm-"+iso.toLowerCase();
+ const meta={id,t:"p",name:[uPt[0].toUpperCase()+uPt.slice(1)+" "+dePt,uEn[0].toUpperCase()+uEn.slice(1)+" "+deEn],ph:["Digite um(a) "+sPt+"…","Type a "+sEn+"…"],lim:lim(D.length,7),reg:useReg?[rg.map(x=>regPt[x]),rg]:[[uPt[0].toUpperCase()+uPt.slice(1)],[uEn[0].toUpperCase()+uEn.slice(1)]],flatReg:useReg?0:1};
+ out(id,"const D="+JSON.stringify(D)+";const CTX="+JSON.stringify(ctx)+";const VB=[0,0,"+W+","+H+"];const META="+JSON.stringify(meta)+";");
+ const feat=["US","JP","CA","MX","AU","RU","AR","PY"].includes(iso);
+ games.push({cc:iso.toLowerCase(),id,sec:"estados",slug:[sl(uPt.split(" ")[0])+"-"+sl(cr[0]),sl(uEn.split(" ")[0])+"-"+sl(cr[5])],name:meta.name,n:D.length,lim:meta.lim,type:"p",feat,
+  desc:["Digite as "+D.length+" "+uPt.toLowerCase()+" "+dePt+" e veja o mapa ser preenchido.","Type all "+D.length+" "+uEn+" "+deEn+" and watch the map fill in."]});
+ rep.push(iso+": "+D.length+" unidades"+(useReg?" ("+rg.length+" regiões)":"")+", pequenas "+D.filter(r=>r[8]).length);
+}
+// ---------- 3) capitais
+const pp=JSON.parse(fs.readFileSync(PP,"utf8")).features.map(f=>f.properties).filter(p=>p.ADM0CAP===1);
+const K0=world.VB[2]/360,pjw=(lon,lat)=>[Math.round((lon+180)*K0),Math.round((84-Math.max(-63,Math.min(87,lat)))*K0)];
+const CAPX={mx:["Ciudad de Mexico","Mexico DF","CDMX"],us:["Washington DC","Washington D.C."],in:["Nova Deli","New Delhi","Nueva Delhi"],cn:["Beijing","Peking","Pequim","Pekin"],ua:["Kiev","Kyiv","Kyiv"],mm:["Naypyidaw","Nay Pyi Taw"],lk:["Sri Jayawardenepura Kotte","Kotte"],ci:["Yamoussoukro"],bo:["Sucre","La Paz"],za:["Pretoria","Tshwane"],nl:["Amsterdam"],sa:["Riad","Riyadh","Riyad"],ae:["Abu Dhabi","Abu Dabi"],cz:["Praga","Prague","Praha"],gr:["Atenas","Athens","Athina"],ru:["Moscow","Moscou","Moscu","Moskva"],eg:["El Cairo","Al Qahira","Cairo"],jp:["Tokyo","Toquio","Tokio"],kr:["Seoul","Seul"],th:["Bangkok","Banguecoque","Bangcoc","Krung Thep"],ph:["Manila","Manilha"],pk:["Islamabad"],ir:["Tehran","Teerao","Teheran"],iq:["Bagdad","Baghdad","Bagda"],tr:["Ankara","Angora"],ch:["Berna","Bern","Berne"],at:["Viena","Vienna","Wien"],be:["Bruxelas","Brussels","Bruselas","Bruxelles"],dk:["Copenhague","Copenhagen","Kobenhavn"],se:["Estocolmo","Stockholm"],pl:["Varsovia","Varsovie","Warschau","Warsaw","Warszawa"],ro:["Bucareste","Bucharest","Bucarest","Bucuresti"],hu:["Budapeste","Budapest"],fi:["Helsinque","Helsinki","Helsinki"],no:["Oslo"],pt:["Lisboa","Lisbon","Lisbonne","Lissabon"],es:["Madri","Madrid"],it:["Roma","Rome","Rom"],de:["Berlim","Berlin"],fr:["Paris"],gb:["Londres","London","Londra"],ie:["Dublin","Dublim","Baile Atha Cliath"],br:["Brasilia","Brasília"],ar:["Buenos Aires"],pe:["Lima"],cl:["Santiago","Santiago de Chile"],co:["Bogota","Bogotá","Santa Fe de Bogota"],ve:["Caracas"],cu:["Havana","La Habana","Habana"],ca:["Ottawa","Otawa"],au:["Canberra","Camberra"],nz:["Wellington"],ng:["Abuja"],ke:["Nairobi","Nairóbi"],et:["Addis Abeba","Addis Ababa","Adis Abeba"],ma:["Rabat"],dz:["Argel","Algiers","Alger","Argelia"],tn:["Tunis","Tunez"],ly:["Tripoli","Tripoli"],sd:["Cartum","Khartoum","Jartum"],cd:["Kinshasa","Kinsasa"],ao:["Luanda"],mz:["Maputo"],zw:["Harare"],tz:["Dodoma"],gh:["Acra","Accra"],sn:["Dacar","Dakar"],il:["Jerusalem","Jerusalen","Jerusalém","Yerushalayim"],vn:["Hanoi","Hanói"],id:["Jacarta","Jakarta","Yakarta"],my:["Kuala Lumpur"],sg:["Singapura","Singapore","Singapur"],bd:["Daca","Dhaka","Dacca"],np:["Katmandu","Kathmandu","Catmandu"],af:["Cabul","Kabul"],uz:["Tashkent","Tasquente"],kz:["Astana","Nur-Sultan","Astana"],mn:["Ulan Bator","Ulaanbaatar","Ulán Bator"],kp:["Pyongyang","Pionguiangue"],tw:[]};
+const caps=[];
+for(const r of countries){const c=pp.filter(p=>String(p.ISO_A2).toLowerCase()===r[6]).sort((a,b)=>b.POP_MAX-a.POP_MAX)[0];if(!c){rep.push("sem capital: "+r[6]);continue}
+ const lat=x=>x&&/^[A-Za-zÀ-ÿĀ-ſ\s\-\.\'’]+$/.test(x),ex=(CAPX[r[6]]||[]),al=[c.NAME,c.NAME_EN,c.NAMEASCII,c.NAME_PT,c.NAME_ES,c.NAME_FR,c.NAME_DE,c.NAME_IT,c.NAME_NL,c.NAME_SV,c.NAME_TR,c.NAME_ID,c.NAME_PL,c.NAME_VI,c.NAME_HU,...String(c.NAMEALT||"").split(";"),...ex].map(x=>x&&x.trim()).filter(x=>lat(x)&&x!==c.NAME_PT&&x!==c.NAME_EN);
+ caps.push({row:[c.NAME_PT||c.NAME,[...new Set(al)],r[2],1,"",c.NAME_EN||c.NAME,"cap-"+r[6],pjw(c.LONGITUDE,c.LATITUDE),0],pop:c.POP_MAX,cont:r[2]})}
+caps.push({row:["Juba",[],0,1,"","Juba","cap-ss",pjw(31.58,4.85),0],pop:525000,cont:0},{row:["Yaren",[],5,1,"","Yaren","cap-nr",pjw(166.92,-0.55),0],pop:1000,cont:5});
+const wctx=world.D.map(r=>r[4]).join("");
+const crop=rows=>{const xs=rows.map(r=>r[7][0]),ys=rows.map(r=>r[7][1]);let x0=minv(xs)-70,x1=maxv(xs)+70,y0=minv(ys)-60,y1=maxv(ys)+60;let w=Math.max(260,x1-x0),h=Math.max(150,y1-y0);const r=w/h;if(r<1.5){const nw=h*1.5;x0-=(nw-w)/2;w=nw}else if(r>2.3){const nh=w/2.3;y0-=(nh-h)/2;h=nh}
+ x0=Math.max(0,Math.min(world.VB[2]-w,x0));y0=Math.max(0,Math.min(world.VB[3]-h,y0));return[Math.round(x0),Math.round(y0),Math.round(w),Math.round(h)]};
+const capGame=(id,name,desc,rows,opt={})=>{const VB=opt.crop?crop(rows):world.VB,meta={id,t:"c",name,ph:["Digite uma capital…","Type a capital…"],lim:opt.lim||capLim(opt.rand||rows.length),reg:CONT,zoom:1,rand:opt.rand||0,flatReg:opt.flat?1:0};
+ out(id,"const D="+JSON.stringify(rows)+";const CTX="+JSON.stringify(wctx)+";const VB="+JSON.stringify(VB)+";const META="+JSON.stringify(meta)+";");
+ games.push({id,sec:"capitais",slug:[opt.slug[0],opt.slug[1]],name,n:opt.rand||rows.length,lim:meta.lim,type:"c",feat:!!opt.feat,desc});};
+capGame("cap-world",["Capitais do mundo","World capitals"],["Digite as "+caps.length+" capitais do mundo e veja os pontos surgirem no mapa.","Type all "+caps.length+" world capitals and watch the dots appear on the map."],caps.map(c=>c.row),{slug:["capitais-do-mundo","world-capitals"],feat:1,lim:900});
+FC.forEach(([slug,pt,en,dePt,deEn],c)=>{const rows=caps.filter(x=>x.cont===c).map(x=>x.row);capGame("cap-"+slug,["Capitais "+dePt,"Capitals "+deEn],["Digite as "+rows.length+" capitais "+dePt+".","Type the "+rows.length+" capitals "+deEn+"."],rows,{crop:1,flat:1,slug:["capitais-"+slug,"capitals-"+slug],feat:c===4});});
+capGame("cap-rand20",["20 capitais aleatórias","20 random capitals"],["Vinte capitais sorteadas a cada partida: quantas você acha no mapa?","Twenty random capitals every game: how many can you place on the map?"],caps.map(c=>c.row),{rand:20,slug:["20-capitais-aleatorias","20-random-capitals"],feat:1,lim:180});
+const byPop=caps.slice().sort((a,b)=>b.pop-a.pop);
+capGame("cap-top20",["20 capitais mais populosas","20 most populous capitals"],["As 20 capitais com mais habitantes do mundo.","The 20 most populous capital cities in the world."],byPop.slice(0,20).map(c=>c.row),{slug:["20-capitais-mais-populosas","20-most-populous-capitals"],feat:1,lim:180});
+capGame("cap-top50",["50 capitais mais populosas","50 most populous capitals"],["As 50 capitais com mais habitantes do mundo.","The 50 most populous capital cities in the world."],byPop.slice(0,50).map(c=>c.row),{slug:["50-capitais-mais-populosas","50-most-populous-capitals"],lim:390});
+
+// ---------- 4) adivinhe a forma (jogos "s": dados só META; o motor é src/client/shapeq.js)
+{const DEUS="nr tv ki mh pw fm sc km st mv kn ag dm to vu sb bn sz ls dj bh mt li ad sm mc va mu cv gd vc lc bb ws gq gm gw tl".split(" ");
+ const sq=(id,slug,name,desc,o)=>{const meta={id,sq:1,m:o.m,lim:o.lim,n:o.n||0,pool:o.pool,lives:3,deus:o.pool==="deus"?DEUS:DEUS,name,ph:["Digite o país…","Type the country…"]};
+  out(id,"const META="+JSON.stringify(meta)+";");games.push({id,sec:"formas",slug,name,n:o.n||0,lim:o.lim,type:"s",feat:false,desc,cc:"",lvl:o.lvl||""})};
+ sq("sq-3erros",["adivinhe-a-forma-3-erros","guess-the-shape-3-mistakes"],["Adivinhe a forma: 3 erros","Guess the shape: 3 mistakes"],["Uma silhueta, quatro opções. Morte súbita: o jogo acaba no terceiro erro.","One silhouette, four options. Sudden death: the game ends on your third mistake."],{m:"c",lim:120});
+ sq("sq-facil",["escreva-a-forma-facil","type-the-shape-easy"],["Escreva a forma: Fácil","Type the shape: Easy"],["20 países bem conhecidos: veja a silhueta e digite o nome.","20 well-known countries: see the silhouette and type the name."],{m:"t",lim:200,n:20,pool:0});
+ sq("sq-medio",["escreva-a-forma-medio","type-the-shape-medium"],["Escreva a forma: Médio","Type the shape: Medium"],["25 países de dificuldade média: veja a silhueta e digite o nome.","25 countries of medium difficulty: see the silhouette and type the name."],{m:"t",lim:250,n:25,pool:1});
+ sq("sq-dificil",["escreva-a-forma-dificil","type-the-shape-hard"],["Escreva a forma: Difícil","Type the shape: Hard"],["15 países difíceis de reconhecer: veja a silhueta e digite o nome.","15 hard-to-recognise countries: see the silhouette and type the name."],{m:"t",lim:150,n:15,pool:2});
+ sq("sq-deus",["escreva-a-forma-deus","type-the-shape-god"],["Escreva a forma: DEUS","Type the shape: GOD"],["10 países e ilhas quase desconhecidos. Só para quem conhece o mundo todo.","10 little-known countries and islands. Only for true geography gods."],{m:"t",lim:100,n:10,pool:"deus"});}
+fs.writeFileSync(R("data/gx.json"),JSON.stringify(games));
+console.log(rep.join("\n"));console.log("jogos",games.length,"tamanho KB",Math.round(fs.readdirSync(R("data/gx")).reduce((s,f)=>s+fs.statSync(R("data/gx/"+f)).size,0)/1024));

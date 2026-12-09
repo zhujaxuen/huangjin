@@ -1,0 +1,1 @@
+const META={"id":"sq-3erros","sq":1,"m":"c","lim":120,"n":0,"lives":3,"deus":["nr","tv","ki","mh","pw","fm","sc","km","st","mv","kn","ag","dm","to","vu","sb","bn","sz","ls","dj","bh","mt","li","ad","sm","mc","va","mu","cv","gd","vc","lc","bb","ws","gq","gm","gw","tl"],"name":["Adivinhe a forma: 3 erros","Guess the shape: 3 mistakes"],"ph":["Digite o país…","Type the country…"]};

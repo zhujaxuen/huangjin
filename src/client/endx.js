@@ -1,0 +1,42 @@
+// Fim de jogo: estatísticas pessoais (localStorage), compartilhar resultado, anúncio reservado e comentários (Giscus / GitHub Discussions).
+(()=>{const en=/^(en|es)/.test(document.documentElement.lang),i=en?1:0,SI=window.SITE||{},G=SI.giscus||{};
+const T={st:["Suas estatísticas","Your stats"],pl:["Partidas","Games"],bs:["Melhor","Best"],av:["Média de acerto","Average score"],tm:["Tempo médio","Average time"],last:["Últimas partidas","Recent games"],
+ up:["Acima da sua média","Above your average"],dn:["Abaixo da sua média","Below your average"],eq:["Na sua média","On your average"],first:["Primeira partida registrada. Volte para ver sua evolução!","First game recorded. Come back to see your progress!"],
+ tot:["Acerto total","Overall accuracy"],it:["Por item","By item"],now:["Nesta partida","This game"],hist:["Seu histórico","Your history"],hard:["Seus itens mais difíceis","Your hardest items"],hardn:["Jogue mais vezes para ver quais itens você mais erra.","Play more times to see which items you miss most."],all:["Ver todos os itens","See all items"],glob:["As porcentagens de todos os jogadores precisam de um servidor e ainda não existem.","Percentages across all players need a server and do not exist yet."],sh:["Compartilhar resultado","Share result"],copied:["Copiado!","Copied!"],cm:["Comentários","Comments"],show:["Mostrar comentários","Show comments"],
+ off:["Os comentários usam o GitHub Discussions e são ativados ao configurar o repositório (veja CLAUDE.md).","Comments use GitHub Discussions and turn on once the repository is configured (see CLAUDE.md)."],
+ note:["Para comentar é preciso entrar com uma conta do GitHub. Ao mostrar, você carrega um serviço externo (giscus.app).","Commenting needs a GitHub account. Showing them loads an external service (giscus.app)."],ad:["Publicidade","Advertisement"]};
+const t=k=>T[k][i],fmt=x=>Math.floor(x/60)+":"+String(Math.round(x%60)).padStart(2,"0");
+const load=g=>{try{return JSON.parse(localStorage.getItem("hist:"+g)||"[]")}catch(e){return[]}};
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+function comments(){const w=el("section","cm");w.appendChild(el("h3","",t("cm")));
+ if(!G.repo){w.appendChild(el("p","fhint",t("off")));return w}
+ w.appendChild(el("p","fhint",t("note")));const b=el("button","sm",t("show"));b.type="button";w.appendChild(b);
+ b.onclick=()=>{b.remove();const s=document.createElement("script");s.src="https://giscus.app/client.js";s.async=true;s.crossOrigin="anonymous";
+  const a={repo:G.repo,"repo-id":G.repoId,category:G.category,"category-id":G.categoryId,mapping:"pathname",strict:"0","reactions-enabled":"1","emit-metadata":"0","input-position":"top",theme:"preferred_color_scheme",lang:en?"en":"pt","loading":"lazy"};
+  Object.keys(a).forEach(k=>s.setAttribute("data-"+k,a[k]));w.appendChild(s)};return w}
+function adSlot(){const a=el("div","ad ad-h");a.setAttribute("role","complementary");const sl=(SI.adsense&&SI.adsense.slots||{}).end;
+ if(SI.client&&sl){const ins=document.createElement("ins");ins.className="adsbygoogle";ins.style.display="block";ins.setAttribute("data-ad-client",SI.client);ins.setAttribute("data-ad-slot",sl);ins.setAttribute("data-ad-format","auto");a.appendChild(ins);setTimeout(()=>{try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}},0)}else a.appendChild(el("span","",t("ad")));return a}
+// el: contêiner do fim de jogo; gid: id do jogo; s: acertos (ou sequência); n: total (0/null = sem total); sec: segundos; name: nome do jogo (para compartilhar)
+window.MVEND={end(box,gid,s,n,sec,name,items){if(!box||box.querySelector(".endx"))return;
+ const h=load(gid).filter(x=>x&&typeof x.s==="number");const prev=h.slice();h.push({s:s,n:n||0,t:sec||0,d:Date.now()});while(h.length>40)h.shift();try{localStorage.setItem("hist:"+gid,JSON.stringify(h))}catch(e){}
+ try{localStorage.setItem("last",JSON.stringify({u:location.pathname,n:name||document.title}))}catch(e){}
+ const pct=x=>x.n?x.s/x.n:0,mx=Math.max.apply(null,h.map(x=>x.s))||1;
+ const w=el("section","endx");w.appendChild(el("h3","",t("st")));
+ const g=el("div","stg"),box1=(k,v)=>{const d=el("div","stb");d.appendChild(el("b","",v));d.appendChild(el("span","",t(k)));g.appendChild(d)};
+ const sh=h.reduce((a,x)=>a+x.s,0),sn=h.reduce((a,x)=>a+x.n,0);box1("pl",h.length);box1("bs",n?Math.max.apply(null,h.map(x=>x.s))+"/"+n:Math.max.apply(null,h.map(x=>x.s)));
+ if(n){box1("av",Math.round(100*h.reduce((a,x)=>a+pct(x),0)/h.length)+"%");box1("tot",Math.round(100*sh/Math.max(1,sn))+"%")}const tt=h.filter(x=>x.t>0);if(tt.length)box1("tm",fmt(tt.reduce((a,x)=>a+x.t,0)/tt.length));
+ w.appendChild(g);
+ if(prev.length&&n){const pa=prev.reduce((a,x)=>a+pct(x),0)/prev.length,c=s/n;w.appendChild(el("p","cmp "+(c>pa+.005?"up":c<pa-.005?"dn":"eq"),(c>pa+.005?"▲ ":c<pa-.005?"▼ ":"= ")+t(c>pa+.005?"up":c<pa-.005?"dn":"eq")+" ("+Math.round(pa*100)+"%)"))}else if(!prev.length)w.appendChild(el("p","cmp eq",t("first")));
+ w.appendChild(el("h4","",t("last")));const bars=el("div","bars");h.slice(-12).forEach((x,k,a)=>{const b=el("i","");const v=n?pct(x):x.s/mx;b.style.height=Math.max(6,Math.round(v*100))+"%";b.title=(n?x.s+"/"+x.n:x.s);if(k===a.length-1)b.className="cur";bars.appendChild(b)});w.appendChild(bars);
+
+ if(items&&items.length){let st={};try{st=JSON.parse(localStorage.getItem("items:"+gid)||"{}")}catch(e){}
+  items.forEach(x=>{const o=st[x[0]]||[0,0,x[1],x[2]];o[0]++;if(x[3])o[1]++;o[2]=x[1];o[3]=x[2];st[x[0]]=o});try{localStorage.setItem("items:"+gid,JSON.stringify(st))}catch(e){}
+  const nm=o=>o[2+i],pc=o=>Math.round(100*o[1]/o[0]);
+  w.appendChild(el("h4","",t("hard")));const hd=Object.keys(st).map(k=>st[k]).filter(o=>o[0]>=2&&o[1]<o[0]).sort((a,b)=>a[1]/a[0]-b[1]/b[0]||b[0]-a[0]).slice(0,5);
+  if(hd.length){const u=el("ul","itl");hd.forEach(o=>{u.appendChild(el("li","",nm(o)+" — "+o[1]+"/"+o[0]+" ("+pc(o)+"%)"))});w.appendChild(u)}else w.appendChild(el("p","fhint",t("hardn")));
+  const dt=el("details","itd");dt.appendChild(el("summary","",t("all")+" ("+items.length+")"));const tb=el("table","itt"),hr=el("tr");[t("it"),t("now"),t("hist")].forEach(x=>hr.appendChild(el("th","",x)));tb.appendChild(hr);
+  items.slice().sort((a,b)=>a[3]-b[3]).forEach(x=>{const o=st[x[0]],r=el("tr",x[3]?"ok":"bad");r.appendChild(el("td","",nm(o)));r.appendChild(el("td","",x[3]?"✓":"✗"));r.appendChild(el("td","",o[1]+"/"+o[0]+" ("+pc(o)+"%)"));tb.appendChild(r)});dt.appendChild(tb);w.appendChild(dt);w.appendChild(el("p","fhint",t("glob")))}
+ const sb=el("button","sm",t("sh"));sb.type="button";sb.onclick=()=>{const tx=(en?"I scored ":"Fiz ")+s+(n?"/"+n:"")+(en?" in ":" em ")+(name||document.title)+" — Meridiano "+location.href;
+  if(navigator.share)navigator.share({text:tx}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(tx).then(()=>{sb.textContent=t("copied")}).catch(()=>{})};w.appendChild(sb);
+ box.appendChild(w);box.appendChild(adSlot());box.appendChild(comments())}};
+})();

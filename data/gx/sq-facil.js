@@ -1,0 +1,1 @@
+const META={"id":"sq-facil","sq":1,"m":"t","lim":200,"n":20,"pool":0,"lives":3,"deus":["nr","tv","ki","mh","pw","fm","sc","km","st","mv","kn","ag","dm","to","vu","sb","bn","sz","ls","dj","bh","mt","li","ad","sm","mc","va","mu","cv","gd","vc","lc","bb","ws","gq","gm","gw","tl"],"name":["Escreva a forma: Fácil","Type the shape: Easy"],"ph":["Digite o país…","Type the country…"]};
