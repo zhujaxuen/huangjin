@@ -40,6 +40,7 @@ Seção `formas`: 5 jogos tipo `s` em `tools/gx.js` (bloco 4): `sq-3erros` (4 op
 
 ## Home em painel, fim de jogo, Aprender (dez/2026)
 - **Home** (`src/client/home.js`, dados em `window.HM` de `lib/gx.js`): Jogo do dia (sorteio pela data, também em `/jogo-do-dia/`), progresso local, temas, destaques, rapidinhos, desafio, aprender e coluna lateral. Espaços de anúncio: `lib/ads.js` (`slot(kind,name)`; tamanhos h/v/r; ativar com `ADSENSE=ca-pub-…` + ids em `data/site.json`).
+- **Avaliar e comentar quizzes**: no fim de cada quiz do site, `MVEND.cm("quiz <id>")` (endx.js) abre o Giscus com `mapping:"specific"` (um tópico por quiz); a "nota" são as reações 👍/👎 do tópico. Sem `giscus.repo` em `data/site.json`, o botão avisa que não está ativo.
 - **Fim de jogo** (`src/client/endx.js`, vai dentro de `assets/common.js`): estatísticas pessoais (`hist:<jogo>` no localStorage), compartilhar, anúncio e comentários via **Giscus** (GitHub Discussions): preencha `giscus` em `data/site.json` (repo, repoId, categoryId) depois de criar o repositório e ativar Discussions. Sem backend. Estatísticas globais (de todos os jogadores) exigiriam servidor.
 - **Aprender** (`lib/learn.js`): 3 guias, 3 posts (dados reais calculados de world-countries), flashcards HSK 1 (`data/hsk1.js`, `src/client/flash.js`), passaportes. Para novo artigo, acrescente em `POSTS`.
 - Mapa do site: grupos Jogos / Quizzes e desafios / Aprender / Explorar / O site; versão completa lista cada seção. Não há mais itens "em breve" no site.

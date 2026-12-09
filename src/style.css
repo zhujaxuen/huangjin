@@ -248,3 +248,6 @@ main:has(.hm),main:has(#dpage){max-width:1240px}
 .th.fl3{background:none;border:0;overflow:visible;display:block}
 .th.fl3 img{position:absolute;width:44px;height:32px;object-fit:cover;border:2px solid var(--line);border-radius:4px;box-shadow:2px 2px 0 var(--line);background:var(--panel)}
 .th.fl3 img:nth-child(1){left:0;top:2px}.th.fl3 img:nth-child(2){left:10px;top:16px}.th.fl3 img:nth-child(3){left:20px;top:30px}
+/* fim do quiz: avaliar e comentar */
+.cmq{margin-top:22px;padding:16px;border:2px solid var(--line);border-radius:10px;background:var(--panel)}.cmq h3{margin:0 0 6px}
+.cmbtn{display:block;width:100%;margin-top:10px;padding:12px;font:700 1.05rem var(--serif);background:var(--gold,#D9A441);color:#2A1F18;border:2px solid var(--line);border-radius:8px;box-shadow:3px 3px 0 var(--line);cursor:pointer}

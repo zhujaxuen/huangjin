@@ -4,20 +4,24 @@ const T={st:["Suas estatísticas","Your stats"],pl:["Partidas","Games"],bs:["Mel
  up:["Acima da sua média","Above your average"],dn:["Abaixo da sua média","Below your average"],eq:["Na sua média","On your average"],first:["Primeira partida registrada. Volte para ver sua evolução!","First game recorded. Come back to see your progress!"],
  tot:["Acerto total","Overall accuracy"],it:["Por item","By item"],now:["Nesta partida","This game"],hist:["Seu histórico","Your history"],hard:["Seus itens mais difíceis","Your hardest items"],hardn:["Jogue mais vezes para ver quais itens você mais erra.","Play more times to see which items you miss most."],all:["Ver todos os itens","See all items"],glob:["As porcentagens de todos os jogadores precisam de um servidor e ainda não existem.","Percentages across all players need a server and do not exist yet."],sh:["Compartilhar resultado","Share result"],copied:["Copiado!","Copied!"],cm:["Comentários","Comments"],show:["Mostrar comentários","Show comments"],
  off:["Os comentários usam o GitHub Discussions e são ativados ao configurar o repositório (veja CLAUDE.md).","Comments use GitHub Discussions and turn on once the repository is configured (see CLAUDE.md)."],
+ rate:["⭐ Avaliar e comentar","⭐ Rate and comment"],rateh:["O que achou deste quiz?","What did you think of this quiz?"],
+ rated:["Reaja com 👍 ou 👎 para avaliar e deixe seu comentário. É preciso entrar com uma conta do GitHub; ao abrir, você carrega um serviço externo (giscus.app).","React with 👍 or 👎 to rate it and leave a comment. You need a GitHub account; opening it loads an external service (giscus.app)."],
+ rateoff:["A avaliação e os comentários ainda não estão ativos no site.","Rating and comments are not active on the site yet."],
  note:["Para comentar é preciso entrar com uma conta do GitHub. Ao mostrar, você carrega um serviço externo (giscus.app).","Commenting needs a GitHub account. Showing them loads an external service (giscus.app)."],ad:["Publicidade","Advertisement"]};
 const t=k=>T[k][i],fmt=x=>Math.floor(x/60)+":"+String(Math.round(x%60)).padStart(2,"0");
 const load=g=>{try{return JSON.parse(localStorage.getItem("hist:"+g)||"[]")}catch(e){return[]}};
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
-function comments(){const w=el("section","cm");w.appendChild(el("h3","",t("cm")));
- if(!G.repo){w.appendChild(el("p","fhint",t("off")));return w}
- w.appendChild(el("p","fhint",t("note")));const b=el("button","sm",t("show"));b.type="button";w.appendChild(b);
+function comments(term){const w=el("section","cm"+(term?" cmq":""));w.appendChild(el("h3","",t(term?"rateh":"cm")));
+ const b=el("button",term?"cmbtn":"sm",t(term?"rate":"show"));b.type="button";
+ if(!G.repo){if(!term){w.appendChild(el("p","fhint",t("off")));return w}w.appendChild(b);b.onclick=()=>{b.replaceWith(el("p","fhint",t("rateoff")))};return w}
+ w.appendChild(el("p","fhint",t(term?"rated":"note")));w.appendChild(b);
  b.onclick=()=>{b.remove();const s=document.createElement("script");s.src="https://giscus.app/client.js";s.async=true;s.crossOrigin="anonymous";
-  const a={repo:G.repo,"repo-id":G.repoId,category:G.category,"category-id":G.categoryId,mapping:"pathname",strict:"0","reactions-enabled":"1","emit-metadata":"0","input-position":"top",theme:"preferred_color_scheme",lang:en?"en":"pt","loading":"lazy"};
+  const a={repo:G.repo,"repo-id":G.repoId,category:G.category,"category-id":G.categoryId,mapping:term?"specific":"pathname",term:term||"",strict:"0","reactions-enabled":"1","emit-metadata":"0","input-position":"top",theme:"preferred_color_scheme",lang:en?"en":"pt","loading":"lazy"};
   Object.keys(a).forEach(k=>s.setAttribute("data-"+k,a[k]));w.appendChild(s)};return w}
 function adSlot(){const a=el("div","ad ad-h");a.setAttribute("role","complementary");const sl=(SI.adsense&&SI.adsense.slots||{}).end;
  if(SI.client&&sl){const ins=document.createElement("ins");ins.className="adsbygoogle";ins.style.display="block";ins.setAttribute("data-ad-client",SI.client);ins.setAttribute("data-ad-slot",sl);ins.setAttribute("data-ad-format","auto");a.appendChild(ins);setTimeout(()=>{try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}},0)}else a.appendChild(el("span","",t("ad")));return a}
 // el: contêiner do fim de jogo; gid: id do jogo; s: acertos (ou sequência); n: total (0/null = sem total); sec: segundos; name: nome do jogo (para compartilhar)
-window.MVEND={end(box,gid,s,n,sec,name,items){if(!box||box.querySelector(".endx"))return;
+window.MVEND={cm:comments,end(box,gid,s,n,sec,name,items){if(!box||box.querySelector(".endx"))return;
  const h=load(gid).filter(x=>x&&typeof x.s==="number");const prev=h.slice();h.push({s:s,n:n||0,t:sec||0,d:Date.now()});while(h.length>40)h.shift();try{localStorage.setItem("hist:"+gid,JSON.stringify(h))}catch(e){}
  try{localStorage.setItem("last",JSON.stringify({u:location.pathname,n:name||document.title}))}catch(e){}
  try{const N=JSON.parse(localStorage.getItem("gn")||"{}");N[gid]={n:name||document.title,u:location.pathname};localStorage.setItem("gn",JSON.stringify(N))}catch(e){}if(typeof side==="function")try{side()}catch(e){}
