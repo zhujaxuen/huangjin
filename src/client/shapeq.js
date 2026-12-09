@@ -2,14 +2,17 @@
 // Usa D (países, paths já normalizados) e META (id, m, lim, n, lives, pool). Sem personalização: um jogo, uma regra.
 (()=>{if(typeof META==="undefined"||!META.sq||typeof D==="undefined"||document.body.dataset.v!=="shape")return;
 const en=/^(en|es)/.test(document.documentElement.lang),i=en?1:0,$=id=>document.getElementById(id),U=window.U||{},M=META,NS="http://www.w3.org/2000/svg";
-const S={back:["← Jogos","← Games"],give:["Desistir","Give up"],skip:["Pular","Skip"],again:["Jogar de novo","Play again"],best:["Melhor","Best"],done:["Completo!","Complete!"],over:["Fim de jogo.","Game over."],up:["Tempo esgotado!","Time is up!"],out:["3 erros! Fim de jogo.","3 mistakes! Game over."],rec:["Novo recorde!","New record!"],badge:["Novo selo: ","New badge: "],
+const S={back:["← Voltar","← Back"],give:["Desistir","Give up"],skip:["Pular","Skip"],again:["Jogar de novo","Play again"],best:["Melhor","Best"],done:["Completo!","Complete!"],over:["Fim de jogo.","Game over."],up:["Tempo esgotado!","Time is up!"],out:["3 erros! Fim de jogo.","3 mistakes! Game over."],rec:["Novo recorde!","New record!"],badge:["Novo selo: ","New badge: "],
  hintC:["Qual é este país? Você pode errar até 3 vezes.","Which country is this? You can miss up to 3 times."],hintT:["Que país tem esta forma? Digite o nome.","Which country has this shape? Type its name."],ok:["Acertou","Correct"],miss:["Errou","Missed"],lives:["Erros","Mistakes"]};
 const s=k=>S[k][i],fmt=x=>Math.floor(x/60)+":"+String(x%60).padStart(2,"0");
 const key=x=>String(x).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"");
 const osa=(a,b)=>{const n=a.length,m=b.length,d=[];for(let i=0;i<=n;i++){d[i]=[i];for(let j=1;j<=m;j++)d[i][j]=i?0:j}for(let i=1;i<=n;i++)for(let j=1;j<=m;j++){let c=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c=Math.min(c,d[i-2][j-2]+1);d[i][j]=c}return d[n][m]};
-const fuzzy=(v,cs)=>{let b=null,bd=9,tie=false;cs.forEach(r=>{let m=9;r.keys.forEach(k=>{const al=k.length>=10?2:k.length>=5?1:0;if(al&&Math.abs(k.length-v.length)<=al){const x=osa(v,k);if(x<=al&&x<m)m=x}});if(m<bd){bd=m;b=r;tie=false}else if(m===bd&&m<9)tie=true});return tie?null:b};
+// Mesmas regras do fill.js: apelido que é só o começo do nome oficial não vale.
+const ksp=x=>String(x||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim(),CUTOK=["vatican","macedonia"];
+const cut=(x,d)=>{const a=ksp(x);return !CUTOK.includes(a)&&[d[0],d[5]].some(m=>ksp(m).startsWith(a+" "))};
+const fuzzy=(v,cs)=>{let b=null,bd=9,tie=false;cs.forEach(r=>{let m=9;r.keys.forEach(k=>{const al=k.length>=10?2:k.length>=5?1:0;if(al&&Math.abs(k.length-v.length)<=al&&!k.startsWith(v)){const x=osa(v,k);if(x<=al&&x<m)m=x}});if(m<bd){bd=m;b=r;tie=false}else if(m===bd&&m<9)tie=true});return tie?null:b};
 const shuf=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
-const all=D.map(d=>({pt:d[0],en:d[5],name:i?d[5]:d[0],keys:[d[0],d[5]].concat(d[1]||[]).map(key).filter(Boolean),cont:d[2],diff:d[3],d:(typeof SQP!=="undefined"&&SQP[d[6]])||d[4],sm:typeof SQP!=="undefined"&&!!SQP[d[6]],cc:d[6]}));
+const all=D.map(d=>({pt:d[0],en:d[5],name:i?d[5]:d[0],keys:[d[0],d[5]].concat((d[1]||[]).filter(x=>!cut(x,d))).map(key).filter(x=>x&&(x.length>=3||x==="uk")),cont:d[2],diff:d[3],d:(typeof SQP!=="undefined"&&SQP[d[6]])||d[4],sm:typeof SQP!=="undefined"&&!!SQP[d[6]],cc:d[6]}));
 const DEUS=new Set(M.deus||[]);
 const LIM=M.lim,CH=M.m==="c",LV=M.lives||3;
 const pool=()=>{if(CH)return shuf(all);const p=M.pool==="deus"?all.filter(r=>DEUS.has(r.cc)):all.filter(r=>r.diff===M.pool&&!DEUS.has(r.cc));return shuf(p).slice(0,M.n)};
@@ -19,7 +22,7 @@ sec.innerHTML='<div class="top"><a class="link" id="fback"></a><div class="rec">
  '<p class="fhint" id="fhint"></p><div class="sqbox" id="sqbox"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path id="sqp"/></svg></div>'+
  (CH?'<div class="sqopts" id="sqopts"></div>':'<div class="fbar"><input id="fin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></div>')+'<div class="fend" id="fend" hidden></div>';
 const host=$("sh");if(host)host.prepend(sec);else document.querySelector("main").prepend(sec);
-$("fback").href=U.home||"/";$("fback").textContent=s("back");$("ftitle").textContent=M.name[i];$("fgive").textContent=s("give");$("fbl").textContent=s("best")+":";$("fhint").textContent=s(CH?"hintC":"hintT");
+/* voltar: volta para a página anterior do site; sem ela, vai para Todos os jogos */{const a=$("fback");let r="";try{const x=new URL(document.referrer);if(x.origin===location.origin&&x.pathname!==location.pathname)r=x.href}catch(e){}a.href=r||U.games||U.home||"/";a.onclick=e=>{if(r&&history.length>1){e.preventDefault();history.back()}}}$("fback").textContent=s("back");$("ftitle").textContent=M.name[i];$("fgive").textContent=s("give");$("fbl").textContent=s("best")+":";$("fhint").textContent=s(CH?"hintC":"hintT");
 if(!CH){$("fin").placeholder=M.ph[i];$("fskip").textContent=s("skip")}
 document.title=M.name[i]+" — "+(document.title.split("—").pop()||"").trim();
 const p=$("sqp"),svg=p.ownerSVGElement;
@@ -54,6 +57,6 @@ function finish(why){if(over)return;over=true;clearInterval(tm);const sec=t0?Mat
  e.appendChild(g);
  const o=$("sqopts");if(o)o.hidden=true;const f=$("fin");if(f)f.parentNode.hidden=true;$("sqbox").hidden=true;$("fgive").hidden=true;const sk=$("fskip");if(sk)sk.hidden=true;
  if(window.MVXP&&t0){const p=document.createElement("p");p.className="xpline";p.textContent=MVXP.line(MVXP.play("sq-"+M.id,score,tot));e.insertBefore(p,g)}const b=document.createElement("button");b.className="sm";b.type="button";b.textContent=s("again");b.onclick=()=>location.reload();$("fgive").after(b);if(window.MVEND&&t0)MVEND.end(e,M.id,score,CH?0:tot,sec,M.name[i],res.map(x=>[x[0].cc,x[0].pt,x[0].en,x[1]]));e.hidden=false;showBest()}
-$("fgive").onclick=()=>finish();if(!CH){$("fskip").onclick=skip;$("fin").addEventListener("input",typed);$("fin").addEventListener("keydown",e=>{if(e.key!=="Enter")return;const v=key($("fin").value);if(v&&!over){const f=fuzzy(v,[Q[qi]]);if(f){typed(true);return}}if(!v)skip()})}
+$("fgive").onclick=()=>finish();if(!CH){$("fskip").onclick=skip;$("fin").addEventListener("input",()=>typed(false));$("fin").addEventListener("keydown",e=>{if(e.key!=="Enter")return;const v=key($("fin").value);if(v&&!over){const f=fuzzy(v,[Q[qi]]);if(f){typed(true);return}}if(!v)skip()})}
 Q=pool();qi=0;score=0;miss=0;over=false;res=[];t0=0;$("ft").textContent=CH?"∞":Q.length;$("ftime").textContent=fmt(LIM);lv();showBest();show();
 })();
