@@ -9,6 +9,12 @@ Site estático de jogos de mapas e quizzes (PT + EN), gerado por Node. **Leia PL
 - **Varredura de navegador:** `npm run sweep` (depois do build) abre todas as páginas do menu/jogos num Chrome, falha com erro de JavaScript, confere que palavra errada não conta e nome certo conta nos 75 jogos de digitar, que os de clicar mostram o nome e que os 43 quizzes abrem. Roda também no GitHub a cada envio, antes de publicar (~1 min). Rode depois de mexer em `fill.js`, `shapeq.js`, `app.js` ou dados de jogos.
 - **Prévia pública:** https://zhujaxuen.github.io/huangjin/ (GitHub Pages). `.github/workflows/pages.yml` roda `npm test` com `SITE_URL` do Pages e depois `node tools/base.js /huangjin`, que prefixa os endereços absolutos e marca as páginas como `noindex`. Endereço novo no código continua absoluto (`/assets/...`); o `base.js` só reconhece caminhos que começam por uma pasta/arquivo do primeiro nível de `site/` logo depois de aspas, crase, `(` ou `=`.
 
+## Ao terminar qualquer tarefa (obrigatório)
+1. **Teste a funcionalidade nova** no navegador (servidor `site` na porta 8099): use de verdade o que mudou, incluindo casos de erro (resposta errada, campo vazio, tela de celular, PT/EN/ES quando houver texto novo).
+2. **Teste geral contra regressões:** `npm test` + `npm run sweep`, com atenção às partes vizinhas do que mudou (mesmo arquivo, mesmos dados, jogos do mesmo tipo). Se mexeu em algo compartilhado (`fill.js`, `shapeq.js`, `app.js`, `home.js`, `style.css`, `lib/gx.js`), confira também uma página de cada tipo afetado.
+3. **Diga ao usuário o que foi testado** e o resultado, sem omitir falhas.
+4. **Sugira de 1 a 3 ideias novas** no fim da resposta (features, UI/UX, conteúdo ou correções), curtas e alinhadas à REGRA DE OURO.
+
 ## Mapa do projeto
 - `build.js` gera todas as páginas (PT/EN), sitemap, manifest, ícones. Textos de páginas e rótulos ainda moram aqui e em `lib/`.
 - `src/app.js` (rotas, barra lateral, tema, idioma, quizzes de conhecimento e "Crie seu Quiz"), `src/style.css`, `src/sections.html`: **são a fonte da verdade** (não são gerados). Os jogos ficam em `src/client/fill.js` e `shapeq.js`, montados dentro de `#sh`.
