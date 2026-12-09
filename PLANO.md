@@ -66,6 +66,14 @@ Antes de decidir: checar domínio (.com.br e .com), redes sociais, INPI, pronún
 - **Backend, só quando necessário** (ranking, contas, fórum): Cloudflare Workers + D1 (grátis com limites diários; pago a partir de US$ 5/mês). Alternativa: Supabase (pausa projetos parados no plano grátis). Guardar dados pessoais exige atualizar a Política de Privacidade (LGPD).
 - **Custos previstos:** domínio (~R$ 40/ano .com.br); o resto grátis até haver tráfego.
 
+### Notas técnicas (saíram do README, que agora é só de divulgação)
+- Rodar: `npm install`, `npm run build` (gera `site/`), `npm test`, `python -m http.server 8099 -d site`. Abrir `site/index.html` direto não funciona (endereços absolutos).
+- Variáveis do build: `SITE_URL=https://seudominio.com` (canonical, sitemap, prévia) e `ADSENSE=ca-pub-…`. No PowerShell: `$env:SITE_URL="https://seudominio.com"; npm run build`.
+- `data/site.json`: `giscus` (comentários), `adsense.slots`, `quizSubmit.url` (ex.: Formspree), `partner` (cartão "Leitura de fora" no blog).
+- GitHub Pages (prévia): `.github/workflows/pages.yml` roda os testes, ajusta endereços para `/huangjin/` (`tools/base.js`) e publica com `noindex`. Site definitivo: Cloudflare Pages com domínio próprio (o Pages do GitHub não permite uso comercial).
+- Dados: `sh tools/fetch-data.sh` e a ordem do CLAUDE.md (`aliases → world → gx → ck → passports`). Fontes: Natural Earth (domínio público), world-countries (ODbL), flag-icons (MIT), passport-index-dataset (MIT).
+- Espanhol: gerado de `/en/` (`lib/es-site.js`, `lib/es.js`, `data/es-*.json`); textos sem tradução caem para o inglês (`data/es-missing.json`); tradução por IA, precisa de revisão nativa.
+
 ## 9. Riscos e cuidados
 - Fronteiras disputadas: explicar a política editorial na página "Sobre" antes de publicar.
 - Conteúdo original: quizzes e textos próprios, nada copiado de JetPunk ou enciclopédias. Revisar fatos com fonte.

@@ -1,75 +1,55 @@
-# 🗺️ Meridiano
+<p align="center">
+  <img src="src/brand/og.png" alt="Meridiano: jogos de mapas e quizzes" width="720">
+</p>
 
-Jogos de mapas, bandeiras e quizzes de geografia, direto no navegador. Sem cadastro: o progresso fica salvo no seu navegador.
+<h1 align="center">🗺️ Meridiano</h1>
 
-### 👉 Acesse o site: **[zhujaxuen.github.io/huangjin](https://zhujaxuen.github.io/huangjin/)**
+<p align="center"><b>Aprenda geografia jogando.</b><br>
+Mapas, bandeiras, capitais e quizzes. É grátis, não precisa de cadastro e funciona no celular.</p>
 
-> Versão de prévia, atualizada a cada push na `main`. "Meridiano" ainda é um nome provisório.
+<h3 align="center">👉 <a href="https://zhujaxuen.github.io/huangjin/">Jogue agora: zhujaxuen.github.io/huangjin</a></h3>
 
-## O que tem no site
+---
 
-- 🌍 **Jogos de "preencher o mapa":** digite os nomes e veja o mapa ser pintado. Países do mundo e por continente, bandeiras, capitais e estados ou regiões de cerca de 40 países.
-- 👆 **Clicar no mapa:** quase todo jogo tem uma versão em que aparece o nome e você clica no lugar certo.
-- 🔷 **Formas dos países:** adivinhe o país pela silhueta, do fácil ao nível DEUS.
-- 🎲 **Jogo do dia**, **Maior ou menor** (área, população e PIB) e 43 **quizzes de conhecimento**.
-- 🏅 **Selos, níveis e sequência de dias**, com estatísticas por jogo no fim de cada partida.
-- 📚 **Aprender:** idiomas (mandarim, japonês, coreano, árabe e russo), blog, passaportes e vistos, atlas de países.
-- ✏️ **Crie seu Quiz:** monte um quiz próprio e jogue no navegador.
-- 🌐 Em **português**, **inglês** (`/en/`) e **espanhol** (`/es/`).
+## 🌍 Preencha o mapa
 
-## Rodar no computador
+O mapa aparece inteiro e o relógio começa a correr. A cada nome que você digita certo, o lugar se pinta no mapa. Dá para completar o mundo todo antes do tempo acabar?
 
-Precisa do [Node.js](https://nodejs.org) 18 ou mais e do Python (só para o servidor local).
+- **Países do mundo**, todos os 195
+- **Países por continente**: África, Américas, Ásia, Europa, Oceania e **Caribe**
+- **Bandeiras** do mundo e de cada continente
+- **Capitais** no mapa, do mundo todo ou só das mais populosas
+- **Estados e províncias** de cerca de 40 países: Brasil, EUA, China, Japão, Canadá, Austrália…
 
-```
-npm install
-npm run build                          # gera a pasta site/
-npm test                               # build + verificação (links, SEO, tamanhos)
-python -m http.server 8099 -d site     # abra http://localhost:8099
-```
+Prefere apontar em vez de digitar? Quase todo jogo tem a versão **🖱 clicar no mapa**: aparece o nome e você clica no lugar certo.
 
-Abrir `site/index.html` com duplo clique não funciona: os endereços são absolutos.
+## 🧩 Mais jeitos de jogar
 
-Testes de navegador (opcional): `pip install playwright && playwright install chromium`, servidor na porta 8099 e `python tests/e2e.py` (também `gx.py`, `sq.py`, `fill2.py`).
+- **Formas dos países**: reconheça o país só pela silhueta, do nível fácil ao **nível DEUS**.
+- **Maior ou menor**: qual país tem mais área, mais gente ou um PIB maior? Faça a sequência mais longa.
+- **Jogo do dia**: um desafio novo todo dia, igual para todo mundo.
+- **Quizzes** de história, natureza, idiomas, moedas, religiões, maravilhas do mundo e mais.
+- **Crie seu Quiz**: monte as suas próprias perguntas e jogue na hora.
 
-## Estrutura
+## 🏅 Volte todo dia
 
-```
-build.js   o gerador: lê src/, lib/ e data/ e escreve site/
-src/       app.js, style.css, sections.html + client/ (scripts das páginas e dos jogos)
-lib/       textos das páginas, menu lateral, mapa do site, jogos genéricos, idiomas, espanhol
-data/      dados prontos (países, mapas, quizzes, idiomas, passaportes, traduções)
-tools/     geradores dos dados (só rode para refazê-los) e base.js (subcaminho do Pages)
-tests/     check.js (verificação estática) + testes de navegador em Python
-site/      saída do build (não vai para o git)
-```
+Ganhe **selos**, suba de **nível** e mantenha a **sequência de dias**. No fim de cada partida você vê seu histórico, os itens em que mais erra e o quanto está melhorando.
 
-Para trabalhar no projeto, leia **[PLANO.md](PLANO.md)** (estado, decisões e roteiro) e **[CLAUDE.md](CLAUDE.md)** (regras e convenções).
+## 📚 Aprenda além do mapa
 
-## Publicação
+- **Idiomas**: mandarim (HSK 1 a 3, tons e radicais), japonês, coreano, árabe e russo, com flashcards e frases com áudio.
+- **Passaportes e vistos**: veja aonde cada passaporte entra sem visto.
+- **Atlas de países**: uma página com os dados de cada país.
 
-- **GitHub Pages (prévia):** `.github/workflows/pages.yml` gera o site, roda os testes, ajusta os endereços para `/huangjin/` (`tools/base.js`) e publica. As páginas saem com `noindex`, para não entrarem no Google.
-- **Site definitivo (futuro):** Cloudflare Pages com domínio próprio (pasta `site/`, comando `npm run build`). O GitHub Pages não permite uso comercial, então não serve depois que os anúncios forem ligados.
+## 🌐 Em três idiomas
 
-Variáveis do build:
-- `SITE_URL=https://seudominio.com`: endereço final (canonical, sitemap, prévia)
-- `ADSENSE=ca-pub-XXXXXXXXXXXXXXXX`: ID do AdSense, quando houver
+Português, inglês e espanhol: troque de idioma no menu.
 
-No PowerShell: `$env:SITE_URL="https://seudominio.com"; npm run build`
+---
 
-## Configuração (`data/site.json`)
+<p align="center">
+  <b>Grátis · Sem cadastro · Seu progresso fica salvo no seu navegador</b><br>
+  <a href="https://zhujaxuen.github.io/huangjin/">👉 Comece a jogar</a>
+</p>
 
-- `giscus`: comentários no fim de jogo (repositório público com Discussions ativado)
-- `adsense.slots`: IDs dos espaços de anúncio
-- `quizSubmit.url`: endpoint para receber quizzes enviados (ex.: Formspree)
-- `partner`: cartão "Leitura de fora" no blog
-
-## Dados
-
-Para regerar: `sh tools/fetch-data.sh` e a ordem descrita no CLAUDE.md (`aliases → world → gx → ck → passports`), depois `npm test`.
-
-Fontes: Natural Earth (domínio público), world-countries (ODbL), flag-icons (MIT), passport-index-dataset (MIT).
-
-## Espanhol (`/es/`)
-
-Gerado no build a partir de `/en/` (`lib/es-site.js`, `lib/es.js`, `data/es-*.json`). As URLs mantêm slugs em inglês. Textos sem tradução caem para o inglês (lista em `data/es-missing.json`). A tradução foi feita por IA e precisa de revisão nativa.
+<p align="center"><sub>Mapas: Natural Earth · Dados dos países: world-countries · Bandeiras: flag-icons · Passaportes: Passport Index</sub></p>
