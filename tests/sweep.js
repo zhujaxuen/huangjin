@@ -31,9 +31,10 @@ function serve(){return new Promise(res=>{const srv=http.createServer((q,r)=>{le
   if(typing.includes(u)){
    const r=await page.evaluate(()=>{const fin=document.getElementById("fin"),fn=document.getElementById("fn");if(!fin||!fn)return{miss:1};
     const put=t=>{fin.value=t;fin.dispatchEvent(new Event("input",{bubbles:true}));fin.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",bubbles:true}))};
-    ["a","qzx","sau","ger","bra"].forEach(put);const wrong=fn.textContent;
+    let p2=false;try{p2=!!eval("META").p2}catch(e){}
+    (p2?["q","zx","wq","yy"]:["a","qzx","sau","ger","bra"]).forEach(put);const wrong=fn.textContent;
     let rows=null;try{rows=eval("D")}catch(e){}
-    if(rows)for(let k=0;k<2;k++)rows.forEach(row=>{fin.value=String(row[0]);fin.dispatchEvent(new Event("input",{bubbles:true}))});
+    if(rows)for(let k=0;k<2;k++)rows.forEach(row=>{fin.value=p2?String(row[0]).slice(0,2):String(row[0]);fin.dispatchEvent(new Event("input",{bubbles:true}))});
     return{wrong,right:fn.textContent}});
    if(r.miss)fail.push(u+": jogo de digitar sem campo ou contador");
    else{if(r.wrong!=="0")fail.push(u+": palavra errada contou ("+r.wrong+")");if(!(+r.right>0))fail.push(u+": nome certo não contou")}}

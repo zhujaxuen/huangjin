@@ -100,3 +100,9 @@ Seção `formas`: 5 jogos tipo `s` em `tools/gx.js` (bloco 4): `sq-3erros` (4 op
 ## Rodada: textos naturais, fim de jogo, espanhol (dez/2026)
 - Fim de jogo: `MVEND.vd(s,n,rec)` (endx.js) sorteia uma frase por faixa de acerto (100%, ≥80, ≥50, ≥25, menos) ou "novo recorde" no Maior ou menor; vai logo após o placar (`h2`) ou acima das estatísticas. Quizzes usam a mesma função.
 - Espanhol: `data/es-missing.json` estava zerado nesta rodada. No cliente, `src/client/es.js` traduz frases com " · " ou " + " parte por parte e trata "Level N · Nome". Romanizações (pinyin etc.) entram no dicionário como elas mesmas.
+
+## Rodada: jogos rápidos, compartilhar, continue jogando (dez/2026)
+- Seção `rapidos` (`/jogos/rapidos/`, bloco "Jogos rápidos" em tools/gx.js 1b): `q-2letras` (META.p2: digita só as 2 primeiras letras do nome no idioma da página e pinta todos os que começam com elas; 3 min), `q-vizinhos` (META.nb = vizinhos por índice, de world-countries `borders`, simétricos, Guiana Francesa = França; o país digitado pinta os vizinhos em tom claro `.nbr`; 4 min), `q-sem-litoral`, `q-lusofonos`, `q-hispanos`, `q-francofonos`, `q-arabes` (6 s por país). `nock:1` = sem gêmeo de clicar. META.hint sobrescreve a dica.
+- Sem as fontes de estados (/tmp/ne1…), dá para regerar só o bloco do mundo rodando o começo de tools/gx.js (até "// ---------- 2)") e mesclando em data/gx.json; depois SEMPRE `node tools/ck.js` (senão os gêmeos ck somem do índice).
+- Fim de jogo: `MVEND.share(get)` = botão Compartilhar (celular: menu nativo; PC: copia) + "Enviar no WhatsApp" (wa.me); `MVEND.stext` monta nome, 🟩⬜ ×10, placar, tempo, frase e link. Quizzes usam o mesmo.
+- Menu lateral "Continue jogando" (`#contw`, side.js `sideCont`): chave `recent` (últimos 8, gravada por `MVEND.recent` no fim de jogos e quizzes do site); sem ela, usa `gn`+`hist:`.

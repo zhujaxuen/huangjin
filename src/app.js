@@ -140,7 +140,7 @@ function qfinish(){
   $("qsc").textContent=pz.s+"/"+n;
   {const e=lang==="en"?1:0;$("qverd").textContent=window.MVEND&&MVEND.vd?MVEND.vd(pz.s,n):Q.v[(r>=.8?0:r>=.5?2:4)+e]}
   $("qcp").textContent="";touch();
-  {const c=$("qcm");c.innerHTML="";if(pz.z.k&&window.MVEND&&MVEND.cm)c.appendChild(MVEND.cm("quiz "+pz.z.id.slice(2)))}
+  {const c=$("qcm");c.innerHTML="";if(window.MVEND&&MVEND.share){const sec=Math.round((Date.now()-pz.t0)/1000),u=pz.z.k?location.pathname+"?play="+encodeURIComponent(pz.z.id):location.pathname,nm=document.title.split(" | ")[0];c.appendChild(MVEND.share(()=>MVEND.stext(pz.s,n,sec,document.title.split(" | ")[0],$("qverd").textContent.split(" · ")[0].split(" 🏅")[0],location.origin+u)));if(pz.z.k)MVEND.recent(u,nm,pz.s,n)}if(pz.z.k&&window.MVEND&&MVEND.cm)c.appendChild(MVEND.cm("quiz "+pz.z.id.slice(2)))}
   if(pz.z.k){const id=pz.z.id.slice(2),sec=Math.min(pz.lim,Math.round((Date.now()-pz.t0)/1000)),key="kq:"+id;let o={s:0,t:0};try{o=JSON.parse(localStorage.getItem(key)||"null")||o}catch(e){}
     if(pz.s>0&&(pz.s>o.s||(pz.s===o.s&&(!o.t||sec<o.t))))try{localStorage.setItem(key,JSON.stringify({s:pz.s,t:sec,n:n}))}catch(e){}
     if(window.MVBADGES){const nb=MVBADGES.onGame({preset:"kq-"+id,score:pz.s,total:n,sec:sec,days:ST.days});if(nb.length)$("qverd").textContent+=" 🏅 "+t("newb")+MVBADGES.text(nb)}if(window.MVXP)$("qverd").textContent+=" · "+MVXP.line(MVXP.play("kq-"+id,pz.s,n))}

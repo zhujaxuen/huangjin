@@ -2,7 +2,7 @@
 (()=>{const en=/^(en|es)/.test(document.documentElement.lang),i=en?1:0,SI=window.SITE||{},G=SI.giscus||{};
 const T={st:["Suas estatísticas","Your stats"],pl:["Partidas","Games"],bs:["Melhor","Best"],av:["Média de acerto","Average score"],tm:["Tempo médio","Average time"],last:["Últimas partidas","Recent games"],
  up:["Acima da sua média","Above your average"],dn:["Abaixo da sua média","Below your average"],eq:["Na sua média","On your average"],first:["Sua primeira partida! Jogue de novo para ver sua evolução.","Your first game! Play again to see your progress."],
- tot:["Acerto total","Overall accuracy"],it:["Por item","By item"],now:["Nesta partida","This game"],hist:["Seu histórico","Your history"],hard:["Os que você mais erra","The ones you miss most"],hardn:["Jogue mais algumas vezes para descobrir quais você mais erra.","Play a few more times to find out which ones you miss most."],all:["Ver todos os itens","See all items"],glob:["Por enquanto, estas estatísticas são só suas e ficam guardadas neste navegador.","For now, these stats are just yours and stay saved in this browser."],sh:["Compartilhar resultado","Share result"],copied:["Copiado!","Copied!"],cm:["Comentários","Comments"],show:["Mostrar comentários","Show comments"],
+ tot:["Acerto total","Overall accuracy"],it:["Por item","By item"],now:["Nesta partida","This game"],hist:["Seu histórico","Your history"],hard:["Os que você mais erra","The ones you miss most"],hardn:["Jogue mais algumas vezes para descobrir quais você mais erra.","Play a few more times to find out which ones you miss most."],all:["Ver todos os itens","See all items"],glob:["Por enquanto, estas estatísticas são só suas e ficam guardadas neste navegador.","For now, these stats are just yours and stay saved in this browser."],sh:["Compartilhar resultado","Share result"],copied:["Copiado! É só colar.","Copied! Just paste it."],wa:["Enviar no WhatsApp","Send on WhatsApp"],cm:["Comentários","Comments"],show:["Mostrar comentários","Show comments"],
  off:["Os comentários ainda não estão ativos no site.","Comments are not active on the site yet."],
  rate:["⭐ Avaliar e comentar","⭐ Rate and comment"],rateh:["O que achou deste quiz?","What did you think of this quiz?"],
  rated:["Reaja com 👍 ou 👎 para avaliar e deixe seu comentário. É preciso entrar com uma conta do GitHub; ao abrir, você carrega um serviço externo (giscus.app).","React with 👍 or 👎 to rate it and leave a comment. You need a GitHub account; opening it loads an external service (giscus.app)."],
@@ -19,6 +19,15 @@ const VR=[["Novo recorde pessoal!","Você bateu seu recorde!"],["New personal be
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function verdict(s,n,rec){if(rec&&s>0)return pick(VR[i]);if(!n)return pick(VD[s>=20?1:s>=10?2:s>=5?3:4][i]);const r=s/n;return pick(VD[r>=1?0:r>=.8?1:r>=.5?2:r>=.25?3:4][i])}
 const t=k=>T[k][i],fmt=x=>Math.floor(x/60)+":"+String(Math.round(x%60)).padStart(2,"0");
+// Texto para compartilhar: nome, barra de 10 quadradinhos, placar, tempo, frase e link.
+const LG=document.documentElement.lang.slice(0,2);
+function stext(s,n,sec,name,vd,url){const r=n?s/n:0,g=Math.round(r*10);
+ return "🌍 Meridiano · "+name+"\n"+(n?"🟩".repeat(g)+"⬜".repeat(10-g)+" "+s+"/"+n+" ("+Math.round(r*100)+"%)":"🔥 "+(LG==="es"?"Racha: ":en?"Streak: ":"Sequência: ")+s)+(sec?" · ⏱ "+fmt(sec):"")+(vd?"\n"+vd:"")+"\n"+(url||location.origin+location.pathname)}
+function share(get){const d=el("div","shrow"),b=el("button","sm",t("sh")),a=el("a","sm wa",t("wa"));b.type="button";a.target="_blank";a.rel="noopener";
+ b.onclick=()=>{const tx=get();if(navigator.share&&matchMedia("(pointer:coarse)").matches)navigator.share({text:tx}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(tx).then(()=>{b.textContent=t("copied")}).catch(()=>{})};
+ a.onclick=()=>{a.href="https://wa.me/?text="+encodeURIComponent(get())};a.href="https://wa.me/";d.append(b,a);return d}
+// Últimos jogos/quizzes jogados (menu lateral "Continue jogando").
+function recent(u,name,s,n){try{let R=JSON.parse(localStorage.getItem("recent")||"[]").filter(x=>x&&x.u!==u);R.unshift({u:u,n:name,s:s,t:n||0,d:Date.now()});localStorage.setItem("recent",JSON.stringify(R.slice(0,8)))}catch(e){}if(window.sideCont)try{sideCont()}catch(e){}}
 const load=g=>{try{return JSON.parse(localStorage.getItem("hist:"+g)||"[]")}catch(e){return[]}};
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 function comments(term){const w=el("section","cm"+(term?" cmq":""));w.appendChild(el("h3","",t(term?"rateh":"cm")));
@@ -31,9 +40,9 @@ function comments(term){const w=el("section","cm"+(term?" cmq":""));w.appendChil
 function adSlot(){const a=el("div","ad ad-h");a.setAttribute("role","complementary");const sl=(SI.adsense&&SI.adsense.slots||{}).end;
  if(SI.client&&sl){const ins=document.createElement("ins");ins.className="adsbygoogle";ins.style.display="block";ins.setAttribute("data-ad-client",SI.client);ins.setAttribute("data-ad-slot",sl);ins.setAttribute("data-ad-format","auto");a.appendChild(ins);setTimeout(()=>{try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}},0)}else a.appendChild(el("span","",t("ad")));return a}
 // el: contêiner do fim de jogo; gid: id do jogo; s: acertos (ou sequência); n: total (0/null = sem total); sec: segundos; name: nome do jogo (para compartilhar)
-window.MVEND={cm:comments,vd:verdict,end(box,gid,s,n,sec,name,items){if(!box||box.querySelector(".endx"))return;
+window.MVEND={cm:comments,vd:verdict,stext:stext,share:share,recent:recent,end(box,gid,s,n,sec,name,items){if(!box||box.querySelector(".endx"))return;
  const h=load(gid).filter(x=>x&&typeof x.s==="number");const prev=h.slice();h.push({s:s,n:n||0,t:sec||0,d:Date.now()});while(h.length>40)h.shift();try{localStorage.setItem("hist:"+gid,JSON.stringify(h))}catch(e){}
- try{localStorage.setItem("last",JSON.stringify({u:location.pathname,n:name||document.title}))}catch(e){}
+ try{localStorage.setItem("last",JSON.stringify({u:location.pathname,n:name||document.title}))}catch(e){}recent(location.pathname,name||document.title,s,n);
  try{const N=JSON.parse(localStorage.getItem("gn")||"{}");N[gid]={n:name||document.title,u:location.pathname};localStorage.setItem("gn",JSON.stringify(N))}catch(e){}if(typeof side==="function")try{side()}catch(e){}
  const pct=x=>x.n?x.s/x.n:0,mx=Math.max.apply(null,h.map(x=>x.s))||1;
  const old=prev.length?Math.max.apply(null,prev.map(x=>x.s)):-1;if(box.querySelector(".vd")==null){const v=el("p","vd",verdict(s,n,!n&&prev.length&&s>old));const h2=box.querySelector("h2");if(h2)h2.after(v);else box.vdPend=v}
@@ -52,7 +61,6 @@ window.MVEND={cm:comments,vd:verdict,end(box,gid,s,n,sec,name,items){if(!box||bo
   if(hd.length){const u=el("ul","itl");hd.forEach(o=>{u.appendChild(el("li","",nm(o)+" — "+o[1]+"/"+o[0]+" ("+pc(o)+"%)"))});w.appendChild(u)}else w.appendChild(el("p","fhint",t("hardn")));
   const dt=el("details","itd");dt.appendChild(el("summary","",t("all")+" ("+items.length+")"));const tb=el("table","itt"),hr=el("tr");[t("it"),t("now"),t("hist")].forEach(x=>hr.appendChild(el("th","",x)));tb.appendChild(hr);
   items.slice().sort((a,b)=>a[3]-b[3]).forEach(x=>{const o=st[x[0]],r=el("tr",x[3]?"ok":"bad");r.appendChild(el("td","",nm(o)));r.appendChild(el("td","",x[3]?"✓":"✗"));r.appendChild(el("td","",o[1]+"/"+o[0]+" ("+pc(o)+"%)"));tb.appendChild(r)});dt.appendChild(tb);w.appendChild(dt);w.appendChild(el("p","fhint",t("glob")))}
- const sb=el("button","sm",t("sh"));sb.type="button";sb.onclick=()=>{const tx=(en?"I scored ":"Fiz ")+s+(n?"/"+n:"")+(en?" in ":" em ")+(name||document.title)+" — Meridiano "+location.href;
-  if(navigator.share)navigator.share({text:tx}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(tx).then(()=>{sb.textContent=t("copied")}).catch(()=>{})};w.appendChild(sb);
+ w.appendChild(share(()=>{const h1=document.getElementById("ftitle"),v=box.querySelector(".vd");return stext(s,n,sec,(h1&&h1.textContent.trim())||name||document.title,v?v.textContent:"")}));
  box.appendChild(w);if(box.vdPend){w.before(box.vdPend);box.vdPend=null}box.appendChild(adSlot());box.appendChild(comments())}};
 })();

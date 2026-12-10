@@ -252,3 +252,9 @@ main:has(.hm),main:has(#dpage){max-width:1240px}
 .cmq{margin-top:22px;padding:16px;border:2px solid var(--line);border-radius:10px;background:var(--panel)}.cmq h3{margin:0 0 6px}
 .cmbtn{display:block;width:100%;margin-top:10px;padding:12px;font:700 1.05rem var(--serif);background:var(--gold,#D9A441);color:#2A1F18;border:2px solid var(--line);border-radius:8px;box-shadow:3px 3px 0 var(--line);cursor:pointer}
 .vd{margin:4px 0 10px;font-size:19px;font-weight:700;color:var(--ink)}
+/* jogos rápidos: vizinho pintado automaticamente fica mais claro; 2 letras sem país pisca vermelho */
+.freg.hit.nbr{opacity:.62}
+#fin.nope{border-color:var(--bad);animation:nope .25s}
+@keyframes nope{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.shrow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.shrow .wa{text-decoration:none;display:inline-flex;align-items:center}
+#contw .stat{color:inherit;text-decoration:none}#contw .stat:hover span{text-decoration:underline}

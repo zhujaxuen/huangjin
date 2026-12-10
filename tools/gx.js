@@ -20,10 +20,10 @@ FC.forEach(([slug,pt,en,dePt,deEn],c)=>{const rows=countries.filter(r=>r[2]===c)
   x0-=25;x1+=25;y0-=25;y1+=25;let w=x1-x0,h=y1-y0;const a=w/h;if(a<1.45){const nw=h*1.45;x0-=(nw-w)/2;w=nw}else if(a>2.2){const nh=w/2.2;y0-=(nh-h)/2;h=nh}
   x0=Math.max(0,Math.min(world.VB[2]-w,x0));y0=Math.max(0,Math.min(world.VB[3]-h,y0));return[Math.round(x0),Math.round(y0),Math.round(w),Math.round(h)]};
  const ml=n=>60*Math.max(1,Math.round(n*10/60));
- const wgame=(id,name,desc,rows,slug,o={})=>{const lm=ml(rows.length),meta={id,t:"p",name,ph:["Digite um país…","Type a country…"],lim:lm,reg:CONT,flatReg:o.flat?1:0,zoom:o.zoom?1:0};if(o.ctx)meta.ctx=1;
+ const wgame=(id,name,desc,rows,slug,o={})=>{const lm=o.lim||ml(rows.length),meta={id,t:"p",name,ph:["Digite um país…","Type a country…"],lim:lm,reg:CONT,flatReg:o.flat?1:0,zoom:o.zoom?1:0};if(o.ctx)meta.ctx=1;if(o.meta)Object.assign(meta,o.meta);
   const VB=o.crop?(o.core?(b=>bb(rows,[b[0],b[0]+b[2]]))(bb(rows.filter(o.core))):bb(rows)):world.VB;
   out(id,"const D="+JSON.stringify(rows.map(r=>r.slice(0,9)))+";const CTX="+JSON.stringify(wctx0)+";const VB="+JSON.stringify(VB)+";const META="+JSON.stringify(meta)+";");
-  games.push({id,sec:"mundo",slug,name,n:rows.length,lim:lm,type:"p",feat:!!o.feat,cc:o.cc||"",desc})};
+  games.push({id,sec:o.sec||"mundo",slug,name,n:rows.length,lim:lm,type:"p",feat:!!o.feat,cc:o.cc||"",desc,nock:o.nock?1:undefined})};
  const wctx0=world.D.map(r=>r[4]).join("");
  // A Rússia é euroasiática: conta na Europa (onde está nos dados) e também na Ásia.
  FC.forEach(([slug,pt,en,dePt,deEn],c)=>{const rows=world.D.filter(r=>r[2]===c||(c===3&&r[6]==="ru"));if(!rows.length)return;
@@ -35,6 +35,20 @@ FC.forEach(([slug,pt,en,dePt,deEn],c)=>{const rows=countries.filter(r=>r[2]===c)
  const rank=(k,n)=>HL.filter(h=>byCc[h[0]]&&h[k]>0).sort((a,b)=>b[k]-a[k]).slice(0,n).map(h=>byCc[h[0]]);
  wgame("top-pop50",["50 países mais populosos","50 most populous countries"],["Os 50 países com mais habitantes: encontre todos no mapa-múndi.","The 50 countries with the most people: find them all on the world map."],rank(4,50),["50-paises-mais-populosos","50-most-populous-countries"],{zoom:1});
  wgame("top-pib50",["50 maiores economias","50 biggest economies"],["Os 50 países com maior PIB: encontre todos no mapa-múndi.","The 50 countries with the highest GDP: find them all on the world map."],rank(5,50),["50-maiores-economias","50-biggest-economies"],{zoom:1});
+ // Jogos rápidos (seção "rapidos"): partidas curtas no mapa-múndi.
+ {const WC=require("world-countries"),by2=Object.fromEntries(WC.map(c=>[c.cca2.toLowerCase(),c])),c3=Object.fromEntries(WC.map(c=>[c.cca3,c.cca2.toLowerCase()])),ix=Object.fromEntries(world.D.map((r,k)=>[r[6],k]));
+  const ql=n=>Math.max(60,30*Math.ceil(n*6/30)),Q={sec:"rapidos",flat:0,zoom:1};
+  wgame("q-2letras",["Países por 2 letras","Countries by 2 letters"],["Digite só as 2 primeiras letras do nome: todos os países que começam com elas são pintados.","Type just the first 2 letters of a name: every country starting with them gets painted."],world.D,["paises-2-letras","countries-2-letters"],Object.assign({},Q,{lim:180,nock:1,cc:"br",meta:{p2:1,ph:["2 letras…","2 letters…"],hint:["Digite as 2 primeiras letras de um país. Ex.: “br” pinta Brasil e Brunei.","Type the first 2 letters of a country. E.g. “ch” paints Chad, Chile and China."]}}));
+  // Guiana Francesa conta como França (o mapa pinta as duas juntas); fronteiras ficam simétricas.
+  const NBL=world.D.map(r=>((by2[r[6]]||{}).borders||[]).map(x=>ix[c3[x==="GUF"?"FRA":x]]).filter(x=>x!=null));NBL.forEach((a,k)=>a.forEach(j=>{if(!NBL[j].includes(k))NBL[j].push(k)}));NBL.forEach(a=>a.sort((x,y)=>x-y));
+  wgame("q-vizinhos",["Países pelas fronteiras","Countries by borders"],["Cada país que você digita pinta também todos os vizinhos de fronteira. Dá para pintar o mundo todo?","Every country you type also paints all of its land neighbours. Can you paint the whole world?"],world.D,["paises-pelas-fronteiras","countries-by-borders"],Object.assign({},Q,{lim:240,nock:1,cc:"cn",meta:{nb:NBL,hint:["Digite um país: ele e todos os vizinhos de fronteira são pintados. Ilhas só contam elas mesmas.","Type a country: it and all its land neighbours get painted. Islands only count themselves."]}}));
+  const sub=(id,nm,ds,ccs,slug,cc)=>{const rows=world.D.filter(r=>ccs.includes(r[6]));wgame(id,nm,ds(rows.length),rows,slug,Object.assign({},Q,{lim:ql(rows.length),cc}))};
+  sub("q-sem-litoral",["Países sem litoral","Landlocked countries"],n=>["Os "+n+" países sem saída para o mar. Encontre todos no mapa.","The "+n+" countries with no coastline. Find them all on the map."],world.D.filter(r=>(by2[r[6]]||{}).landlocked).map(r=>r[6]),["paises-sem-litoral","landlocked-countries"],"bo");
+  sub("q-lusofonos",["Países que falam português","Portuguese-speaking countries"],n=>["Os "+n+" países com o português como língua oficial.","The "+n+" countries where Portuguese is an official language."],"br pt ao mz cv gw st tl gq".split(" "),["paises-lingua-portuguesa","portuguese-speaking-countries"],"pt");
+  sub("q-hispanos",["Países que falam espanhol","Spanish-speaking countries"],n=>["Os "+n+" países com o espanhol como língua oficial.","The "+n+" countries where Spanish is an official language."],"es mx gt hn sv ni cr pa cu do co ve ec pe bo py cl ar uy gq".split(" "),["paises-lingua-espanhola","spanish-speaking-countries"],"es");
+  sub("q-francofonos",["Países que falam francês","French-speaking countries"],n=>["Os "+n+" países com o francês como língua oficial.","The "+n+" countries where French is an official language."],"fr be ch lu mc ca ht sn ml bf ne td cf cm ga cg cd gq bj tg ci gn rw bi dj km mg sc vu".split(" "),["paises-lingua-francesa","french-speaking-countries"],"fr");
+  sub("q-arabes",["Países que falam árabe","Arabic-speaking countries"],n=>["Os "+n+" países com o árabe como língua oficial.","The "+n+" countries where Arabic is an official language."],"ma dz tn ly eg sd mr so dj km td sa ye om ae qa bh kw iq sy jo lb".split(" "),["paises-lingua-arabe","arabic-speaking-countries"],"sa");
+ }
  wgame("top-area30",["30 maiores países em área","30 largest countries by area"],["Os 30 maiores países do mundo em extensão territorial.","The 30 largest countries in the world by land area."],rank(3,30),["30-maiores-paises","30-largest-countries"],{zoom:1});
 }
 // ---------- 2) estados e regiões
