@@ -251,3 +251,4 @@ main:has(.hm),main:has(#dpage){max-width:1240px}
 /* fim do quiz: avaliar e comentar */
 .cmq{margin-top:22px;padding:16px;border:2px solid var(--line);border-radius:10px;background:var(--panel)}.cmq h3{margin:0 0 6px}
 .cmbtn{display:block;width:100%;margin-top:10px;padding:12px;font:700 1.05rem var(--serif);background:var(--gold,#D9A441);color:#2A1F18;border:2px solid var(--line);border-radius:8px;box-shadow:3px 3px 0 var(--line);cursor:pointer}
+.vd{margin:4px 0 10px;font-size:19px;font-weight:700;color:var(--ink)}

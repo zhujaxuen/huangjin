@@ -37,7 +37,7 @@ const kloc=x=>Array.isArray(x)?x[lang==="en"?1:0]:x;
 const KZ=typeof KQ==="undefined"?[]:MVSH.QUIZ.filter(m=>KQ[m.id]).map(m=>({id:"k:"+m.id,k:1,t:m.t[lang==="en"?1:0],q:KQ[m.id].map(x=>({p:kloc(x.p),o:x.o.map(kloc),c:x.c}))}));
 const qsave=()=>{try{localStorage.setItem("quizzes",JSON.stringify(QS))}catch(e){}side()};
 function btn(par,label,fn,cls){const b=document.createElement("button");b.className="sm "+(cls||"");b.textContent=label;b.onclick=fn;par.appendChild(b);return b}
-function qshow(n){["qhub","qedit","qplay","qend"].forEach(x=>$(x).hidden=x!==n);$("lang").hidden=n!=="qhub";if(n==="qhub")hub();document.title=t("brand")+" — "+q("name")}
+function qshow(n){["qhub","qedit","qplay","qend"].forEach(x=>$(x).hidden=x!==n);$("lang").hidden=n!=="qhub";if(n==="qhub"){hub();const a=document.querySelector("article.seo");if(a)a.hidden=false}if(n!=="qend")document.title=t("brand")+" — "+q("name")}
 function item(z,box,mine){
   const d=document.createElement("div");d.className="qitem";
   const l=document.createElement("div"),h=document.createElement("h3"),p=document.createElement("p"),a=document.createElement("div");a.className="acts";
@@ -107,7 +107,7 @@ let pz=null;
 function qplay(z){
   pz={z:z,t0:Date.now(),i:0,s:0,k:false,q:z.q.map(x=>x.a?{p:x.p,a:x.a}:{p:x.p,o:shuffle(x.o.map((s,j)=>[s,j===x.c]))})};
   pz.lim=15*pz.q.length;clearInterval(pz.tm);pz.tm=setInterval(qtick,250);
-  qshow("qplay");qq();qtick();
+  qshow("qplay");{const a=document.querySelector("article.seo");if(a)a.hidden=!!z.k;if(z.k&&z.t)document.title=z.t+" | Meridiano"}qq();qtick();
 }
 function qtick(){if(!pz||pz.done)return;if($("qplay").hidden){clearInterval(pz.tm);return}const l=Math.max(0,pz.lim-Math.floor((Date.now()-pz.t0)/1000));
   $("qprog").textContent=(pz.i+1)+"/"+pz.q.length+" · ⏱ "+Math.floor(l/60)+":"+String(l%60).padStart(2,"0");if(l<=0)qfinish()}
@@ -138,7 +138,7 @@ function qfinish(){
   qshow("qend");$("lang").hidden=true;
   const n=pz.q.length,r=pz.s/n;
   $("qsc").textContent=pz.s+"/"+n;
-  {const e=lang==="en"?1:0;$("qverd").textContent=Q.v[(r>=.8?0:r>=.5?2:4)+e]}
+  {const e=lang==="en"?1:0;$("qverd").textContent=window.MVEND&&MVEND.vd?MVEND.vd(pz.s,n):Q.v[(r>=.8?0:r>=.5?2:4)+e]}
   $("qcp").textContent="";touch();
   {const c=$("qcm");c.innerHTML="";if(pz.z.k&&window.MVEND&&MVEND.cm)c.appendChild(MVEND.cm("quiz "+pz.z.id.slice(2)))}
   if(pz.z.k){const id=pz.z.id.slice(2),sec=Math.min(pz.lim,Math.round((Date.now()-pz.t0)/1000)),key="kq:"+id;let o={s:0,t:0};try{o=JSON.parse(localStorage.getItem(key)||"null")||o}catch(e){}

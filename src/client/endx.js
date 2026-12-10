@@ -8,6 +8,16 @@ const T={st:["Suas estatísticas","Your stats"],pl:["Partidas","Games"],bs:["Mel
  rated:["Reaja com 👍 ou 👎 para avaliar e deixe seu comentário. É preciso entrar com uma conta do GitHub; ao abrir, você carrega um serviço externo (giscus.app).","React with 👍 or 👎 to rate it and leave a comment. You need a GitHub account; opening it loads an external service (giscus.app)."],
  rateoff:["A avaliação e os comentários ainda não estão ativos no site.","Rating and comments are not active on the site yet."],
  note:["Para comentar, entre com sua conta do GitHub. Os comentários vêm de um serviço externo (giscus.app).","To comment, sign in with your GitHub account. Comments come from an external service (giscus.app)."],ad:["Publicidade","Advertisement"]};
+// Frase de fim de jogo conforme o resultado (sorteada entre algumas, para não repetir sempre a mesma).
+const VD=[
+ [["Perfeito! Não escapou nenhum.","Gabaritou! Impecável.","100%! Você é fera."],["Perfect! You didn't miss a single one.","Flawless! Every single one.","100%! You're a pro."]],
+ [["Mandou muito bem!","Quase perfeito!","Que memória boa!"],["Great job!","Almost perfect!","What a memory!"]],
+ [["Mandou bem!","Bom resultado!","Tá ficando craque."],["Well done!","Good result!","You're getting the hang of it."]],
+ [["Quase lá! Mais uma e você passa da metade.","Bom começo, dá pra ir mais longe.","Nada mal! Mais uma rodada?"],["Almost there! One more and you'll pass halfway.","Good start, you can go further.","Not bad! One more round?"]],
+ [["Todo mundo começa de algum lugar. Tenta de novo!","Esse é difícil mesmo. Bora de novo?","Cada partida ajuda a lembrar. Mais uma?"],["Everyone starts somewhere. Try again!","This one is tough. Go again?","Every game helps you remember. One more?"]]];
+const VR=[["Novo recorde pessoal!","Você bateu seu recorde!"],["New personal best!","You beat your record!"]];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function verdict(s,n,rec){if(rec&&s>0)return pick(VR[i]);if(!n)return pick(VD[s>=20?1:s>=10?2:s>=5?3:4][i]);const r=s/n;return pick(VD[r>=1?0:r>=.8?1:r>=.5?2:r>=.25?3:4][i])}
 const t=k=>T[k][i],fmt=x=>Math.floor(x/60)+":"+String(Math.round(x%60)).padStart(2,"0");
 const load=g=>{try{return JSON.parse(localStorage.getItem("hist:"+g)||"[]")}catch(e){return[]}};
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
@@ -21,11 +31,12 @@ function comments(term){const w=el("section","cm"+(term?" cmq":""));w.appendChil
 function adSlot(){const a=el("div","ad ad-h");a.setAttribute("role","complementary");const sl=(SI.adsense&&SI.adsense.slots||{}).end;
  if(SI.client&&sl){const ins=document.createElement("ins");ins.className="adsbygoogle";ins.style.display="block";ins.setAttribute("data-ad-client",SI.client);ins.setAttribute("data-ad-slot",sl);ins.setAttribute("data-ad-format","auto");a.appendChild(ins);setTimeout(()=>{try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}},0)}else a.appendChild(el("span","",t("ad")));return a}
 // el: contêiner do fim de jogo; gid: id do jogo; s: acertos (ou sequência); n: total (0/null = sem total); sec: segundos; name: nome do jogo (para compartilhar)
-window.MVEND={cm:comments,end(box,gid,s,n,sec,name,items){if(!box||box.querySelector(".endx"))return;
+window.MVEND={cm:comments,vd:verdict,end(box,gid,s,n,sec,name,items){if(!box||box.querySelector(".endx"))return;
  const h=load(gid).filter(x=>x&&typeof x.s==="number");const prev=h.slice();h.push({s:s,n:n||0,t:sec||0,d:Date.now()});while(h.length>40)h.shift();try{localStorage.setItem("hist:"+gid,JSON.stringify(h))}catch(e){}
  try{localStorage.setItem("last",JSON.stringify({u:location.pathname,n:name||document.title}))}catch(e){}
  try{const N=JSON.parse(localStorage.getItem("gn")||"{}");N[gid]={n:name||document.title,u:location.pathname};localStorage.setItem("gn",JSON.stringify(N))}catch(e){}if(typeof side==="function")try{side()}catch(e){}
  const pct=x=>x.n?x.s/x.n:0,mx=Math.max.apply(null,h.map(x=>x.s))||1;
+ const old=prev.length?Math.max.apply(null,prev.map(x=>x.s)):-1;if(box.querySelector(".vd")==null){const v=el("p","vd",verdict(s,n,!n&&prev.length&&s>old));const h2=box.querySelector("h2");if(h2)h2.after(v);else box.vdPend=v}
  const w=el("section","endx");w.appendChild(el("h3","",t("st")));
  const g=el("div","stg"),box1=(k,v)=>{const d=el("div","stb");d.appendChild(el("b","",v));d.appendChild(el("span","",t(k)));g.appendChild(d)};
  const sh=h.reduce((a,x)=>a+x.s,0),sn=h.reduce((a,x)=>a+x.n,0);box1("pl",h.length);box1("bs",n?Math.max.apply(null,h.map(x=>x.s))+"/"+n:Math.max.apply(null,h.map(x=>x.s)));
@@ -43,5 +54,5 @@ window.MVEND={cm:comments,end(box,gid,s,n,sec,name,items){if(!box||box.querySele
   items.slice().sort((a,b)=>a[3]-b[3]).forEach(x=>{const o=st[x[0]],r=el("tr",x[3]?"ok":"bad");r.appendChild(el("td","",nm(o)));r.appendChild(el("td","",x[3]?"✓":"✗"));r.appendChild(el("td","",o[1]+"/"+o[0]+" ("+pc(o)+"%)"));tb.appendChild(r)});dt.appendChild(tb);w.appendChild(dt);w.appendChild(el("p","fhint",t("glob")))}
  const sb=el("button","sm",t("sh"));sb.type="button";sb.onclick=()=>{const tx=(en?"I scored ":"Fiz ")+s+(n?"/"+n:"")+(en?" in ":" em ")+(name||document.title)+" — Meridiano "+location.href;
   if(navigator.share)navigator.share({text:tx}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(tx).then(()=>{sb.textContent=t("copied")}).catch(()=>{})};w.appendChild(sb);
- box.appendChild(w);box.appendChild(adSlot());box.appendChild(comments())}};
+ box.appendChild(w);if(box.vdPend){w.before(box.vdPend);box.vdPend=null}box.appendChild(adSlot());box.appendChild(comments())}};
 })();

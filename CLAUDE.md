@@ -96,3 +96,7 @@ Seção `formas`: 5 jogos tipo `s` em `tools/gx.js` (bloco 4): `sq-3erros` (4 op
 - XP/nível/sequência: `MVXP` em src/client/badges.js (chave `xp` = jogos/quizzes DIFERENTES com ≥60%; nível L pede 5·L·(L+1)/2 no total: 5, 15, 30, 50…; sequência usa a chave `stats`). Widget `#xpw` no topo do menu, linha no fim de jogo/quiz, caixa "nível" na home.
 - Quizzes novos `mun-*` (idiomas, escritas, moedas ×2, capitais, bandeiras, recordes, fronteiras); aparecem em Mundo e natureza. Pendente: tradução ES deles.
 - tests/fill2.py cobre 2 letras, Congo, zoom, modos, tema e XP.
+
+## Rodada: textos naturais, fim de jogo, espanhol (dez/2026)
+- Fim de jogo: `MVEND.vd(s,n,rec)` (endx.js) sorteia uma frase por faixa de acerto (100%, ≥80, ≥50, ≥25, menos) ou "novo recorde" no Maior ou menor; vai logo após o placar (`h2`) ou acima das estatísticas. Quizzes usam a mesma função.
+- Espanhol: `data/es-missing.json` estava zerado nesta rodada. No cliente, `src/client/es.js` traduz frases com " · " ou " + " parte por parte e trata "Level N · Nome". Romanizações (pinyin etc.) entram no dicionário como elas mesmas.
