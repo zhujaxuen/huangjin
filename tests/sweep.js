@@ -30,7 +30,9 @@ function serve(){return new Promise(res=>{const srv=http.createServer((q,r)=>{le
  for(const u of pages){const e=await open(u);n++;if(e.length)fail.push(u+": erro de JavaScript: "+e[0]);
   if(typing.includes(u)){
    const r=await page.evaluate(()=>{const fin=document.getElementById("fin"),fn=document.getElementById("fn");if(!fin||!fn)return{miss:1};
-    const put=t=>{fin.value=t;fin.dispatchEvent(new Event("input",{bubbles:true}));fin.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",bubbles:true}))};
+    let sd=false;try{sd=!!eval("META").sd}catch(e){}
+    // morte súbita: Enter com palavra errada encerra o jogo de propósito; aqui só digitamos
+    const put=t=>{fin.value=t;fin.dispatchEvent(new Event("input",{bubbles:true}));if(!sd)fin.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",bubbles:true}))};
     let p2=false;try{p2=!!eval("META").p2}catch(e){}
     (p2?["q","zx","wq","yy"]:["a","qzx","sau","ger","bra"]).forEach(put);const wrong=fn.textContent;
     let rows=null;try{rows=eval("D")}catch(e){}

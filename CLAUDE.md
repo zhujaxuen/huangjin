@@ -114,3 +114,12 @@ Seção `formas`: 5 jogos tipo `s` em `tools/gx.js` (bloco 4): `sq-3erros` (4 op
 - Quizzes novos da China (inspirados nos temas mais jogados do JetPunk, conteúdo próprio): `china-dinastias`, `china-cidades`, `china-natureza`, `china-zodiaco`, `china-invencoes`. ES em data/es-kq.json (o build não acusa quiz sem tradução: conferir à mão) e títulos em es-client E.
 - Dicas `META.hint` são texto do cliente: a tradução ES vai em `data/es-client.json` (E), não em es-dict.
 - `cn-cidades` (Maiores cidades da China, 30 pontos, seção capitais) vem de `tools/cncity.js`: ajusta a projeção linear de tools/cn.js pelas capitais de data/cnc.js (erro ≤1 px) e grava data/gx/cn-cidades.js + entrada em gx.json; depois `node tools/ck.js`. Textos da página dizem "cidade" (lib/gx.js testa o id).
+
+## Rodada: seção China, morte súbita, 2 letras e muitos jogos de Mundo (dez/2026)
+- **Regerar dados de jogos sem as fontes de estados:** `node tools/gxworld.js && node tools/extra.js && node tools/ck.js` (nessa ordem: o gxworld apaga q-*/w-* do gx.json, inclusive os q-2l-* que o extra.js grava).
+- `tools/extra.js` (antes cncity.js): pontos na China (cn-cidades, cn-zhou, cn-antigas, cn-subprov), `cn-linguas` (cada linha concatena os contornos das províncias; META.short aceita nomes de 2 letras como "Wu"; META.cbn = uma cor por linha) e versões 2 letras (`q-2l-china/brasil/eua/capitais`, copiam os dados de cnp/brp/adm-us/cap-world com META.p2).
+- **Morte súbita** (META.sd, fill.js): Enter com nome que não é de nenhum item = fim de jogo ("“X” não vale. Morte súbita!"). Jogos `q-sd-china/brasil/russia/ue`. A varredura não aperta Enter nesses jogos.
+- Seção nova `china` (lib/gx.js SEC): jogos cn-*, vizinhos, 2 fronteiras, Mar do Sul da China, comunidades chinesas; o hub também lista cnp, cnc e os quizzes com g:"china".
+- Mundo (tools/gx.js, ids `w-*`): sub-regiões (recorte + mapa em volta), mares/rios/Equador, blocos (OTAN, G20, G7, BRICS, ASEAN, OPEP) e rankings (menores, menos populosos, mais/menos densos).
+- Quizzes podem ter 2 a 4 opções (tools/kqnew.js): `china-ou-india`, `china-ou-japao`, `china-japao-coreia`, `china-tem` (Sim/Não), `china-etnias`, `china-famosos`.
+- Inspiração: lista de quizzes de China do JetPunk (o site bloqueia acesso automático; usar busca ou o que o usuário colar).
