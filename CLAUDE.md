@@ -113,3 +113,4 @@ Seção `formas`: 5 jogos tipo `s` em `tools/gx.js` (bloco 4): `sq-3erros` (4 op
 - Rápidos de lista: `q-ilhas` (45), `q-ue` (27), `q-china-viz` (14), com gêmeos de clicar.
 - Quizzes novos da China (inspirados nos temas mais jogados do JetPunk, conteúdo próprio): `china-dinastias`, `china-cidades`, `china-natureza`, `china-zodiaco`, `china-invencoes`. ES em data/es-kq.json (o build não acusa quiz sem tradução: conferir à mão) e títulos em es-client E.
 - Dicas `META.hint` são texto do cliente: a tradução ES vai em `data/es-client.json` (E), não em es-dict.
+- `cn-cidades` (Maiores cidades da China, 30 pontos, seção capitais) vem de `tools/cncity.js`: ajusta a projeção linear de tools/cn.js pelas capitais de data/cnc.js (erro ≤1 px) e grava data/gx/cn-cidades.js + entrada em gx.json; depois `node tools/ck.js`. Textos da página dizem "cidade" (lib/gx.js testa o id).
