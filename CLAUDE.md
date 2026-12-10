@@ -106,3 +106,10 @@ Seção `formas`: 5 jogos tipo `s` em `tools/gx.js` (bloco 4): `sq-3erros` (4 op
 - Sem as fontes de estados (/tmp/ne1…), dá para regerar só o bloco do mundo rodando o começo de tools/gx.js (até "// ---------- 2)") e mesclando em data/gx.json; depois SEMPRE `node tools/ck.js` (senão os gêmeos ck somem do índice).
 - Fim de jogo: `MVEND.share(get)` = botão Compartilhar (celular: menu nativo; PC: copia) + "Enviar no WhatsApp" (wa.me); `MVEND.stext` monta nome, 🟩⬜ ×10, placar, tempo, frase e link. Quizzes usam o mesmo.
 - Menu lateral "Continue jogando" (`#contw`, side.js `sideCont`): chave `recent` (últimos 8, gravada por `MVEND.recent` no fim de jogos e quizzes do site); sem ela, usa `gn`+`hist:`.
+
+## Rodada: rotas, A a Z, mais rápidos e quizzes da China (dez/2026)
+- `q-rota` ("De um país ao outro", META.rt + META.nb): 6 rotas sorteadas por partida (2 de cada distância 3/4/5 arestas) de um banco de pares próximos no mapa (≤11% da largura) entre os 120 países mais populosos. Adjacência sem a ponte França–Brasil/Suriname. Verde = no caminho mais curto, laranja = fora dele; botão Pular mostra a solução listrada. Mapa ganha `.rtmap` (terra visível).
+- `q-az` (META.az): um país por letra (letra do nome no idioma da página); letra repetida faz o campo piscar; total = letras que têm país (PT 23).
+- Rápidos de lista: `q-ilhas` (45), `q-ue` (27), `q-china-viz` (14), com gêmeos de clicar.
+- Quizzes novos da China (inspirados nos temas mais jogados do JetPunk, conteúdo próprio): `china-dinastias`, `china-cidades`, `china-natureza`, `china-zodiaco`, `china-invencoes`. ES em data/es-kq.json (o build não acusa quiz sem tradução: conferir à mão) e títulos em es-client E.
+- Dicas `META.hint` são texto do cliente: a tradução ES vai em `data/es-client.json` (E), não em es-dict.

@@ -432,3 +432,58 @@ Qual destes países fica entre a Europa e a Ásia?|Which of these countries lies
 Qual estreito separa a Europa da África?|Which strait separates Europe from Africa?|Gibraltar;Bósforo~Bosphorus;Ormuz~Hormuz;Málaca~Malacca
 Qual canal liga o Mediterrâneo ao Mar Vermelho?|Which canal links the Mediterranean to the Red Sea?|Suez;Panamá~Panama;Kiel;Corinto~Corinth
 Qual destes países faz fronteira com mais vizinhos terrestres?|Which of these countries borders the most neighbors by land?|China;Brasil~Brazil;Argentina;Índia~India
+#china-zodiaco
+Qual é o primeiro animal do zodíaco chinês?|Which is the first animal of the Chinese zodiac?|Rato~Rat;Boi~Ox;Tigre~Tiger;Dragão~Dragon
+Qual animal fecha o ciclo de 12 do zodíaco chinês?|Which animal closes the 12-year cycle of the Chinese zodiac?|Porco~Pig;Cão~Dog;Galo~Rooster;Cabra~Goat
+Qual animal vem logo depois do Rato no zodíaco chinês?|Which animal comes right after the Rat in the Chinese zodiac?|Boi~Ox;Tigre~Tiger;Coelho~Rabbit;Gato~Cat
+Qual destes animais NÃO faz parte do zodíaco chinês?|Which of these animals is NOT part of the Chinese zodiac?|Gato~Cat;Macaco~Monkey;Cavalo~Horse;Serpente~Snake
+De quantos em quantos anos o mesmo animal do zodíaco se repete?|How often does the same zodiac animal come back?|A cada 12 anos~Every 12 years;A cada 10 anos~Every 10 years;A cada 7 anos~Every 7 years;A cada 4 anos~Every 4 years
+O Ano-Novo Chinês segue qual tipo de calendário?|Which kind of calendar does Chinese New Year follow?|Lunissolar~Lunisolar;Gregoriano~Gregorian;Juliano~Julian;Só solar~Purely solar
+Em que época do ano cai o Ano-Novo Chinês?|When in the year does Chinese New Year fall?|Entre 21 de janeiro e 20 de fevereiro~Between 21 January and 20 February;Sempre em 1º de janeiro~Always on 1 January;Entre março e abril~Between March and April;Em dezembro~In December
+O que as crianças costumam ganhar em envelopes vermelhos no Ano-Novo Chinês?|What do children usually get in red envelopes at Chinese New Year?|Dinheiro~Money;Doces~Sweets;Cartas~Letters;Sementes~Seeds
+Os cinco elementos do calendário chinês são madeira, fogo, terra, metal e…|The five elements of the Chinese calendar are wood, fire, earth, metal and…|Água~Water;Ar~Air;Pedra~Stone;Gelo~Ice
+Combinando 12 animais e 5 elementos, o ciclo completo do calendário chinês dura quantos anos?|Combining 12 animals and 5 elements, how many years does the full Chinese calendar cycle last?|60;12;100;24
+#china-dinastias
+Qual é tradicionalmente considerada a primeira dinastia da China?|Which is traditionally considered China's first dynasty?|Xia;Shang;Zhou;Qin
+De qual dinastia vêm os escritos chineses mais antigos conhecidos, gravados em ossos oraculares?|Which dynasty left the oldest known Chinese writing, carved on oracle bones?|Shang;Xia;Han;Song
+Qual dinastia durou mais tempo, cerca de 800 anos?|Which dynasty lasted the longest, about 800 years?|Zhou;Han;Tang;Ming
+Confúcio viveu durante qual dinastia?|During which dynasty did Confucius live?|Zhou;Qin;Han;Tang
+A etnia majoritária da China leva o nome de qual dinastia?|China's majority ethnic group is named after which dynasty?|Han;Tang;Song;Ming
+Qual dinastia, fundada por Kublai Khan, era mongol?|Which dynasty, founded by Kublai Khan, was Mongol?|Yuan;Qing;Ming;Song
+Qual foi a última dinastia imperial da China?|What was China's last imperial dynasty?|Qing;Ming;Yuan;Song
+De qual povo eram os imperadores da dinastia Qing?|Which people did the Qing emperors come from?|Manchu;Mongol;Han;Tibetano~Tibetan
+Em qual dinastia o almirante Zheng He fez suas grandes viagens pelo oceano Índico?|Under which dynasty did Admiral Zheng He make his great voyages across the Indian Ocean?|Ming;Tang;Song;Qing
+Qual dinastia é considerada a era de ouro da poesia chinesa, com Li Bai e Du Fu?|Which dynasty is seen as the golden age of Chinese poetry, with Li Bai and Du Fu?|Tang;Han;Qing;Yuan
+#china-cidades
+Qual é a maior área urbana da China?|Which is China's largest urban area?|Xangai~Shanghai;Pequim~Beijing;Cantão~Guangzhou;Shenzhen
+Shenzhen, que era uma vila de pescadores e virou metrópole, fica em qual província?|Shenzhen, a fishing village turned metropolis, is in which province?|Guangdong;Fujian;Zhejiang;Hainan
+Em qual cidade fica o Exército de Terracota?|In which city is the Terracotta Army?|Xi'an;Pequim~Beijing;Nanquim~Nanjing;Luoyang
+Qual cidade foi capital da República da China de 1927 a 1949?|Which city was the capital of the Republic of China from 1927 to 1949?|Nanquim~Nanjing;Xangai~Shanghai;Chengdu;Wuhan
+Hangzhou, famosa pelo Lago Oeste, é capital de qual província?|Hangzhou, famous for West Lake, is the capital of which province?|Zhejiang;Jiangsu;Anhui;Fujian
+Kunming, a “cidade da eterna primavera”, é capital de qual província?|Kunming, the “city of eternal spring”, is the capital of which province?|Yunnan;Sichuan;Guizhou;Guangxi
+Guilin, conhecida pelos morros de calcário à beira do rio Li, fica em qual região?|Guilin, known for its limestone hills along the Li River, is in which region?|Guangxi;Yunnan;Guizhou;Hunan
+Qual destas cidades do sudoeste, às margens do Yangtzé, é um município diretamente administrado?|Which of these south-western cities on the Yangtze is a directly administered municipality?|Chongqing;Chengdu;Kunming;Guiyang
+Qual cidade portuária, vizinha de Pequim, também é um município diretamente administrado?|Which port city next to Beijing is also a directly administered municipality?|Tianjin;Qingdao;Dalian;Shijiazhuang
+Qingdao, conhecida pela cerveja, fica em qual província?|Qingdao, known for its beer, is in which province?|Shandong;Liaoning;Jiangsu;Hebei
+#china-natureza
+Qual rio, o segundo mais longo da China, é chamado de berço da civilização chinesa?|Which river, China's second longest, is called the cradle of Chinese civilization?|Rio Amarelo~Yellow River;Rio das Pérolas~Pearl River;Mekong;Amur
+Qual é a maior usina hidrelétrica do mundo, no rio Yangtzé?|What is the world's largest hydroelectric plant, on the Yangtze River?|Três Gargantas~Three Gorges;Itaipu;Belo Monte;Assuã~Aswan
+Qual montanha, a mais alta do mundo, fica na fronteira da China com o Nepal?|Which mountain, the highest in the world, lies on the China–Nepal border?|Everest;K2;Kangchenjunga;Aconcágua~Aconcagua
+Qual deserto fica entre o norte da China e a Mongólia?|Which desert lies between northern China and Mongolia?|Gobi;Taklamakan;Saara~Sahara;Kalahari
+Qual deserto ocupa a bacia do Tarim, em Xinjiang?|Which desert fills the Tarim Basin in Xinjiang?|Taklamakan;Gobi;Thar;Atacama
+Qual é o maior lago de água salgada da China, no planalto tibetano?|What is China's largest saltwater lake, on the Tibetan Plateau?|Lago Qinghai~Qinghai Lake;Lago Poyang~Poyang Lake;Lago Dongting~Dongting Lake;Lago Tai~Lake Tai
+Qual é o maior lago de água doce da China?|What is China's largest freshwater lake?|Lago Poyang~Poyang Lake;Lago Qinghai~Qinghai Lake;Lago Dongting~Dongting Lake;Lago Tai~Lake Tai
+A Depressão de Turpan, um dos pontos mais baixos da Terra, fica em qual região?|The Turpan Depression, one of the lowest places on Earth, is in which region?|Xinjiang;Tibete~Tibet;Mongólia Interior~Inner Mongolia;Gansu
+Quais montanhas de pedra em forma de pilar inspiraram as paisagens do filme “Avatar”?|Which pillar-shaped stone mountains inspired the landscapes of the film “Avatar”?|Zhangjiajie;Huangshan;Jiuzhaigou;Monte Tai~Mount Tai
+Qual província chinesa é uma ilha tropical no sul do país?|Which Chinese province is a tropical island in the south?|Hainan;Fujian;Guangdong;Zhejiang
+#china-invencoes
+As “Quatro Grandes Invenções” da China antiga são o papel, a pólvora, a imprensa e…|The “Four Great Inventions” of ancient China are paper, gunpowder, printing and…|A bússola~The compass;O relógio~The clock;Os óculos~Glasses;O telescópio~The telescope
+Quem é tradicionalmente apontado como inventor do papel, na dinastia Han?|Who is traditionally credited with inventing paper, under the Han dynasty?|Cai Lun;Confúcio~Confucius;Laozi;Sun Tzu
+Qual tecido foi segredo chinês por séculos e deu nome a uma rota comercial?|Which fabric was a Chinese secret for centuries and gave its name to a trade route?|Seda~Silk;Algodão~Cotton;Linho~Linen;Lã~Wool
+Qual bebida, hoje tomada no mundo todo, tem origem na China?|Which drink, now enjoyed worldwide, comes from China?|Chá~Tea;Café~Coffee;Chocolate quente~Hot chocolate;Mate
+Qual instrumento de cálculo, com contas que deslizam em varetas, é muito ligado à China?|Which counting tool, with beads sliding on rods, is closely linked to China?|Ábaco~Abacus;Régua de cálculo~Slide rule;Astrolábio~Astrolabe;Sextante~Sextant
+Quem escreveu “A Arte da Guerra”?|Who wrote “The Art of War”?|Sun Tzu;Confúcio~Confucius;Laozi;Mêncio~Mencius
+Qual pensador é associado ao Tao Te Ching e ao taoísmo?|Which thinker is linked to the Tao Te Ching and Taoism?|Laozi;Confúcio~Confucius;Sun Tzu;Buda~Buddha
+Qual arte marcial chinesa, de movimentos lentos, é praticada nos parques pela manhã?|Which Chinese martial art, with slow movements, is practised in parks in the morning?|Tai chi;Caratê~Karate;Judô~Judo;Taekwondo
+Qual destes jogos de tabuleiro surgiu na China?|Which of these board games originated in China?|Go (weiqi);Xadrez~Chess;Gamão~Backgammon;Damas~Checkers
+O que é o mahjong?|What is mahjong?|Um jogo de peças~A tile game;Um prato típico~A traditional dish;Uma dança~A dance;Um instrumento~An instrument
