@@ -263,3 +263,12 @@ main:has(.hm),main:has(#dpage){max-width:1240px}
 .freg.rta{fill:hsl(45 92% 52%)!important}.freg.rtb{fill:hsl(330 62% 55%)!important}
 .azl{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0}.azl li{border:2px solid var(--line,#ccc);border-radius:8px;padding:3px 8px}.azl li.todo{opacity:.45}.azl li b{margin-right:2px}
 .rtmap .freg:not(.hit):not(.rta):not(.rtb){fill:var(--land);opacity:.45}
+/* busca lateral: a lista de sugestões sai do próprio campo (uma peça só) */
+#side .srch{position:relative}
+#side .srch.open input{border-radius:6px 6px 0 0;border-bottom-color:transparent}
+#side .srch.open input:focus-visible{outline:none}
+#side .srch.open:focus-within{outline:3px solid var(--gold);outline-offset:2px;border-radius:7px}
+#side .srch.open #qres{border:2px solid var(--line);border-top:0;border-radius:0 0 6px 6px;background:var(--panel);overflow:hidden}
+#side .srch #qres a{border:0;border-top:1px solid var(--line);border-radius:0;font-weight:600;padding:7px 10px}
+#side .srch #qres a:first-child{border-top-color:transparent}
+#side .srch #qres a:hover,#side .srch #qres a:focus-visible{background:var(--line);color:var(--bg);outline:none}
