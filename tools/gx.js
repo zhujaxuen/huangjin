@@ -121,7 +121,7 @@ for(const [iso,uPt,uEn,dePt,deEn,sPt,sEn,clip,regPt] of CFG){
  out(id,"const D="+JSON.stringify(D)+";const CTX="+JSON.stringify(ctx)+";const VB=[0,0,"+W+","+H+"];const META="+JSON.stringify(meta)+";");
  const feat=["US","JP","CA","MX","AU","RU","AR","PY"].includes(iso);
  games.push({cc:iso.toLowerCase(),id,sec:"estados",slug:[sl(uPt.split(" ")[0])+"-"+sl(cr[0]),sl(uEn.split(" ")[0])+"-"+sl(cr[5])],name:meta.name,n:D.length,lim:meta.lim,type:"p",feat,
-  desc:["Digite as "+D.length+" "+uPt.toLowerCase()+" "+dePt+" e veja o mapa ser preenchido.","Type all "+D.length+" "+uEn+" "+deEn+" and watch the map fill in."]});
+  desc:["Digite "+(/^(estados|departamentos|distritos|cantões|condados|territórios|municípios|oblasts|emirados)/i.test(uPt)?"os ":"as ")+D.length+" "+uPt.toLowerCase()+" "+dePt+" e veja o mapa ser preenchido.","Type all "+D.length+" "+uEn+" "+deEn+" and watch the map fill in."]});
  rep.push(iso+": "+D.length+" unidades"+(useReg?" ("+rg.length+" regiões)":"")+", pequenas "+D.filter(r=>r[8]).length);
 }
 // ---------- 3) capitais

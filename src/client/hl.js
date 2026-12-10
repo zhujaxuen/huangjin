@@ -6,7 +6,7 @@ const MET={area:{k:3,n:["Área","Area"],f:v=>nf.format(v)+" km²",q:["tem mais �
  pop:{k:4,n:["População","Population"],f:v=>nf.format(v),q:["tem mais gente que","have more people than"]},
  gdp:{k:5,n:["PIB","GDP"],f:v=>"US$ "+cf.format(v*1e6),q:["tem PIB maior que","have a larger GDP than"]}};
 const T={up:["Tempo esgotado!","Time is up!"],hi:["Maior","Higher"],lo:["Menor","Lower"],streak:["Sequência","Streak"],best:["Recorde","Best"],again:["Jogar de novo","Play again"],
- over:["Fim de jogo. Sequência:","Game over. Streak:"],rec:["Novo recorde!","New record!"],q:["Em relação a ","Compared with "],
+ over:["Fim de jogo! Sua sequência:","Game over! Your streak:"],rec:["Novo recorde!","New record!"],q:["Em relação a ","Compared with "],
  hint:["O país da direita tem um valor maior ou menor que o da esquerda?","Is the country on the right higher or lower than the one on the left?"]};
 const t=k=>T[k][i],$=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 let m="area",L,R,streak=0,locked=false,recent=[],b0=0,t0=0,tm=0,dead=false;const LIM=90,mmss=x=>Math.floor(x/60)+":"+String(x%60).padStart(2,"0");

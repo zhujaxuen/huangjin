@@ -14,8 +14,8 @@ $("theme").onclick=()=>{const r=document.documentElement,x=r.dataset.theme||(mat
 document.querySelectorAll("#lang button").forEach(b=>b.onclick=()=>{const l=document.querySelector('link[hreflang="'+b.dataset.l+'"]');if(l)location.href=l.href});
 })();`);
 w("assets/consent.js",`(()=>{try{if(localStorage.getItem("ck"))return}catch(e){}
-const en=document.documentElement.lang.startsWith("en"),u=window.U||{},d=document.createElement("div");d.id="ck";
-d.innerHTML="<p>"+(en?"We use your browser’s local storage to save scores and preferences. If ads are enabled, partners such as Google may use cookies.":"Usamos o armazenamento local do navegador para salvar recordes e preferências. Se houver anúncios, parceiros como o Google podem usar cookies.")+' <a href="'+(u.privacy||"/")+'">'+(en?"Learn more":"Saiba mais")+"</a></p><button>OK</button>";
+const lg=document.documentElement.lang.slice(0,2),en=lg==="en",es=lg==="es",u=window.U||{},d=document.createElement("div");d.id="ck";
+d.innerHTML="<p>"+(es?"Usamos el almacenamiento local del navegador para guardar récords y preferencias. Si hay anuncios, socios como Google pueden usar cookies.":en?"We use your browser’s local storage to save scores and preferences. If ads are enabled, partners such as Google may use cookies.":"Usamos o armazenamento local do navegador para salvar recordes e preferências. Se houver anúncios, parceiros como o Google podem usar cookies.")+' <a href="'+(u.privacy||"/")+'">'+(es?"Más información":en?"Learn more":"Saiba mais")+"</a></p><button>OK</button>";
 d.querySelector("button").onclick=()=>{try{localStorage.setItem("ck","1")}catch(e){}d.remove()};document.body.appendChild(d)})();
 (()=>{let ev;const ib=document.getElementById("install"),sb=document.getElementById("shareSite");
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;if(ib)ib.hidden=false});

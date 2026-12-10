@@ -2,7 +2,7 @@
 (()=>{const root=document.getElementById("pass");if(!root||typeof PASS==="undefined")return;
 const X0=new Set(PASS.x||[]),S0=(a,b)=>/^(en|es)/.test(document.documentElement.lang)?b:a;
 const en=/^(en|es)/.test(document.documentElement.lang),i=en?1:0,N=PASS.o.length,$=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const CAT=[["f",["Livre de visto","Visa-free"]],["t",["Autorização eletrônica (eTA)","Electronic authorization (eTA)"]],["a",["Visto na chegada","Visa on arrival"]],["e",["E-visa","E-visa"]],["v",["Visto prévio","Visa required"]],["x",["Entrada não admitida","No admission"]]];
+const CAT=[["f",["Livre de visto","Visa-free"]],["t",["Autorização eletrônica (eTA)","Electronic authorization (eTA)"]],["a",["Visto na chegada","Visa on arrival"]],["e",["E-visa","E-visa"]],["v",["Visto prévio","Visa required"]],["x",["Entrada proibida","Entry not allowed"]]];
 const nm=k=>PASS.n[k][i]+(X0.has(k)?S0(" (não oficial)"," (unofficial)"):""),flag=k=>"/flags/"+PASS.o[k]+".svg";
 const cnt=(k,c)=>(PASS.m[k].match(new RegExp(c,"g"))||[]).length;
 const score=k=>cnt(k,"[fat]");
