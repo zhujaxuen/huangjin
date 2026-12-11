@@ -197,5 +197,5 @@ function sideApply(){
 $("daily").onclick=closeNav;
 $("burger").onclick=()=>document.body.classList.toggle("open");$("scrim").onclick=closeNav;
 document.querySelectorAll("#side a").forEach(a=>a.addEventListener("click",closeNav));
-$("theme").onclick=()=>{const r=document.documentElement,c=r.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),n=c==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}};
+$("theme").onclick=()=>{const r=document.documentElement,c=r.dataset.theme||"light",n=c==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}};
 apply();route();

@@ -10,7 +10,7 @@ const css=rd("src/style.css"),js=rd("src/app.js"),secs=rd("src/sections.html");w
 w("assets/side.js","const ATLAS="+JSON.stringify(D.map(d=>[d[6],d[0],d[5],slug(d[0]),slug(d[5])]))+";\n"+rd("src/client/side.js"));for(const k of["cnp","cnc","brp","brc","mt"])w("assets/"+k+"-data.js",rd("data/"+k+".js"));for(const g of GXL.G)w("assets/gx-"+g.id+".js",rd("data/gx/"+g.id+".js"));w("assets/world-data.js",rd("data/world.js"));w("assets/flags-data.js",rd("data/flags.js"));w("assets/fill.js",rd("src/client/fill.js"));w("assets/shapeq.js",rd("src/client/shapeq.js"));w("assets/home.js",rd("src/client/home.js"));w("assets/flash.js",rd("src/client/flash.js"));w("assets/pass.js",rd("data/pass.js")+rd("src/client/pass.js"));w("assets/hsk1.js","const HSK="+JSON.stringify(require("./lib/themes.js").themed(new Function(rd("data/hsk1.js")+";return HSK")()))+";");{const LX=require("./lib/lang.js").assets();for(const k in LX)w(k,LX[k])}w("assets/sqp.js",rd("data/sqp.js"));w("assets/kq.js","const KQ="+rd("data/kq.json")+";");w("assets/common.js","window.SITE="+JSON.stringify({giscus:ADSX.SITE.giscus,adsense:ADSX.SITE.adsense,quizSubmit:ADSX.SITE.quizSubmit||{},client:ADS})+";\n"+rd("src/client/common.js")+"\n"+rd("src/client/endx.js"));w("assets/lite.js",`(()=>{const $=id=>document.getElementById(id),c=()=>document.body.classList.remove("open");
 $("burger").onclick=()=>document.body.classList.toggle("open");$("scrim").onclick=c;
 try{const th=localStorage.getItem("theme");if(th)document.documentElement.dataset.theme=th}catch(e){}
-$("theme").onclick=()=>{const r=document.documentElement,x=r.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),n=x==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}};
+$("theme").onclick=()=>{const r=document.documentElement,x=r.dataset.theme||"light",n=x==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}};
 document.querySelectorAll("#lang button").forEach(b=>b.onclick=()=>{const l=document.querySelector('link[hreflang="'+b.dataset.l+'"]');if(l)location.href=l.href});
 })();`);
 w("assets/consent.js",`(()=>{try{if(localStorage.getItem("ck"))return}catch(e){}
@@ -88,6 +88,8 @@ const toEs=u=>u.replace(/^\/en\//,"/es/"),alts=a=>`<xhtml:link rel="alternate" h
 const smE=sitemap.concat(sitemap.filter(s=>s.url.startsWith("/en/")).map(s=>({url:toEs(s.url),alt:s.alt})));
 w("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n`+smE.map(s=>`<url><loc>${SITE}${s.url}</loc>${alts(s.alt)}</url>`).join("\n")+"\n</urlset>");
 require("./lib/es-site.js")(OUT,SITE);
+// TESTE de visual: cópia da home com o visual clean (data-skin=clean) para colher opiniões; fora do sitemap e com noindex
+for(const[f,t]of[["index.html","novo/index.html"],["en/index.html","en/new/index.html"],["es/index.html","es/new/index.html"]]){const s=fs.readFileSync(path.join(OUT,f),"utf8").replace("<body data-v=\"home\"","<body data-skin=\"clean\" data-v=\"home\"").replace("<head>","<head><meta name=\"robots\" content=\"noindex\">");fs.mkdirSync(path.dirname(path.join(OUT,t)),{recursive:true});fs.writeFileSync(path.join(OUT,t),s)}
 w("robots.txt",`User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 if(ADS)w("ads.txt",`google.com, ${ADS.replace(/^ca-/,"")}, DIRECT, f08c47fec0942fa0\n`);
 

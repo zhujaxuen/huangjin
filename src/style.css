@@ -1,7 +1,6 @@
 
 :root{--serif:"Fraunces",Georgia,"Times New Roman",serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 --bg:#E4D5B7;--panel:#F0E5CC;--ink:#2A1F18;--mute:#6A563F;--acc:#A8461F;--on:#FFF6E6;--gold:#D9A441;--ok:#4F6B3C;--bad:#A8412A;--line:#2A1F18;--soft:#CDBA94;--sea:#B9D4E6;--grid:#A5C3D9;--land:#E6D4A8;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A1511;--panel:#27201A;--ink:#EBDDC0;--mute:#A69679;--acc:#D2703F;--on:#1A1511;--ok:#5E7F3F;--bad:#B24A30;--line:#EBDDC0;--soft:#3A3027;--sea:#3E6E8F;--grid:#4C80A3;--land:#CDB78A;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#1A1511;--panel:#27201A;--ink:#EBDDC0;--mute:#A69679;--acc:#D2703F;--on:#1A1511;--ok:#5E7F3F;--bad:#B24A30;--line:#EBDDC0;--soft:#3A3027;--sea:#3E6E8F;--grid:#4C80A3;--land:#CDB78A;color-scheme:dark}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -272,3 +271,35 @@ main:has(.hm),main:has(#dpage){max-width:1240px}
 #side .srch #qres a{border:0;border-top:1px solid var(--line);border-radius:0;font-weight:600;padding:7px 10px}
 #side .srch #qres a:first-child{border-top-color:transparent}
 #side .srch #qres a:hover,#side .srch #qres a:focus-visible{background:var(--line);color:var(--bg);outline:none}
+
+/* TESTE: visual clean só em /novo/ (cópia da home) */
+[data-skin=clean]{--serif:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:var(--serif);background-image:none;-webkit-font-smoothing:antialiased}
+:root:not([data-theme=dark]) [data-skin=clean]{--bg:#F7F6F3;--panel:#FFFFFF;--ink:#1D1B19;--mute:#6E6A64;--acc:#C0562B;--soft:#E9E5DE;--line:#E4DFD7;--gold:#FFF6DF;
+}
+[data-skin=clean] *{box-shadow:none!important}
+[data-skin=clean] h1{font-weight:700;letter-spacing:-.02em;font-size:30px}
+[data-skin=clean] h2,[data-skin=clean] h3{font-weight:650;letter-spacing:-.01em}
+[data-skin=clean] .brand,[data-skin=clean] .mbrand{font-family:"Fraunces",Georgia,serif}
+/* cartões: borda fina, cantos maiores, sombra leve que sobe no hover */
+[data-skin=clean] :is(.tile,.gc,.pb,.rc,.qc,.hero,.xpw a,.pod,.learn a,.lt){border-width:1px!important;border-color:var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(30,25,20,.04)!important}
+[data-skin=clean] :is(.tile,.gc,.rc,.hero,.lt):hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(30,25,20,.08)!important;border-color:#D6D0C6}
+[data-skin=clean] .qc{border-radius:99px}
+/* jogo do dia: tom dourado bem claro, sem a moldura pesada */
+[data-skin=clean] .hero{background:linear-gradient(135deg,#FFF7E3,#FDEFD0);border-color:#F0DDB0!important;padding:22px}
+[data-skin=clean] .hero .dd{border-right:1px solid #EAD6A6}
+[data-skin=clean] .hero .dd b{color:#9A6B12;letter-spacing:.1em}
+[data-skin=clean] .hero .go{color:var(--acc);text-decoration:none;font-weight:600}
+/* rótulos de seção e etiquetas */
+[data-skin=clean] .sech h2,[data-skin=clean] .sm{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+[data-skin=clean] .chip{border-width:1px;background:var(--bg);opacity:1;font-weight:500}
+/* barra lateral */
+[data-skin=clean] #side{border-right:1px solid var(--line);background:#FBFAF8}
+[data-skin=clean] #side a:not(.brand),[data-skin=clean] .nav{font-weight:500;border-width:1px}
+[data-skin=clean] .nav:hover,[data-skin=clean] #side a:not(.brand):hover{border-color:transparent;background:var(--soft)}
+[data-skin=clean] #side a.on{background:var(--soft);color:var(--ink);font-weight:650}
+[data-skin=clean] :is(input,select,textarea){border-width:1px!important;border-radius:10px}
+[data-skin=clean] #side .srch #qres a:hover,[data-skin=clean] #side .srch #qres a:focus-visible{background:var(--soft);color:var(--ink)}
+[data-skin=clean] .xpw .xb{border:0;background:var(--soft);height:6px}
+/* anúncios mais discretos */
+[data-skin=clean] .ad{border:1px dashed var(--soft);background:#FBFAF8;border-radius:12px}
+@media (max-width:560px){[data-skin=clean] .hero .dd{border-right:0;border-bottom:1px solid #EAD6A6}[data-skin=clean] h1{font-size:26px}}

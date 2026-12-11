@@ -488,38 +488,38 @@ Qual arte marcial chinesa, de movimentos lentos, é praticada nos parques pela m
 Qual destes jogos de tabuleiro surgiu na China?|Which of these board games originated in China?|Go (weiqi);Xadrez~Chess;Gamão~Backgammon;Damas~Checkers
 O que é o mahjong?|What is mahjong?|Um jogo de peças~A tile game;Um prato típico~A traditional dish;Uma dança~A dance;Um instrumento~An instrument
 #china-ou-india
-Qual dos dois é hoje o país mais populoso do mundo?|Which of the two is now the world's most populous country?|Índia~India;China
-Qual dos dois tem a maior área?|Which of the two is larger by area?|China;Índia~India
-Em qual fica o Taj Mahal?|Where is the Taj Mahal?|Índia~India;China
-Em qual fica a Cidade Proibida?|Where is the Forbidden City?|China;Índia~India
-Em qual o Ganges é o rio sagrado?|Where is the Ganges the sacred river?|Índia~India;China
-Qual tem o yuan (renminbi) como moeda?|Which uses the yuan (renminbi) as its currency?|China;Índia~India
-Em qual o críquete é o esporte mais popular?|Where is cricket the most popular sport?|Índia~India;China
-Em qual a maior cidade é Mumbai?|In which is Mumbai the largest city?|Índia~India;China
-Onde nasceu o budismo?|Where did Buddhism begin?|Índia~India;China
-Qual dos dois fica ao norte do Himalaia?|Which of the two lies north of the Himalayas?|China;Índia~India
+Qual reconhece 22 línguas oficialmente na Constituição?|Which officially recognises 22 languages in its Constitution?|Índia~India;China
+Qual tem na bandeira uma roda azul com 24 raios?|Which has a blue wheel with 24 spokes on its flag?|Índia~India;China
+Qual tem a maior diáspora do mundo (pessoas nascidas lá e vivendo fora)?|Which has the world's largest diaspora (people born there living abroad)?|Índia~India;China
+Em qual fica o Planalto de Loess, de solo amarelo?|Where is the Loess Plateau, with its yellow soil?|China;Índia~India
+Qual é o maior produtor de leite do mundo?|Which is the world's largest milk producer?|Índia~India;China
+Qual tem a maior rede de trens de alta velocidade do mundo?|Which has the world's largest high-speed rail network?|China;Índia~India
+Qual faz fronteira com mais países?|Which borders more countries?|China;Índia~India
+Qual se tornou república, na forma atual, primeiro?|Which became a republic, in its current form, first?|China;Índia~India
+Qual tem mais muçulmanos?|Which has more Muslims?|Índia~India;China
+Em qual dos dois fica o cume do Everest, na fronteira?|Which of the two has the summit of Everest on its border?|China;Índia~India
 #china-ou-japao
-Em qual fica o Monte Fuji?|Where is Mount Fuji?|Japão~Japan;China
-Qual dos dois tem mais habitantes?|Which of the two has more people?|China;Japão~Japan
-Em qual fica a Grande Muralha?|Where is the Great Wall?|China;Japão~Japan
-Qual usa o iene como moeda?|Which uses the yen as its currency?|Japão~Japan;China
-Qual escreve oficialmente com caracteres simplificados?|Which officially writes with simplified characters?|China;Japão~Japan
-Qual usa os silabários hiragana e katakana?|Which uses the hiragana and katakana syllabaries?|Japão~Japan;China
-Qual é um arquipélago?|Which is an archipelago?|Japão~Japan;China
-De qual vem o sushi?|Where does sushi come from?|Japão~Japan;China
-Qual tem hoje um imperador como chefe de Estado?|Which has an emperor as head of state today?|Japão~Japan;China
-Em qual fica o Exército de Terracota?|Where is the Terracotta Army?|China;Japão~Japan
+Qual tem a maior expectativa de vida?|Which has the higher life expectancy?|Japão~Japan;China
+Em qual fica o Lago Biwa, o maior lago de água doce do país?|Where is Lake Biwa, the country's largest freshwater lake?|Japão~Japan;China
+Em qual fica o Lago Qinghai?|Where is Qinghai Lake?|China;Japão~Japan
+Qual tem a monarquia hereditária mais antiga ainda em vigor no mundo?|Which has the oldest hereditary monarchy still in place?|Japão~Japan;China
+Em qual surgiu o chá em pó batido que deu origem ao matcha?|Where did the whisked powdered tea that led to matcha first appear?|China;Japão~Japan
+Qual sediou os Jogos Olímpicos de Verão primeiro?|Which hosted the Summer Olympics first?|Japão~Japan;China
+Qual tem mais reatores nucleares em operação hoje?|Which has more nuclear reactors in operation today?|China;Japão~Japan
+Em qual fica Nara, capital antiga com cervos soltos pelas ruas?|Where is Nara, the old capital with deer roaming the streets?|Japão~Japan;China
+Em qual fica a Floresta de Pedra (Shilin)?|Where is the Stone Forest (Shilin)?|China;Japão~Japan
+Qual tem mais bens no Patrimônio Mundial da UNESCO?|Which has more UNESCO World Heritage Sites?|China;Japão~Japan
 #china-japao-coreia
-Qual tem Seul como capital?|Which has Seoul as its capital?|Coreia do Sul~South Korea;China;Japão~Japan
-De qual vem o kimchi?|Where does kimchi come from?|Coreia do Sul~South Korea;Japão~Japan;China
-De qual é o alfabeto hangul?|Whose alphabet is hangul?|Coreia do Sul~South Korea;Japão~Japan;China
-De onde vêm o kung fu e o tai chi?|Where do kung fu and tai chi come from?|China;Japão~Japan;Coreia do Sul~South Korea
-De onde vem o taekwondo?|Where does taekwondo come from?|Coreia do Sul~South Korea;China;Japão~Japan
-De onde vem o judô?|Where does judo come from?|Japão~Japan;China;Coreia do Sul~South Korea
-Em qual fica Osaka?|Where is Osaka?|Japão~Japan;Coreia do Sul~South Korea;China
-Em qual fica Busan?|Where is Busan?|Coreia do Sul~South Korea;Japão~Japan;China
-Em qual fica Chengdu?|Where is Chengdu?|China;Japão~Japan;Coreia do Sul~South Korea
-Qual usa o won como moeda?|Which uses the won as its currency?|Coreia do Sul~South Korea;China;Japão~Japan
+Qual tem a menor taxa de fecundidade do mundo, abaixo de 1 filho por mulher?|Which has the world's lowest fertility rate, below 1 child per woman?|Coreia do Sul~South Korea;Japão~Japan;China
+Em qual fica a ilha vulcânica de Jeju?|Where is the volcanic island of Jeju?|Coreia do Sul~South Korea;Japão~Japan;China
+Em qual fica Gyeongju, antiga capital do reino de Silla?|Where is Gyeongju, the old capital of the Silla kingdom?|Coreia do Sul~South Korea;China;Japão~Japan
+Onde surgiu o teatro kabuki?|Where did kabuki theatre begin?|Japão~Japan;China;Coreia do Sul~South Korea
+Qual sediou as Olimpíadas de Inverno de 2018?|Which hosted the 2018 Winter Olympics?|Coreia do Sul~South Korea;Japão~Japan;China
+Qual sediou as Olimpíadas de Inverno de 2022?|Which hosted the 2022 Winter Olympics?|China;Coreia do Sul~South Korea;Japão~Japan
+Qual conta os anos também por eras imperiais, como a era Reiwa?|Which also counts years by imperial eras, such as the Reiwa era?|Japão~Japan;China;Coreia do Sul~South Korea
+Em qual fica Lijiang, cidade antiga do povo naxi?|Where is Lijiang, the old town of the Naxi people?|China;Japão~Japan;Coreia do Sul~South Korea
+Em qual fica o Castelo de Himeji, o “Garça Branca”?|Where is Himeji Castle, the “White Heron”?|Japão~Japan;Coreia do Sul~South Korea;China
+Onde nasceu o Festival do Barco-Dragão (Duanwu)?|Where did the Dragon Boat Festival (Duanwu) originate?|China;Coreia do Sul~South Korea;Japão~Japan
 #china-tem
 A China tem saída para o mar?|Does China have a coastline?|Sim~Yes;Não~No
 A China faz fronteira com 14 países?|Does China border 14 countries?|Sim~Yes;Não~No

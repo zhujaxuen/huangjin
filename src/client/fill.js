@@ -9,7 +9,7 @@ const CONT=[["África","América do Norte","América do Sul","Ásia","Europa","O
 const REG=M?M.reg:(isW||isF||isM)?CONT:KIND[0]==="b"?[["Norte","Nordeste","Centro-Oeste","Sudeste","Sul"],["North","Northeast","Center-West","Southeast","South"]]:[["Norte","Nordeste","Leste","Centro-Sul","Sudoeste","Noroeste"],["North","Northeast","East","South-Central","Southwest","Northwest"]];
 const S={back:["← Voltar","← Back"],give:["Desistir","Give up"],again:["Jogar de novo","Play again"],best:["Melhor","Best"],done:["Completo!","Complete!"],over:["Fim de jogo.","Game over."],rec:["Novo recorde!","New record!"],badge:["Novo selo: ","New badge: "],hint:["Comece a digitar: o mapa vai sendo preenchido.","Start typing: the map fills in as you go."]};
 const LIM=M?M.lim:((window.MVSH&&MVSH.FILL.find(q=>q.g===KIND))||{}).lim||300;if(M){T[GID]=M.name;PH[GID]=M.ph}
-S.mo=[["Com contornos","Mapa vazio"],["With outlines","Blank map"]];S.mh=["Só os que você digitar vão aparecer no mapa.","Only the ones you type will show up on the map."];S.up=["Tempo esgotado!","Time is up!"];S.ckh=["Clique no mapa onde fica o lugar pedido. Você tem uma chance para cada um.","Click where the named place is on the map. You get one try for each."];S.ckf=["Clique na bandeira do país pedido. Você tem uma chance para cada um.","Click the flag of the named country. You get one try for each."];S.ckp=["Clique em:","Click on:"];S.sdx=["“%” não vale. Morte súbita!","“%” is wrong. Sudden death!"];
+S.mo=[["Com contornos","Mapa vazio"],["With outlines","Blank map"]];S.mh=["Só os que você digitar vão aparecer no mapa.","Only the ones you type will show up on the map."];S.up=["Tempo esgotado!","Time is up!"];S.ckh=["Clique no mapa onde fica o lugar pedido. Você tem uma chance para cada um.","Click where the named place is on the map. You get one try for each."];S.ckf=["Clique na bandeira do país pedido. Você tem uma chance para cada um.","Click the flag of the named country. You get one try for each."];S.ckp=["Clique em:","Click on:"];S.sdx=["“%” não vale. Morte súbita!","“%” is wrong. Sudden death!"];S.sdk=["Clique errado. Morte súbita!","Wrong click. Sudden death!"];
 const s=k=>S[k][i],fmt=x=>Math.floor(x/60)+":"+String(x%60).padStart(2,"0");
 const keyS=x=>String(x).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/\b(de|del|la|las|el|los|le|les|da|do|das|dos|di|the|of)\b/g," ").replace(/[^a-z0-9]+/g,"");
 const key=x=>String(x).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"");
@@ -19,15 +19,15 @@ const ksp=x=>String(x||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()
 const cut=(x,d)=>{const a=ksp(x);return !CUTOK.includes(a)&&[d[0],d[5]].some(m=>ksp(m).startsWith(a+" "))};
 const fuzzy=(v,cs)=>{let b=null,bd=9,tie=false;cs.forEach(r=>{let m=9;r.keys.forEach(k=>{const al=k.length>=10?2:k.length>=5?1:0;if(al&&Math.abs(k.length-v.length)<=al&&!k.startsWith(v)){const x=osa(v,k);if(x<=al&&x<m)m=x}});if(m<bd){bd=m;b=r;tie=false}else if(m===bd&&m<9)tie=true});return tie?null:b};
 const col=r=>{const h=[330,38,95,170,215,280,195][r%7];return "hsl("+h+" 48% 56%)"};
-const CK=!!(M&&M.ck);
+const TG=M&&M.tg?new Set(M.tg):null,SS=!!TG,CK=!!(M&&M.ck)||SS;
 // P2: basta digitar as 2 primeiras letras do nome (pinta todos os que começam com elas). NB: o país digitado pinta também os vizinhos de fronteira.
 // AZ: um país por letra. RT: ligar dois países pelos vizinhos (rotas sorteadas de META.rt).
 const SD=!!(M&&M.sd),P2=!!(M&&M.p2),AZ=!!(M&&M.az),RT=M&&M.rt||null,ADJ=M&&M.nb||null,NB=RT?null:ADJ;let typed=new Set();
-const HASMODE=!CK&&!isF&&!isM&&!P2&&!NB&&!AZ&&!RT&&!SD;let sdw=null;let blank=false;if(HASMODE)try{blank=localStorage.getItem("fmode:"+GID)==="1"}catch(e){}
+const HASMODE=!CK&&!isF&&!isM&&!P2&&!NB&&!AZ&&!RT&&!SD;let sdw=null,sdk=false;let blank=false;if(HASMODE)try{blank=localStorage.getItem("fmode:"+GID)==="1"}catch(e){}
 const RK=()=>"fill:"+GID+(blank?":v":"");
 const SRC=M&&M.rand?D.slice().sort(()=>Math.random()-.5).slice(0,M.rand):D;
 const rows=SRC.map((d,n)=>({n:n,pt:d[0],en:d[5]||d[0],name:i?d[5]:d[0],keys:(()=>{const a=[d[0],d[5]].concat((d[1]||[]).filter(x=>!cut(x,d))),k=a.map(key).filter(Boolean);a.map(keyS).forEach(x=>{if(x.length>=4&&!k.includes(x))k.push(x)});return k.filter(x=>x.length>=3||x==="uk"||(M&&M.short&&x.length>=2))})(),reg:d[2],xy:d[7],small:!!d[8],d:d[4],cc:d[6],alt:d[9],info:d[10]}));
-const LT=r=>key(r.name)[0],LETS=AZ?[...new Set(rows.map(LT))].sort():null,NRT=6,TOT=AZ?LETS.length:RT?NRT:rows.length;let used=new Map(),RQ=[],ri=0,rdone=0,rA=-1,rB=-1,rset=new Set(),DA,DB,rlog=[],busy=false;
+const POOL=()=>TG?rows.filter(r=>TG.has(r.n)):rows;const LT=r=>key(r.name)[0],LETS=AZ?[...new Set(rows.map(LT))].sort():null,NRT=6,TOT=AZ?LETS.length:RT?NRT:TG?TG.size:rows.length;let used=new Map(),RQ=[],ri=0,rdone=0,rA=-1,rB=-1,rset=new Set(),DA,DB,rlog=[],busy=false;
 // UI
 const sec=document.createElement("section");sec.id="fill";
 sec.innerHTML='<div class="top"><a class="link" id="fback"></a><div class="rec"><span id="fbl"></span> <b id="fbest">–</b></div></div><h1 id="ftitle"></h1>'+
@@ -35,6 +35,7 @@ sec.innerHTML='<div class="top"><a class="link" id="fback"></a><div class="rec">
  '<div class="fmodes" id="fmodes" hidden><button type="button" id="fm0"></button><button type="button" id="fm1"></button></div><p class="fhint" id="fhint"></p><div class="fillwrap"><div class="map" id="fmap"><svg viewBox="'+W.join(' ')+'" aria-hidden="true"></svg></div><div id="flist"></div></div><div class="fend" id="fend" hidden></div>';
 const host=$("sh");if(host)host.prepend(sec);else document.querySelector("main").prepend(sec);
 /* voltar: volta para a página anterior do site; sem ela, vai para Todos os jogos */{const a=$("fback");let r="";try{const x=new URL(document.referrer);if(x.origin===location.origin&&x.pathname!==location.pathname)r=x.href}catch(e){}a.href=r||U.games||U.home||"/";a.onclick=e=>{if(r&&history.length>1){e.preventDefault();history.back()}}}$("fback").textContent=s("back");$("ftitle").textContent=T[GID][i];$("fin").placeholder=PH[GID][i];$("fgive").textContent=s("give");$("fagain").textContent=s("again");$("fm0").textContent=S.mo[i][0];$("fm1").textContent=S.mo[i][1];$("fbl").textContent=s("best")+":";$("ft").textContent=TOT;$("fhint").textContent=M&&M.hint?M.hint[i]:s(CK?(isF?"ckf":"ckh"):"hint");if(P2)$("fin").maxLength=2;
+if(SS){$("fmap").classList.add("rtmap");if(M.home!=null)requestAnimationFrame(()=>els[M.home]&&els[M.home].classList.add("rta"))}
 if(RT){$("fmap").classList.add("rtmap");const pr=document.createElement("p");pr.id="fpr";pr.className="fprompt frt";$("fhint").parentNode.insertBefore(pr,$("fhint"));const sk=document.createElement("button");sk.className="sm";sk.id="fskip";sk.type="button";sk.textContent=en?"Skip":"Pular";$("fgive").parentNode.insertBefore(sk,$("fgive"))}
 if(CK){$("fin").hidden=true;const pr=document.createElement("b");pr.id="fpr";pr.className="fprompt";$("fin").parentNode.insertBefore(pr,$("fin"))}
 {const tl=(document.title.split("—").pop()||"").trim();document.title=T[GID][i].includes("—")?T[GID][i]+" | "+tl.split("|").pop().trim():T[GID][i]+" — "+tl}
@@ -89,17 +90,17 @@ function showBest(){const r=rec();$("fbest").textContent=r&&r.s?r.s+"/"+r.n+(r.t
 function mlist(){const box=$("flist");box.innerHTML="";const L=order.map(n=>rows[n]);if(over)rows.forEach(r=>{if(!found.has(r.n))L.push(r)});L.sort((a,b)=>b.alt-a.alt);
   L.forEach(r=>{const x=r.info||[],o=en?3:0,c=document.createElement("article");c.className="mcard"+(found.has(r.n)?"":" miss");c.style.borderColor=col(r.reg);
    c.innerHTML="<h3>"+r.name+" <small>"+r.alt.toLocaleString((document.documentElement.lang.slice(0,2)==="es"?"es-ES":en?"en-US":"pt-BR"))+" m</small></h3><p class=\"mp\">"+(x[o]||"")+"</p><p><b>"+(en?"First ascent":"Primeira subida")+":</b> "+(x[o+1]||"")+"</p><p>"+(x[o+2]||"")+"</p>";box.appendChild(c)})}
-function list(){if(isM)return mlist();if(AZ)return azlist();if(RT)return rtlist();if(isF)return;const box=$("flist");box.innerHTML="";REG[i].forEach((nm,ri)=>{const all=rows.filter(r=>r.reg===ri);if(!all.length)return;
+function list(){const pool=POOL();if(isM)return mlist();if(AZ)return azlist();if(RT)return rtlist();if(isF)return;const box=$("flist");box.innerHTML="";REG[i].forEach((nm,ri)=>{const all=pool.filter(r=>r.reg===ri);if(!all.length)return;
   const f=order.filter(n=>rows[n].reg===ri);if(!over&&!f.length)return;const h=document.createElement("h3");h.textContent=nm+" ";if(over){const c=document.createElement("small");c.textContent=f.length+"/"+all.length;h.appendChild(c)}box.appendChild(h);
   const ul=document.createElement("ul");f.forEach(n=>{const li=document.createElement("li");li.textContent=rows[n].name;li.style.borderColor=col(ri);ul.appendChild(li)});
   if(over)all.filter(r=>!found.has(r.n)).forEach(r=>{const li=document.createElement("li");li.className="miss";li.textContent=r.name;ul.appendChild(li)});box.appendChild(ul)})}
 // cor por linha (META.cbn) quando cada item é uma região grande (ex.: línguas da China)
-const rc=r=>M&&M.cbn?"hsl("+[340,38,200,120,275,15,170,55,230,300,90][r.n%11]+" 55% 55%)":col(r.reg);
+const rc=r=>M&&M.cbn?["#d1495b","#edae49","#3a86ff","#2a9d8f","#8f5bd6","#e07a5f","#66a182","#e9c46a","#30638e","#c86bb0","#a3b84a","#b5651d","#5fa8d3","#6d597a","#43aa8b","#f28482"][r.n%16]:col(r.reg);
 function mark(n,bad){const r=rows[n],e=els[n];if(isF){e.classList.add(bad?"miss":"hit");if(!e.querySelector("img")){const im=document.createElement("img");im.alt="";im.src="/flags/"+r.cc+".svg";e.querySelector(".fq").replaceWith(im)}e.querySelector("figcaption").textContent=r.name;return}if(isC){e.removeAttribute("hidden");e.style.fill=bad?"var(--bad)":rc(r)}else e.style.fill=bad?(CK?"url(#badp)":"var(--bad)"):rc(r);e.classList.add(bad?"miss":"hit");if(!isC&&!isM&&e.parentNode&&e.tagName==="path")e.parentNode.appendChild(e);const m=markEl(n);if(m){m.style.fill=bad?"var(--bad)":rc(r);m.classList.add("on")}if(isM&&!e.lab){["snow","shade"].forEach(g=>{const o=document.createElementNS(NS,"path");o.setAttribute("d",r.d);o.setAttribute("fill","url(#"+g+")");o.setAttribute("pointer-events","none");svg.appendChild(o);(e.ov=e.ov||[]).push(o)});const t=document.createElementNS(NS,"text");t.setAttribute("class","mlab");t.setAttribute("x",r.xy[0]);t.setAttribute("y",r.xy[1]);t.setAttribute("text-anchor","middle");t.innerHTML='<tspan x="'+r.xy[0]+'">'+r.name+'</tspan><tspan x="'+r.xy[0]+'" dy="19">'+r.alt.toLocaleString((document.documentElement.lang.slice(0,2)==="es"?"es-ES":en?"en-US":"pt-BR"))+" m</tspan>";svg.appendChild(t);e.lab=t}}
 function left(){return Math.max(0,LIM-Math.floor((Date.now()-t0)/1000))}
 function tick(){const l=left();$("ftime").textContent=fmt(l);$("ftime").classList.toggle("low",l<=30);if(l<=0)finish(true)}
 let booted=false;function reset(){if(M&&M.rand&&booted){location.reload();return}booted=true;clearInterval(tm);found=new Set();typed=new Set();order=[];t0=0;over=false;els.forEach((e,n)=>{e.classList.remove("hit","miss","nbr","rta","rtb");if(isF){const im=e.querySelector("img");if(im&&!CK){const q=document.createElement("div");q.className="fq";q.textContent="?";im.replaceWith(q)}e.querySelector("figcaption").textContent="";return}e.style.fill="";if(isC)e.setAttribute("hidden","");const m=markEl(n);if(m){m.style.fill="";m.classList.remove("on")}if(e.lab){e.lab.remove();e.lab=null;(e.ov||[]).forEach(o=>o.remove());e.ov=null}});
-  sdw=null;used=new Map();rdone=0;rlog=[];busy=false;if(RT)$("fskip").hidden=false;$("fn").textContent=0;$("ftime").textContent=fmt(LIM);$("ftime").classList.remove("low");$("fend").hidden=true;$("fin").value="";$("fin").disabled=false;$("fgive").hidden=false;$("fagain").hidden=true;$("fmodes").classList.remove("lock");showBest();if(RT){rtPick();rtShow()}list();if(CK){Q=rows.map(r=>r.n).sort(()=>Math.random()-.5);qi=0;ask()}else $("fin").focus()}
+  sdw=null;sdk=false;used=new Map();rdone=0;rlog=[];busy=false;if(RT)$("fskip").hidden=false;$("fn").textContent=0;$("ftime").textContent=fmt(LIM);$("ftime").classList.remove("low");$("fend").hidden=true;$("fin").value="";$("fin").disabled=false;$("fgive").hidden=false;$("fagain").hidden=true;$("fmodes").classList.remove("lock");showBest();if(RT){rtPick();rtShow()}list();if(CK){Q=POOL().map(r=>r.n).sort(()=>Math.random()-.5);qi=0;ask()}else $("fin").focus()}
 function add(n){if(over)return;if(RT)return rtAdd(n);if(AZ){const L=LT(rows[n]);if(used.has(L)){nope();return}used.set(L,n)}if(NB){if(typed.has(n))return;typed.add(n);if(els[n])els[n].classList.remove("nbr");addAll([n].concat(NB[n]||[]),n);return}if(found.has(n))return;addAll([n])}
 // pinta vários de uma vez (2 letras, vizinhos); src = o que foi digitado (os outros ficam mais claros)
 function addAll(ns,src){if(over)return;if(!t0){t0=Date.now();tm=setInterval(tick,250);tick()}$("fmodes").classList.add("lock");
@@ -108,15 +109,15 @@ function addAll(ns,src){if(over)return;if(!t0){t0=Date.now();tm=setInterval(tick
 const open=r=>RT?(r.n!==rA&&r.n!==rB&&!rset.has(r.n)):NB?!typed.has(r.n):!found.has(r.n);
 const nope=()=>{const fi=$("fin");fi.classList.remove("nope");void fi.offsetWidth;fi.classList.add("nope");fi.select()};
 function finish(up){if(over)return;over=true;clearInterval(tm);const sec=t0?Math.min(LIM,Math.round((Date.now()-t0)/1000)):0,n=RT?rdone:found.size,tot=TOT;
-  if(RT){if(rA>=0&&!rlog.some(x=>x[0]===rA&&x[1]===rB))rtMiss()}else if(!AZ)rows.forEach(r=>{if(!found.has(r.n))mark(r.n,true)});if(RT)$("fskip").hidden=true;$("ftime").textContent=fmt(Math.max(0,LIM-sec));$("fin").disabled=true;$("fgive").hidden=true;$("fagain").hidden=false;list();
+  if(RT){if(rA>=0&&!rlog.some(x=>x[0]===rA&&x[1]===rB))rtMiss()}else if(!AZ)POOL().forEach(r=>{if(!found.has(r.n))mark(r.n,true)});if(RT)$("fskip").hidden=true;$("ftime").textContent=fmt(Math.max(0,LIM-sec));$("fin").disabled=true;$("fgive").hidden=true;$("fagain").hidden=false;list();
   const old=rec(),isRec=n>0&&(!old||n>old.s||(n===old.s&&(!old.t||sec<old.t)));if(isRec){try{localStorage.setItem(RK(),JSON.stringify({s:n,t:sec,n:tot}))}catch(e){}}
   if(typeof touch==="function")try{touch()}catch(e){}
   let nb=[];if(!blank&&window.MVBADGES&&typeof ST!=="undefined")nb=MVBADGES.onGame({preset:"fill-"+GID,score:n,total:tot,sec:sec,timed:true,days:ST.days});
-  const e=$("fend");e.innerHTML="";const h=document.createElement("h2");h.textContent=(sdw!=null?s("sdx").replace("%",sdw):n===tot?s("done"):up===true?s("up"):s("over"))+" "+n+"/"+tot+" · "+fmt(sec);e.appendChild(h);
+  const e=$("fend");e.innerHTML="";const h=document.createElement("h2");h.textContent=(sdk?s("sdk"):sdw!=null?s("sdx").replace("%",sdw):n===tot?s("done"):up===true?s("up"):s("over"))+" "+n+"/"+tot+" · "+fmt(sec);e.appendChild(h);
   if(isRec){const p=document.createElement("p");p.textContent=s("rec");e.appendChild(p)}
   if(nb.length){const p=document.createElement("p");p.className="bdg";p.textContent="🏅 "+s("badge")+MVBADGES.text(nb);e.appendChild(p)}
   if(window.MVXP&&t0){const p=document.createElement("p");p.className="xpline";p.textContent=MVXP.line(MVXP.play("fill-"+GID,n,tot));e.appendChild(p)}
-  if(window.MVEND&&t0)MVEND.end(e,GID+(blank?"-v":""),n,tot,sec,T[GID][i],RT?rlog.map(x=>[rows[x[0]].cc+"-"+rows[x[1]].cc,rows[x[0]].pt+" → "+rows[x[1]].pt,rows[x[0]].en+" → "+rows[x[1]].en,x[2]]):AZ?LETS.map(L=>{const r=rows[used.has(L)?used.get(L):rows.findIndex(q=>LT(q)===L)];return[L,L.toUpperCase()+" · "+r.pt,L.toUpperCase()+" · "+r.en,used.has(L)?1:0]}):rows.map(r=>[String(r.cc||r.keys[0]),r.pt,r.en,found.has(r.n)?1:0]));e.hidden=false;showBest()}
+  if(window.MVEND&&t0)MVEND.end(e,GID+(blank?"-v":""),n,tot,sec,T[GID][i],RT?rlog.map(x=>[rows[x[0]].cc+"-"+rows[x[1]].cc,rows[x[0]].pt+" → "+rows[x[1]].pt,rows[x[0]].en+" → "+rows[x[1]].en,x[2]]):AZ?LETS.map(L=>{const r=rows[used.has(L)?used.get(L):rows.findIndex(q=>LT(q)===L)];return[L,L.toUpperCase()+" · "+r.pt,L.toUpperCase()+" · "+r.en,used.has(L)?1:0]}):POOL().map(r=>[String(r.cc||r.keys[0]),r.pt,r.en,found.has(r.n)?1:0]));e.hidden=false;showBest()}
 
 // ----- A a Z
 function azlist(){const box=$("flist");box.innerHTML="";const ul=document.createElement("ul");ul.className="azl";LETS.forEach(L=>{const li=document.createElement("li");const n=used.has(L)?used.get(L):(over?rows.findIndex(q=>LT(q)===L):-1);li.innerHTML="<b>"+L.toUpperCase()+"</b> ";if(n>=0)li.appendChild(document.createTextNode(rows[n].name));if(!used.has(L))li.className=over?"miss":"todo";else li.style.borderColor=col(rows[n].reg);ul.appendChild(li)});box.appendChild(ul)}
@@ -133,14 +134,16 @@ function rtAdd(n){if(busy||n===rA||n===rB||rset.has(n))return;if(!t0){t0=Date.no
 function rtMiss(){const p=rpath(rA,rB)||[rA,rB];rlog.push([rA,rB,0,p]);p.slice(1,-1).forEach(n=>{if(!rset.has(n)){els[n].style.fill="url(#badp)";els[n].classList.add("miss")}});list()}
 function rtNext(){if(over)return;ri++;if(ri>=RQ.length)finish();else{rtShow();list()}}
 function rtlist(){const box=$("flist");box.innerHTML="";if(!rlog.length)return;const ul=document.createElement("ul");rlog.forEach(x=>{const li=document.createElement("li");li.textContent=x[3].map(n=>rows[n].name).join(" → ");if(!x[2])li.className="miss";else li.style.borderColor="hsl(140 45% 46%)";ul.appendChild(li)});box.appendChild(ul)}
-function ask(){cur=rows[Q[qi]];$("fpr").textContent=s("ckp")+" "+cur.name}
+function ask(){if(SS){$("fpr").textContent=M.ask[i];cur=null;return}cur=rows[Q[qi]];$("fpr").textContent=s("ckp")+" "+cur.name}
 function nextQ(){qi++;if(qi>=Q.length)finish();else ask()}
 function guess(n){if(over||!cur)return;if(!t0){t0=Date.now();tm=setInterval(tick,250);tick()}
- if(n===cur.n){add(n);if(!over)nextQ()}else{mark(cur.n,true);list();nextQ()}}
+ if(n===cur.n){add(n);if(!over)nextQ()}else{mark(cur.n,true);if(SD){if(n>=0&&n!==cur.n)mark(n,true);sdk=true;finish();return}list();nextQ()}}
 if(CK&&!isF){let dn=null;const tol=()=>{const v=svg.viewBox.baseVal;return v.width*(isC?.022:.016)};
  mapEl.addEventListener("pointerdown",e=>{dn=[e.clientX,e.clientY]});
- mapEl.addEventListener("pointerup",e=>{if(!dn||over||!cur||e.target.closest(".fzoom"))return;const d=Math.hypot(e.clientX-dn[0],e.clientY-dn[1]);dn=null;if(d>6)return;
+ mapEl.addEventListener("pointerup",e=>{if(!dn||over||(!cur&&!SS)||e.target.closest(".fzoom"))return;const d=Math.hypot(e.clientX-dn[0],e.clientY-dn[1]);dn=null;if(d>6)return;
   const m=svg.getScreenCTM();if(!m)return;const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse());
+  if(SS){const hit=document.elementsFromPoint(e.clientX,e.clientY).find(x=>els.includes(x));let n=hit?els.indexOf(hit):-1;if(n<0){let b=tol();rows.forEach(r=>{if(r.small&&r.xy){const d=Math.hypot(q.x-r.xy[0],q.y-r.xy[1]);if(d<=b){b=d;n=r.n}}})}if(n<0)return;if(!t0){t0=Date.now();tm=setInterval(tick,250);tick()}
+   if(found.has(n)||n===M.home)return;if(TG.has(n)){add(n);return}mark(n,true);sdw=rows[n].name;finish();return}
   const near=cur.xy&&Math.hypot(q.x-cur.xy[0],q.y-cur.xy[1])<=tol();
   if(near){guess(cur.n);return}
   if(isC){guess(-1);return}
@@ -155,7 +158,7 @@ function check(){if(over||busy)return;const v=key($("fin").value);$("fin").class
   clearTimeout(pend);pend=setTimeout(()=>{if(key($("fin").value)===v)add(cand[0].n)},900)}
 $("fin").addEventListener("input",()=>{if(!t0&&$("fin").value&&!over){t0=Date.now();tm=setInterval(tick,250);tick()}check()});
 let idle;const tryFuzzy=()=>{if(over||P2)return false;const v=key($("fin").value);if(v.length<5)return false;const f=fuzzy(v,rows.filter(open));if(f){add(f.n);return true}return false};
-$("fin").addEventListener("keydown",e=>{if(e.key==="Enter"&&!P2){const v=key($("fin").value),c=rows.filter(r=>open(r)&&r.keys.includes(v));if(c.length)add(c[0].n);else if(!tryFuzzy()&&SD&&v.length&&!over&&!rows.some(r=>r.keys.includes(v))){sdw=$("fin").value.trim();if(!t0)t0=Date.now();finish()}}});
+$("fin").addEventListener("keydown",e=>{if(e.key==="Enter"&&!P2){const v=key($("fin").value),c=rows.filter(r=>open(r)&&r.keys.includes(v));if(c.length)add(c[0].n);else tryFuzzy()}});
 $("fin").addEventListener("input",()=>{clearTimeout(idle);idle=setTimeout(tryFuzzy,1600)});
 $("fgive").onclick=()=>finish();if(RT)$("fskip").onclick=()=>{if(over||busy)return;if(!t0){t0=Date.now();tm=setInterval(tick,250);tick()}busy=true;rtMiss();setTimeout(rtNext,1400)};$("fagain").onclick=()=>reset();
 function setMode(b){blank=b;try{localStorage.setItem("fmode:"+GID,b?"1":"0")}catch(e){}mapEl.classList.toggle("blank",b);$("fm0").setAttribute("aria-pressed",String(!b));$("fm1").setAttribute("aria-pressed",String(b));$("fhint").textContent=b?s("mh"):s("hint");reset()}

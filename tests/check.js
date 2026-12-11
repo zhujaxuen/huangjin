@@ -28,7 +28,9 @@ for(const f of html){const h=fs.readFileSync(f,"utf8"),r=rel(f);
 ok(html.length+" páginas e "+links+" links internos checados");
 // 4 sitemap
 const sm=fs.readFileSync(path.join(ROOT,"sitemap.xml"),"utf8");let n=0;for(const m of sm.matchAll(/<loc>https?:\/\/[^\/<]+([^<]*)<\/loc>/g)){n++;if(!exists(m[1]))bad("sitemap: "+m[1]+" não existe")}
-n===html.length?ok("sitemap cobre as "+n+" páginas"):bad("sitemap tem "+n+" URLs, mas há "+html.length+" páginas");
+// páginas com noindex (ex.: /novo/, teste de visual) ficam fora do sitemap de propósito
+const idx=html.filter(f=>!/name="robots" content="noindex"/.test(fs.readFileSync(f,"utf8"))).length;
+n===idx?ok("sitemap cobre as "+n+" páginas"):bad("sitemap tem "+n+" URLs, mas há "+idx+" páginas");
 // 5 dados e desafios
 const S=require("../src/client/shared.js");
 for(const f of html){const h=fs.readFileSync(f,"utf8");if(/[?&]q=[a-z0-9-]+"/.test(h)||/id="(menu|game|end)"/.test(h))bad(rel(f)+": resto do motor antigo (?q= ou painel #menu/#game/#end)")}
