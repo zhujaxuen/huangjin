@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="src/brand/og.png" alt="Meridiano: jogos de mapas e quizzes" width="720">
-</p>
-
 <h1 align="center">🗺️ Meridiano</h1>
 
 <p align="center"><b>Aprenda geografia jogando.</b><br>
