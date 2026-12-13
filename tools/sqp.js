@@ -5,6 +5,8 @@ const w10=require('world-atlas/countries-10m.json'),C=require('world-countries')
 const D2=JSON.parse(fs.readFileSync(__dirname+'/../data/data2.json','utf8'));
 const by={};C.forEach(c=>by[c.cca2.toLowerCase()]=c);
 const F={};topo.feature(w10,w10.objects.countries).features.forEach(f=>F[f.id]=f.geometry);
+// Chipre inteiro (com o norte), como em tools/sil.js
+{const gs=w10.objects.countries.geometries,sel=gs.filter(g=>["Cyprus","N. Cyprus"].includes(g.properties.name));if(sel.length===2)F["196"]=topo.merge(w10,sel)}
 const DEUS="nr tv ki mh pw fm sc km st mv kn ag dm to vu sb bn sz ls dj bh mt li ad sm mc va mu cv gd vc lc bb ws gq gm gw tl".split(" ");
 function dp(p,t){if(p.length<3)return p;let m=0,i=0;const a=p[0],b=p[p.length-1],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1e-9;
  for(let k=1;k<p.length-1;k++){const d=Math.abs(dy*p[k][0]-dx*p[k][1]+b[0]*a[1]-b[1]*a[0])/l;if(d>m){m=d;i=k}}

@@ -162,7 +162,7 @@ $("qnext").onclick=()=>{if(pz.i===pz.q.length-1)qfinish();else{pz.i++;qq()}};
 $("qagain").onclick=()=>qplay(pz.z);
 const S={s1:["Jogar","Play"],s2:["Criar","Create"],s3:["Meus quizzes","My quizzes"],s4:["Seus números","Your numbers"],home:["Jogos","Games"],rec:["Seus recordes","Your records"],daily:["Jogo do dia","Game of the day"],
 days:["Dias seguidos","Day streak"],played:["Partidas","Games played"],made:["Quizzes criados","Quizzes made"],
-none:["Nenhum ainda","None yet"],theme:["Claro / escuro","Light / dark"],foot:["Sem cadastro. Tudo fica no seu navegador.","No sign-up. Everything stays in your browser."]};
+none:["Nenhum ainda","None yet"],theme:["Tema: Clean","Theme: Clean"],foot:["Sem cadastro. Tudo fica no seu navegador.","No sign-up. Everything stays in your browser."]};
 const sx=k=>S[k][lang==="en"?1:0];
 const day=()=>new Date().toLocaleDateString("sv");
 const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
@@ -192,10 +192,10 @@ function sideApply(){
   $("brand").textContent=t("brand");$("mbrand").textContent=t("brand");
   $("s1").textContent=sx("s1");$("s2").textContent=sx("s2");$("s3").textContent=sx("s3");$("s4").textContent=sx("s4");$("s5").textContent=sx("rec");
   $("nHome").textContent=sx("home");$("nQuiz").textContent=q("name");
-  $("daily").textContent=sx("daily");$("theme").textContent=sx("theme");$("sfoot").textContent=sx("foot");side();
+  $("daily").textContent=sx("daily");if(typeof thl==="function")thl();$("sfoot").textContent=sx("foot");side();
 }
 $("daily").onclick=closeNav;
 $("burger").onclick=()=>document.body.classList.toggle("open");$("scrim").onclick=closeNav;
 document.querySelectorAll("#side a").forEach(a=>a.addEventListener("click",closeNav));
-$("theme").onclick=()=>{const r=document.documentElement,c=r.dataset.theme||"light",n=c==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}};
+const TH=["clean","pergaminho","cafe"],TN={pt:["Clean","Pergaminho","Café"],en:["Clean","Parchment","Coffee"],es:["Clean","Pergamino","Café"]},thl=()=>{const r=document.documentElement,l=(r.lang||"pt").slice(0,2),k=TN[l]||TN.en;$("theme").textContent=(l==="en"?"Theme: ":"Tema: ")+k[Math.max(0,TH.indexOf(r.dataset.theme))]};$("theme").onclick=()=>{const r=document.documentElement,n=TH[(TH.indexOf(r.dataset.theme)+1)%3];r.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}thl()};thl();
 apply();route();

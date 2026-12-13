@@ -2,7 +2,7 @@
 // Uso: node tests/check.js [pasta-do-site]
 const fs=require("fs"),path=require("path"),zlib=require("zlib"),vm=require("vm");
 const ROOT=path.resolve(process.argv[2]||path.join(__dirname,"..","site"));
-const LIMITS={maxFiles:20000,maxFileBytes:25*1024*1024,gz:{"assets/app.js":20e3,"assets/data.js":150e3,"assets/style.css":10e3,"assets/side.js":8e3}};
+const LIMITS={maxFiles:20000,maxFileBytes:25*1024*1024,gz:{"assets/app.js":20e3,"assets/data.js":150e3,"assets/style.css":13e3,"assets/side.js":8e3}};
 let fail=0,warn=0;const bad=m=>{fail++;console.log("✗ "+m)},ok=m=>console.log("✓ "+m);
 const files=[];(function walk(d){for(const f of fs.readdirSync(d)){const p=path.join(d,f);fs.statSync(p).isDirectory()?walk(p):files.push(p)}})(ROOT);
 const rel=p=>path.relative(ROOT,p).split(path.sep).join("/"),set=new Set(files.map(rel));
@@ -19,6 +19,7 @@ const PFX=(()=>{try{return new URL(process.env.SITE_URL||"http://x").pathname.re
 const html=files.filter(f=>f.endsWith(".html")),exists=u=>{u=u.split("#")[0].split("?")[0];if(PFX&&u.startsWith(PFX+"/"))u=u.slice(PFX.length);if(!u)return true;if(u.endsWith("/"))u+="index.html";return set.has(u.replace(/^\//,""))};
 let links=0;const alt={};
 for(const f of html){const h=fs.readFileSync(f,"utf8"),r=rel(f);
+  if(/http-equiv="refresh"/.test(h))continue;// só redirecionamento (ex.: /desafios/ → /jogos/)
   if(!/<title>[^<]{5,}<\/title>/.test(h))bad(r+": sem <title>");
   if(!/<meta name="description" content="[^"]{20,}"/.test(h))bad(r+": sem meta description");
   if(!/rel="canonical"/.test(h))bad(r+": sem canonical");

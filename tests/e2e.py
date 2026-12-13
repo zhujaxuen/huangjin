@@ -8,7 +8,7 @@ def check(c,m):
 with sync_playwright() as pw:
     b=pw.chromium.launch();p=b.new_page(viewport={"width":390,"height":800})
     p.on("pageerror",lambda e:errs.append(str(e)))
-    for path in ["/","/formas/","/bandeiras/","/china/provincias/","/china/capitais/","/maior-ou-menor/","/brasil/estados/","/brasil/capitais/","/quiz/","/desafios/","/selos/","/en/","/en/higher-or-lower/"]:
+    for path in ["/","/formas/","/bandeiras/","/china/provincias/","/china/capitais/","/maior-ou-menor/","/brasil/estados/","/brasil/capitais/","/quiz/","/selos/","/en/","/en/higher-or-lower/"]:
         p.goto(B+path);p.wait_for_timeout(300)
         check(not p.evaluate("document.documentElement.scrollWidth>innerWidth"),"sem rolagem horizontal em "+path)
     p.goto(B+"/formas/");p.wait_for_timeout(400)
@@ -37,7 +37,6 @@ with sync_playwright() as pw:
         p.fill("#fin",n);p.wait_for_timeout(1000)
     check(p.locator("#fn").text_content()=="3","preencher o mapa: 3 estados digitados")
     p.click("#fgive");check(p.locator("#fend").is_visible(),"desistir mostra o resultado")
-    p.goto(B+"/desafios/");check("3/27" in p.locator('[data-f="brp"]').text_content(),"recorde do mapa aparece em Desafios")
     p.goto(B+"/maior-ou-menor/");p.wait_for_selector(".hlc");check(p.locator(".hlc").count()==2,"Maior ou menor mostra dois países")
     p.goto(B+"/brasil/capitais/");p.wait_for_timeout(300);p.fill("#fin","Brasilia");p.wait_for_timeout(300)
     check(p.evaluate("[...document.querySelectorAll('.fdot')].filter(e=>!e.hasAttribute('hidden')).length")==1,"capitais do Brasil: ponto aparece ao digitar")

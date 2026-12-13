@@ -10,12 +10,12 @@ const out=[];
 const mk=(id,sec,slug,name,n,type,cc,src,metaOver,pre)=>{const L=lim(n),nm=[name[0]+" — clicar no mapa",name[1]+" — click on the map"];
  const meta=Object.assign({id:"ck-"+id,t:type,name:nm,ph:["",""],lim:L,ck:1},metaOver);
  fs.writeFileSync(R("data/gx/ck-"+id+".js"),pre+"const META="+JSON.stringify(meta)+";");
- out.push({id:"ck-"+id,sec,slug:[slug[0]+"-clique",slug[1]+"-click"],name:nm,n,lim:L,type,feat:false,desc:DESC[type],cc:cc||"",ck:1,of:id})};
+ out.push({id:"ck-"+id,sec,slug:[slug[0]+"-clique",slug[1]+"-click"],name:nm,n,lim:L,type,feat:false,desc:id==="cn-linguas"?["Aparece uma língua ou dialeto e você clica onde ele é falado. Onde se fala hakka?","A language or dialect appears and you click where it is spoken. Where is Hakka spoken?"]:DESC[type],cc:cc||"",ck:1,of:id})};
 // jogos genéricos
 G.filter(g=>g.type!=="s"&&!g.nock&&!/rand/.test(g.id)).forEach(g=>{const src=fs.readFileSync(R("data/gx/"+g.id+".js"),"utf8"),a=src.indexOf("const META="),m=JSON.parse(src.slice(a+11,src.lastIndexOf(";")));
- mk(g.id,g.sec,g.slug,g.name,g.n,g.type,g.cc,src,Object.assign({reg:m.reg,zoom:m.zoom,flatReg:m.flatReg},m.ctx?{ctx:1}:{}),src.slice(0,a))});
+ mk(g.id,g.sec,g.slug,g.name,g.n,g.type,g.cc,src,Object.assign({reg:m.reg,zoom:m.zoom,flatReg:m.flatReg},m.ctx?{ctx:1}:{},m.inset?{inset:m.inset}:{}),src.slice(0,a))});
 // jogos antigos
-const leg=[["world","shape","mundo",["paises-do-mundo","countries-of-the-world"],["Países do mundo","Countries of the world"],195,"p","",CONT,1],
+const leg=[["world","shape","mundo",["paises-do-mundo","countries-of-the-world"],["Países do mundo","Countries of the world"],196,"p","",CONT,1],
  ["flags","flags","bandeiras",["bandeiras-do-mundo","world-flags"],["Bandeiras do mundo","World flags"],194,"f","",CONT,0],
  ["brp","brp","estados",["estados-do-brasil","brazilian-states"],["Estados do Brasil","Brazilian states"],27,"p","br",BR,0],
  ["brc","brc","capitais",["capitais-do-brasil","brazilian-capitals"],["Capitais do Brasil","Brazilian capitals"],27,"c","br",BR,0],

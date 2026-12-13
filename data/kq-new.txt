@@ -553,3 +553,39 @@ Quem foi o primeiro chinês a ir ao espaço, em 2003?|Who was the first Chinese 
 Qual ator, nascido em São Francisco e criado em Hong Kong, levou o kung fu ao cinema mundial?|Which actor, born in San Francisco and raised in Hong Kong, brought kung fu to world cinema?|Bruce Lee;Jackie Chan;Jet Li;Donnie Yen
 Qual empresário fundou o Alibaba?|Which businessman founded Alibaba?|Jack Ma;Pony Ma;Ren Zhengfei;Lei Jun
 Qual pianista chinês ficou famoso no mundo todo?|Which Chinese pianist became famous worldwide?|Lang Lang;Tan Dun;Jay Chou;Yo-Yo Ma
+
+#china-abreviacoes
+Qual província usa a abreviação de um caractere 粤 (Yue)?|Which province uses the one-character abbreviation 粤 (Yue)?|Guangdong;Guangxi;Fujian;Hainan
+Qual cidade usa a abreviação 沪 (Hu)?|Which city uses the abbreviation 沪 (Hu)?|Xangai~Shanghai;Pequim~Beijing;Tianjin;Chongqing
+Qual província usa a abreviação 川 (Chuan)?|Which province uses the abbreviation 川 (Chuan)?|Sichuan;Shaanxi;Hubei;Yunnan
+Qual província usa a abreviação 湘 (Xiang)?|Which province uses the abbreviation 湘 (Xiang)?|Hunan;Hubei;Jiangxi;Guizhou
+Qual província usa a abreviação 鲁 (Lu)?|Which province uses the abbreviation 鲁 (Lu)?|Shandong;Hebei;Henan;Liaoning
+Qual província usa a abreviação 豫 (Yu)?|Which province uses the abbreviation 豫 (Yu)?|Henan;Anhui;Shanxi;Jiangsu
+Qual província usa a abreviação 闽 (Min)?|Which province uses the abbreviation 闽 (Min)?|Fujian;Zhejiang;Guangdong;Jiangxi
+Qual província usa a abreviação 赣 (Gan)?|Which province uses the abbreviation 赣 (Gan)?|Jiangxi;Gansu;Guizhou;Hunan
+Qual província usa a abreviação 晋 (Jin)?|Which province uses the abbreviation 晋 (Jin)?|Shanxi;Shaanxi;Hebei;Tianjin
+Qual província usa a abreviação 黔 (Qian)?|Which province uses the abbreviation 黔 (Qian)?|Guizhou;Yunnan;Guangxi;Chongqing
+
+#china-culinaria
+Qual cozinha regional é famosa pela pimenta de Sichuan, que deixa a boca dormente (麻 má)?|Which regional cuisine is famous for Sichuan pepper, which numbs the mouth (麻 má)?|Sichuan;Cantonesa~Cantonese;Shandong;Jiangsu
+O dim sum, servido com chá, é a marca de qual cozinha?|Dim sum, served with tea, is the hallmark of which cuisine?|Cantonesa~Cantonese;Sichuan;Hunan;Anhui
+O pato laqueado é o prato mais famoso de qual cidade?|Peking duck is the most famous dish of which city?|Pequim~Beijing;Xangai~Shanghai;Cantão~Guangzhou;Chengdu
+Os xiaolongbao, bolinhos com caldo dentro, são associados a qual cidade?|Xiaolongbao, dumplings with soup inside, are associated with which city?|Xangai~Shanghai;Pequim~Beijing;Xi'an;Wuhan
+O hot pot de caldo vermelho e picante é símbolo de qual cidade?|Red, spicy hot pot is a symbol of which city?|Chongqing;Hangzhou;Qingdao;Harbin
+Qual província tem a cozinha conhecida como a mais apimentada da China, ainda mais que Sichuan, segundo muitos?|Which province's cuisine is said by many to be the spiciest in China, even more than Sichuan?|Hunan;Fujian;Shandong;Zhejiang
+O macarrão puxado à mão de Lanzhou é tradição de qual povo muçulmano chinês?|Lanzhou hand-pulled noodles are a tradition of which Chinese Muslim people?|Hui;Uigures~Uyghurs;Zhuang;Manchus
+O peixe do Lago Oeste ao molho de vinagre é prato típico de qual cidade?|West Lake fish in vinegar sauce is a typical dish of which city?|Hangzhou;Suzhou;Nanquim~Nanjing;Kunming
+Quantas são as "grandes cozinhas" tradicionais da China, na lista mais conhecida?|How many traditional "great cuisines" does China have, in the best-known list?|8;4;12;6
+Qual cidade tem o chá Longjing (Poço do Dragão), um dos chás verdes mais famosos?|Which city has Longjing (Dragon Well) tea, one of the most famous green teas?|Hangzhou;Kunming;Xiamen;Chengdu
+
+#china-festas
+Em que festa se comem bolinhos da lua (月饼)?|At which festival are mooncakes (月饼) eaten?|Festival do Meio do Outono~Mid-Autumn Festival;Ano-Novo Chinês~Chinese New Year;Festival das Lanternas~Lantern Festival;Qingming
+O Festival das Lanternas fecha qual período?|The Lantern Festival closes which period?|As festas do Ano-Novo Chinês~The Chinese New Year celebrations;O verão~Summer;A colheita do arroz~The rice harvest;O ano escolar~The school year
+No Qingming, o que as famílias costumam fazer?|What do families usually do at Qingming?|Limpar os túmulos dos antepassados~Sweep their ancestors' tombs;Soltar fogos à meia-noite~Set off fireworks at midnight;Corridas de barco-dragão~Dragon boat races;Comer bolinhos da lua~Eat mooncakes
+O zongzi, arroz glutinoso enrolado em folhas de bambu, é comido em qual festa?|Zongzi, sticky rice wrapped in bamboo leaves, are eaten at which festival?|Festival do Barco-Dragão~Dragon Boat Festival;Festival do Meio do Outono~Mid-Autumn Festival;Ano-Novo Chinês~Chinese New Year;Festival Qixi~Qixi Festival
+Qual festa é chamada de "Dia dos Namorados chinês"?|Which festival is called "Chinese Valentine's Day"?|Qixi;Qingming;Chongyang;Laba
+No Ano-Novo, que cor têm os envelopes com dinheiro dados às crianças?|At New Year, what colour are the money envelopes given to children?|Vermelho~Red;Dourado~Gold;Branco~White;Verde~Green
+O Festival Chongyang, no 9º dia do 9º mês, homenageia principalmente quem?|The Chongyang Festival, on the 9th day of the 9th month, mainly honours whom?|Os idosos~The elderly;As crianças~Children;Os soldados~Soldiers;Os professores~Teachers
+O Ano-Novo Chinês sempre cai entre quais meses do calendário ocidental?|Chinese New Year always falls between which months of the Western calendar?|Fim de janeiro e meados de fevereiro~Late January and mid-February;Dezembro e janeiro~December and January;Março e abril~March and April;Fevereiro e março~February and March
+O Festival da Água, Ano-Novo do povo dai, acontece em qual mês?|The Water-Splashing Festival, the Dai New Year, takes place in which month?|Abril~April;Janeiro~January;Agosto~August;Outubro~October
+Qual é o nome oficial do feriado do Ano-Novo Chinês na China?|What is the official name of the Chinese New Year holiday in China?|Festa da Primavera~Spring Festival;Festa da Colheita~Harvest Festival;Festa do Dragão~Dragon Festival;Festa da Lua~Moon Festival

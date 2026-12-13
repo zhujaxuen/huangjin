@@ -21,9 +21,8 @@ function fillrec(){document.querySelectorAll("[data-f]").forEach(el=>{let r=null
 function home(){if(document.body.dataset.v!=="home")return;const c=document.getElementById("cards");if(!c||!U.hl)return;
  const mk=(href,ic,h,p)=>{const a=document.createElement("a");a.className="card play";a.href=href;a.innerHTML='<div class="th big">'+ic+'</div><div><h3></h3><p></p></div>';a.querySelector("h3").textContent=h;a.querySelector("p").textContent=p;return a};
  const first=c.querySelector(".card.soon"),
-  a=mk(U.hl,"⚖️",en?"Higher or lower":"Maior ou menor",en?"Which country has more? Keep the streak going. Area, population and GDP.":"Qual país tem mais? Mantenha a sequência. Área, população e PIB."),
-  b=mk(U.challenges,"🏆",en?"Ready-made challenges":"Desafios prontos",en?"Fixed quizzes with records and badges: every province, every flag, a whole continent.":"Quizzes fixos com recorde e selos: todas as províncias, todas as bandeiras, um continente inteiro.");
- if(first){c.insertBefore(a,first);c.insertBefore(b,first)}else{c.appendChild(a);c.appendChild(b)}}
+  a=mk(U.hl,"⚖️",en?"Higher or lower":"Maior ou menor",en?"Which country has more? Keep the streak going. Area, population and GDP.":"Qual país tem mais? Mantenha a sequência. Área, população e PIB.");
+ if(first)c.insertBefore(a,first);else c.appendChild(a)}
 // XP e sequência. Nível L exige 5·L·(L+1)/2 jogos/quizzes DIFERENTES concluídos (≥60% de acerto): 5, 15, 30, 50, 75… Cada nível pede novos.
 const LN=[["Curioso","Explorador","Navegador","Cartógrafo","Geógrafo","Viajante do mundo","Mestre dos mapas","Sábio","Lenda","Meridiano"],["Curious","Explorer","Navigator","Cartographer","Geographer","World traveler","Map master","Sage","Legend","Meridian"]];
 const need=L=>5*L*(L+1)/2,xl=()=>{try{return JSON.parse(localStorage.getItem("xp")||"{}")}catch(e){return{}}};

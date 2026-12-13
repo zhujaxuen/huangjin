@@ -36,6 +36,8 @@ function serve(){return new Promise(res=>{const srv=http.createServer((q,r)=>{le
     let p2=false;try{p2=!!eval("META").p2}catch(e){}
     (p2?["q","zx","wq","yy"]:["a","qzx","sau","ger","bra"]).forEach(put);const wrong=fn.textContent;
     let rows=null;try{rows=eval("D")}catch(e){}
+    // morte súbita (de digitar): só os alvos, senão o primeiro país que não vale encerra o jogo
+    let tg=null;try{tg=eval("META").tg||null}catch(e){}if(rows&&tg)rows=tg.map(k=>rows[k]);
     if(rows)for(let k=0;k<2;k++)rows.forEach(row=>{fin.value=p2?String(row[0]).slice(0,2):String(row[0]);fin.dispatchEvent(new Event("input",{bubbles:true}))});
     return{wrong,right:fn.textContent}});
    if(r.miss)fail.push(u+": jogo de digitar sem campo ou contador");
