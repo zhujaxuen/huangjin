@@ -24,7 +24,7 @@ const $=id=>document.getElementById(id);$("vshare").textContent=T.sh;$("vclear")
 const svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox",VB.join(" "));$("vmap").prepend(svg);
 const sea=document.createElementNS(NS,"rect");sea.setAttribute("x",-5000);sea.setAttribute("y",-5000);sea.setAttribute("width",20000);sea.setAttribute("height",20000);sea.setAttribute("class","vsea");svg.appendChild(sea);if(typeof XL==="string"){const xl=document.createElementNS(NS,"path");xl.setAttribute("d",wsh(XL));xl.setAttribute("class","fxl");svg.appendChild(xl)}
 const el={};rows.forEach(r=>{let e;if(r.d){e=document.createElementNS(NS,"path");e.setAttribute("d",r.d)}else if(r.pt){e=document.createElementNS(NS,"circle");e.setAttribute("cx",r.pt[0]);e.setAttribute("cy",r.pt[1]);e.setAttribute("r",3)}else return;
- e.setAttribute("class","vreg"+(r.pt?" vdot":""));e.dataset.id=r.id;svg.appendChild(e);el[r.id]=e});
+ e.setAttribute("class","vreg"+(r.pt&&!r.d?" vdot":""));/* bolinha só quando não há contorno; país pequeno não fica destacado de longe */e.dataset.id=r.id;svg.appendChild(e);el[r.id]=e});
 // pontos por cima dos países grandes
 rows.filter(r=>r.pt).forEach(r=>svg.appendChild(el[r.id]));
 function paint(){rows.forEach(r=>{const e=el[r.id];if(!e)return;e.classList.toggle("von",on.has(r.id))});
