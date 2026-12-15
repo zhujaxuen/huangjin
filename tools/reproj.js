@@ -10,10 +10,14 @@ const XJ=JSON.parse(fs.readFileSync(R("data/xland.json"),"utf8")),XL=XJ.d,XMG=XJ
 const K=2000/360,RAD=Math.PI/180,RR=2000/(2*Math.PI);
 const geo=([x,y])=>[x/K-180,84-y/K];
 // recortes que cortam o norte (o usuário achou o Canadá e a Rússia grandes demais e o resto pequeno)
-const CUT={"ct-america-do-norte":61,"ct-europa":66.5,"q-sd-europa":66.5,"ct-asia":60,"q-sd-asia":60,"cap-asia":60};
+const CUT={"ct-america-do-norte":61,"ct-europa":66.5,"q-sd-europa":66.5,"cap-europa":66.5,"ct-asia":60,"q-sd-asia":60,"cap-asia":60};
 // Europa: a Islândia vai para um quadrinho no canto (como nos atlas) e as ilhas do Atlântico (Açores, Madeira, Canárias)
 // ficam fora do enquadramento, que assim sai centrado no continente
-const INSET={"ct-europa":"is","q-sd-europa":"is"};
+const INSET={"ct-europa":"is","q-sd-europa":"is","cap-europa":"is"};
+// posição do quadrinho (fração do mapa a partir do canto de cima à esquerda); padrão = no canto. Capitais da Europa: no Atlântico, a oeste da Escócia (pedido do usuário)
+const INSETPOS={"cap-europa":[0.02,0.03]};
+// margem extra de mar à esquerda (fração da largura), para o quadrinho não encostar na Irlanda
+const PADL={"cap-europa":0.24};
 const EUR=/europa|baltico|balcas|danubio|q-sd-ue/,ALL=/^(ct-asia|q-sd-asia|q-sd-russia|ct-oceania|cap-oceania)$/;
 const parse=d=>{const out=[];const re=/([Mlz])([^Mlz]*)/g;let m,x=0,y=0,cur=null;while((m=re.exec(d||""))){const n=(m[2].match(/-?\d*\.?\d+/g)||[]).map(Number);
  if(m[1]==="M"){x=n[0];y=n[1];cur=[[x,y]];out.push(cur);for(let i=2;i+1<n.length;i+=2){x+=n[i];y+=n[i+1];cur.push([x,y])}}else if(m[1]==="l"){for(let i=0;i+1<n.length;i+=2){x+=n[i];y+=n[i+1];cur.push([x,y])}}}return out};
@@ -57,13 +61,18 @@ for(const f of fs.readdirSync(R("data/gx"))){if(!/\.js$/.test(f)||/^(ck|adm|cn|f
  const far=[-99999,-99999];
  const D=o.D.map(r=>{const q=r.slice();if(q[4]){q[4]=tr(q[4],q[6]);if(!q[4])q[4]="M"+far[0]+" "+far[1]+"l.1 0z"}if(q[7]){const v=P(geo(q[7]));q[7]=v?[r1(v[0]),r1(v[1])]:far}return q});
  const pp=pts.map(P).filter(Boolean);let x0=Math.min(...pp.map(p=>p[0])),x1=Math.max(...pp.map(p=>p[0])),y0=Math.min(...pp.map(p=>p[1])),y1=Math.max(...pp.map(p=>p[1]));
- const pad=Math.max(12,0.05*Math.max(x1-x0,y1-y0));x0-=pad;x1+=pad;y0-=pad;y1+=pad;let w=x1-x0,h=y1-y0;
+ const pad=Math.max(12,0.05*Math.max(x1-x0,y1-y0));x0-=pad;x1+=pad;y0-=pad;y1+=pad;if(PADL[id])x0-=PADL[id]*(x1-x0);let w=x1-x0,h=y1-y0;
  if(w/h<1.2){const nw=h*1.2;x0-=(nw-w)/2;w=nw}else if(w/h>2.1){const nh=w/2.1;y0-=(nh-h)/2;h=nh}
  const VB=[Math.round(x0),Math.round(y0),Math.round(w),Math.round(h)];
  const META=Object.assign({},o.META,{pj:2,ctx:1});
- if(INSET[id]){const r=D.find(r=>r[6]===INSET[id]),rs=parse(r[4]),a=rs.flat(),bx=Math.min(...a.map(p=>p[0])),by=Math.min(...a.map(p=>p[1])),bw=Math.max(...a.map(p=>p[0]))-bx,bh=Math.max(...a.map(p=>p[1]))-by;
-  const m=Math.round(VB[2]*.015),ip=Math.round(VB[2]*.012),dx=VB[0]+m+ip-bx,dy=VB[1]+m+ip-by;
-  r[4]=enc(rs.map(q=>q.map(p=>[p[0]+dx,p[1]+dy])));if(r[7]&&r[7][0]>-9e4)r[7]=[r1(r[7][0]+dx),r1(r[7][1]+dy)];
-  META.inset=[VB[0]+m,VB[1]+m,Math.round(bw+2*ip),Math.round(bh+2*ip)]}
- write(D,tr(o.CTX,""),VB,META,tr(XL,""));n++}
+ let ctxOut=tr(o.CTX,"");
+ if(INSET[id]){const r=D.find(r=>r[6]===INSET[id]||r[6]==="cap-"+INSET[id]);
+  // jogos de países: o contorno é a linha do país; capitais: a terra da Islândia vem do fundo (CTX) e vai junto para o quadrinho
+  const rs=r[4]?parse(r[4]):parse(o.CTX).filter(isIce).map(q=>{const gq=q.map(geo),mm=gq.reduce((s,p)=>s+p[0],0)/gq.length;return gq.map(p=>P0(p,wrap(mm-l0)-(mm-l0)))});
+  const a=rs.flat(),bx=Math.min(...a.map(p=>p[0])),by=Math.min(...a.map(p=>p[1])),bw=Math.max(...a.map(p=>p[0]))-bx,bh=Math.max(...a.map(p=>p[1]))-by;
+  const ps=INSETPOS[id],m=Math.round(VB[2]*.015),ip=Math.round(VB[2]*.012),ix=ps?Math.round(VB[2]*ps[0]):m,iy=ps?Math.round(VB[3]*ps[1]):m,dx=VB[0]+ix+ip-bx,dy=VB[1]+iy+ip-by;
+  const moved=enc(rs.map(q=>q.map(p=>[p[0]+dx,p[1]+dy])));if(r[4])r[4]=moved;else ctxOut+=moved;
+  if(r[7]&&r[7][0]>-9e4)r[7]=[r1(r[7][0]+dx),r1(r[7][1]+dy)];
+  META.inset=[VB[0]+ix,VB[1]+iy,Math.round(bw+2*ip),Math.round(bh+2*ip)]}
+ write(D,ctxOut,VB,META,tr(XL,""));n++}
 console.log("reprojetados",n,"com XL no mundo inteiro",nx);
