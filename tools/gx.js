@@ -233,6 +233,8 @@ for(const r of countries){const c=pp.filter(p=>String(p.ISO_A2).toLowerCase()===
  const lat=x=>x&&/^[A-Za-zÀ-ÿĀ-ſ\s\-\.\'’]+$/.test(x),ex=(CAPX[r[6]]||[]),al=[c.NAME,c.NAME_EN,c.NAMEASCII,c.NAME_PT,c.NAME_ES,c.NAME_FR,c.NAME_DE,c.NAME_IT,c.NAME_NL,c.NAME_SV,c.NAME_TR,c.NAME_ID,c.NAME_PL,c.NAME_VI,c.NAME_HU,...String(c.NAMEALT||"").split(";"),...ex].map(x=>x&&x.trim()).filter(x=>lat(x)&&x!==c.NAME_PT&&x!==c.NAME_EN);
  caps.push({row:[c.NAME_PT||c.NAME,[...new Set(al)],r[2],1,"",c.NAME_EN||c.NAME,"cap-"+r[6],pjw(c.LONGITUDE,c.LATITUDE),0],pop:c.POP_MAX,cont:r[2]})}
 caps.push({row:["Juba",[],0,1,"","Juba","cap-ss",pjw(31.58,4.85),0],pop:525000,cont:0},{row:["Yaren",[],5,1,"","Yaren","cap-nr",pjw(166.92,-0.55),0],pop:1000,cont:5});
+// Kosovo (Pristina): fora da tabela de capitais do Natural Earth usada acima
+if(!caps.some(c=>c.row[6]==="cap-xk"))caps.push({row:["Pristina",["Prishtina","Prishtinë","Priština","Priştina","Prístina"],4,1,"","Pristina","cap-xk",pjw(21.166,42.667),0],pop:217000,cont:4});
 const wctx=world.D.map(r=>r[4]).join("");
 const crop=rows=>{const xs=rows.map(r=>r[7][0]),ys=rows.map(r=>r[7][1]);let x0=minv(xs)-70,x1=maxv(xs)+70,y0=minv(ys)-60,y1=maxv(ys)+60;let w=Math.max(260,x1-x0),h=Math.max(150,y1-y0);const r=w/h;if(r<1.5){const nw=h*1.5;x0-=(nw-w)/2;w=nw}else if(r>2.3){const nh=w/2.3;y0-=(nh-h)/2;h=nh}
  x0=Math.max(0,Math.min(world.VB[2]-w,x0));y0=Math.max(0,Math.min(world.VB[3]-h,y0));return[Math.round(x0),Math.round(y0),Math.round(w),Math.round(h)]};
