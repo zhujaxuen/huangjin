@@ -1,11 +1,11 @@
 // Mapa das línguas da China (dados em ZL, de tools/zhlang.js; topojson-client antes deste script)
 (function(){
 var box=document.getElementById("zlmap");if(!box||typeof ZL==="undefined"||!window.topojson)return;
-var lg=document.documentElement.lang||"pt",I=/^en/.test(lg)?1:/^es/.test(lg)?2:0,X=ZL.X,SC=ZL.SC,MF=ZL.MF,G=ZL.G,TP=ZL.topo,OBJ=TP.objects.raw;
-var t3=function(o,pt){return I&&o&&o[pt]?o[pt][I-1]:pt};
-var gN=function(g){return t3(X.G,G[g].n)},scF=function(c,j){var v=SC[c],x=X.SC[c];if(!I||!x)return v[j];var e=x[(I-1)*3+(j===1?0:j===4?1:2)];return e==null?v[j]:e};
-var mfN=function(c){return I?X.MF[c][(I-1)*2]:MF[c][0]},mfD=function(c){return I?X.MF[c][(I-1)*2+1]:MF[c][3]};
-var pv=function(v){return t3(X.V,v)},cn=function(c){return t3(X.C,c)},ml=function(s){return t3(X.ML,s)},lkey=function(s){return t3(X.LK,s)},ui=function(k){return X.UI[k][I]};
+var lg=document.documentElement.lang||"pt",I=/^en/.test(lg)?1:/^es/.test(lg)?2:/^zh/.test(lg)?3:0,X=ZL.X,Z=X.ZH,SC=ZL.SC,MF=ZL.MF,G=ZL.G,TP=ZL.topo,OBJ=TP.objects.raw;
+var t3=function(o,pt,z){if(I===3)return z&&z[pt]||pt;return I&&o&&o[pt]?o[pt][I-1]:pt};
+var gN=function(g){return I===3?Z.G[g]:t3(X.G,G[g].n)},scF=function(c,j){var v=SC[c],x=X.SC[c];if(I===3)return Z.SC[c][j===1?0:j===4?1:2];if(!I||!x)return v[j];var e=x[(I-1)*3+(j===1?0:j===4?1:2)];return e==null?v[j]:e};
+var mfN=function(c){return I===3?Z.MF[c][0]:I?X.MF[c][(I-1)*2]:MF[c][0]},mfD=function(c){return I===3?Z.MF[c][1]:I?X.MF[c][(I-1)*2+1]:MF[c][3]};
+var pv=function(v){return t3(X.V,v,Z.V)},cn=function(c){return t3(X.C,c)},ml=function(s){return t3(X.ML,s,Z.ML)},lkey=function(s){return t3(X.LK,s,Z.LK)},ui=function(k){return I===3?Z.UI[k]:X.UI[k][I]};
 var W=900,H=720,NS="http://www.w3.org/2000/svg",view=1;
 var el=function(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
 var d1=function(g){var s="";(g.type==="Polygon"?[g.coordinates]:g.type==="MultiPolygon"?g.coordinates:g.type==="MultiLineString"?[g.coordinates]:[]).forEach(function(p){p.forEach(function(r){s+="M"+r.map(function(q){return q[0].toFixed(1)+","+q[1].toFixed(1)}).join("L")+(g.type==="MultiLineString"?"":"Z")})});return s};
@@ -80,7 +80,7 @@ ORD.forEach(function(g){var cs=Object.keys(SC).filter(function(c){return SC[c][0
  h+="<div class=\"cg\" style=\"--gc:"+GC[g]+"\"><h3>"+gN(g)+(G[g].z?"<span lang=\"zh\">"+G[g].z+"</span>":"")+"</h3><div class=\"cgrid\">";
  cs.forEach(function(c){var pvs=Object.keys(by[c]).sort(function(a,b){return pv(a).localeCompare(pv(b),lg)}),n=pvs.reduce(function(s,q){return s+by[c][q].length},0);
   h+="<div class=\"cc\"><h4><span class=\"sw\" style=\""+sw(SC[c][3])+"\"></span>"+scF(c,1)+" <span class=\"zh\" lang=\"zh\">"+SC[c][2]+"</span><small>"+n+" "+ui(n===1?"area":"areas")+"</small></h4><p class=\"ds\">"+scF(c,4)+"</p>";
-  pvs.forEach(function(v){var L=by[c][v];h+="<div class=\"pv\"><b>"+pv(v)+(MUNI[v]?"":":")+"</b>"+(MUNI[v]?"<button type=\"button\" data-v=\""+esc(v)+"\"><span lang=\"zh\">"+MUNI[v]+"</span></button>":L.map(function(x){return "<button type=\"button\" data-n=\""+esc(x.n)+"\" data-v=\""+esc(x.v)+"\">"+cn(x.c)+"<span lang=\"zh\">"+x.z+"</span></button>"}).join(""))+"</div>"});h+="</div>"});
+  pvs.forEach(function(v){var L=by[c][v];h+="<div class=\"pv\"><b>"+pv(v)+(MUNI[v]?"":I===3?"：":":")+"</b>"+(MUNI[v]?"<button type=\"button\" data-v=\""+esc(v)+"\"><span lang=\"zh\">"+MUNI[v]+"</span></button>":L.map(function(x){return "<button type=\"button\" data-n=\""+esc(x.n)+"\" data-v=\""+esc(x.v)+"\">"+(I===3?x.z+"<span>"+x.c+"</span>":cn(x.c)+"<span lang=\"zh\">"+x.z+"</span>")+"</button>"}).join(""))+"</div>"});h+="</div>"});
  h+="</div></div>"});
 var cities=document.getElementById("zlcities");cities.innerHTML=h;
 cities.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(view!==1)setV(1);

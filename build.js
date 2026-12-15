@@ -86,7 +86,7 @@ for(const m of M)fs.mkdirSync(path.join(OUT,"flags"),{recursive:true}),fs.copyFi
 const toEs=u=>u.replace(/^\/en\//,"/es/"),alts=a=>`<xhtml:link rel="alternate" hreflang="pt" href="${SITE}${a.pt}"/><xhtml:link rel="alternate" hreflang="en" href="${SITE}${a.en}"/><xhtml:link rel="alternate" hreflang="es" href="${SITE}${toEs(a.en)}"/>`;
 const smE=sitemap.concat(sitemap.filter(s=>s.url.startsWith("/en/")).map(s=>({url:toEs(s.url),alt:s.alt})));
 w("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n`+smE.map(s=>`<url><loc>${SITE}${s.url}</loc>${alts(s.alt)}</url>`).join("\n")+"\n</urlset>");
-require("./lib/es-site.js")(OUT,SITE);
+require("./lib/es-site.js")(OUT,SITE);require("./lib/zh-site.js")(OUT,SITE,U);
 require("./lib/search.js")(OUT,sitemap);// índice da busca lateral (depois do espanhol, que lê as páginas /es/)
 w("robots.txt",`User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 if(ADS)w("ads.txt",`google.com, ${ADS.replace(/^ca-/,"")}, DIRECT, f08c47fec0942fa0\n`);

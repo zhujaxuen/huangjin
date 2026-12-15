@@ -1,4 +1,4 @@
-(()=>{const A=ATLAS,en=/^(en|es)/.test(document.documentElement.lang),u=window.U||{},$=id=>document.getElementById(id);
+(()=>{const A=ATLAS,en=/^(en|es|zh)/.test(document.documentElement.lang),u=window.U||{},$=id=>document.getElementById(id);
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const nm=a=>en?a[2]:a[1],href=a=>u.countries+(en?a[4]:a[3])+"/";
 function pod(){const el=$("pod");if(!el)return;let h=0;for(const ch of new Date().toLocaleDateString("sv"))h=(h*31+ch.charCodeAt(0))>>>0;

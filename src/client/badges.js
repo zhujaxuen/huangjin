@@ -1,5 +1,5 @@
 // Selos: guarda em localStorage "badges" {id: data}. Também preenche recordes na página de desafios e cards da home.
-(()=>{const S=window.MVSH,en=/^(en|es)/.test(document.documentElement.lang),i=en?1:0,U=window.U||{};
+(()=>{const S=window.MVSH,en=/^(en|es|zh)/.test(document.documentElement.lang),i=en?1:0,U=window.U||{};
 const load=()=>{try{return JSON.parse(localStorage.getItem("badges")||"{}")}catch(e){return{}}};
 const save=o=>{try{localStorage.setItem("badges",JSON.stringify(o))}catch(e){}};
 const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");

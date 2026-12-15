@@ -1,4 +1,4 @@
-(()=>{const en=/^(en|es)/.test(document.documentElement.lang);
+(()=>{const en=/^(en|es|zh)/.test(document.documentElement.lang);
 const tt=document.getElementById("totop");if(tt)tt.onclick=()=>window.scrollTo({top:0,behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)?"auto":"smooth"});
 const f=document.getElementById("cform");if(!f)return;
 const m=f.elements.msg,c=document.getElementById("ccount"),st=document.getElementById("cstat");
