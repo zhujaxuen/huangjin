@@ -32,7 +32,7 @@ for(const r of D2.concat(EX)){const c=by2[r[6]];if(!c){miss.push(r[6]);continue}
  const m=polys[bi].map(z=>z);const x0=Math.min(...m.map(z=>z[0])),x1=Math.max(...m.map(z=>z[0])),y0=Math.min(...m.map(z=>z[1])),y1=Math.max(...m.map(z=>z[1]));
  const cx=((Math.round((x0+x1)/2)%W)+W)%W,cy=Math.round((y0+y1)/2),sz=Math.max(x1-x0,y1-y0);
  out.push([r[0],r[1],r[2],r[3],d||"M"+cx+" "+cy+"l1 0z",r[5],r[6],[cx,cy],CS.has(r[6])?1:0]);
- if(D2.includes(r))flags.push([r[0],r[1],r[2],r[3],"",r[5],r[6]]);}
+ if(D2.includes(r)||r[6]==="xk")flags.push([r[0],r[1],r[2],r[3],"",r[5],r[6]]);}
 {const gl=out.findIndex(o=>o[6]==="gl"),dk=out.find(o=>o[6]==="dk");if(gl>=0&&dk){dk[4]=dk[4]+out[gl][4];out.splice(gl,1)}}
 // Somalilândia → Somália, norte de Chipre → Chipre, Marrocos sem o Saara Ocidental (caminhos gerados por tools/xland.js)
 {let X={};try{X=JSON.parse(fs.readFileSync(__dirname+"/../data/xland.json","utf8")).merge||{}}catch(e){}for(const k in X){const o=out.find(o=>o[6]===k);if(o)o[4]+=X[k]}

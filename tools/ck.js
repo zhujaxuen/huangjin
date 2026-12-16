@@ -16,7 +16,7 @@ G.filter(g=>g.type!=="s"&&!g.nock&&!/rand/.test(g.id)).forEach(g=>{const src=fs.
  mk(g.id,g.sec,g.slug,g.name,g.n,g.type,g.cc,src,Object.assign({reg:m.reg,zoom:m.zoom,flatReg:m.flatReg},m.ctx?{ctx:1}:{},m.inset?{inset:m.inset}:{}),src.slice(0,a))});
 // jogos antigos
 const leg=[["world","shape","mundo",["paises-do-mundo","countries-of-the-world"],["Países do mundo","Countries of the world"],196,"p","",CONT,1],
- ["flags","flags","bandeiras",["bandeiras-do-mundo","world-flags"],["Bandeiras do mundo","World flags"],194,"f","",CONT,0],
+ ["flags","flags","bandeiras",["bandeiras-do-mundo","world-flags"],["Bandeiras do mundo","World flags"],195,"f","",CONT,0],
  ["brp","brp","estados",["estados-do-brasil","brazilian-states"],["Estados do Brasil","Brazilian states"],27,"p","br",BR,0],
  ["brc","brc","capitais",["capitais-do-brasil","brazilian-capitals"],["Capitais do Brasil","Brazilian capitals"],27,"c","br",BR,0],
  ["cnp","cnp","estados",["provincias-da-china","provinces-of-china"],["Províncias da China","Provinces of China"],33,"p","cn",CN,0],
