@@ -47,4 +47,21 @@ ok(S.QUIZ.length+" quizzes de conhecimento validados");
 for(const g of Object.keys(S.GN))if(!fs.existsSync(path.join(__dirname,"..","site","assets",({shape:"data",flag:"data"})[g]?"data.js":g+"-data.js")))bad("faltam dados do jogo "+g);
 const hl=JSON.parse(fs.readFileSync(path.join(__dirname,"..","data","hl.json"),"utf8"));
 hl.length>=190&&hl.filter(r=>!(r[4]>0&&r[5]>0)).length<=2?ok("Maior ou menor: "+hl.length+" países com população e PIB"):bad("hl.json incompleto");
+// 6 número da descrição ("Digite os 54…") = META.n / gx.json, nos dados e nas páginas PT/EN/ES
+{const GXJ=require("../data/gx.json"),{gUrl}=require("../lib/gx.js"),DD=path.join(__dirname,"..","data");
+ const load=f=>{const c={};vm.createContext(c);vm.runInContext(fs.readFileSync(f,"utf8")+";this.D=typeof D!=='undefined'?D:null;this.META=typeof META!=='undefined'?META:{};",c);return c};
+ const num=s=>{const m=String(s||"").match(/\d+/);return m?+m[0]:null},desc=u=>{const f=path.join(ROOT,u.replace(/^\//,""),"index.html");if(!fs.existsSync(f))return undefined;const m=fs.readFileSync(f,"utf8").match(/<meta name="description" content="([^"]*)"/);return m?m[1]:""};
+ let k=0;
+ for(const g of GXJ){const f=path.join(DD,"gx",g.id+".js");if(!fs.existsSync(f)){bad("jogo "+g.id+": falta data/gx/"+g.id+".js");continue}
+  const{D,META:M}=load(f),items=M.rand||(M.sq?M.n:M.tg?M.tg.length:D?D.length:null);
+  if(items!==g.n)bad("jogo "+g.id+": gx.json diz n="+g.n+", mas os dados têm "+items+" itens");
+  if(M.n!=null&&M.n!==g.n)bad("jogo "+g.id+": META.n="+M.n+" ≠ gx.json n="+g.n);
+  if(M.p2||M.rt)continue;// "2 primeiras letras", "6 rotas": o número não é a contagem
+  (g.desc||[]).forEach((s,i)=>{const x=num(s);if(x!=null&&x!==g.n)bad("jogo "+g.id+": descrição "+(i?"EN":"PT")+" diz "+x+", mas n="+g.n)});
+  if(num(g.desc&&g.desc[0])==null)continue;
+  for(const u of[gUrl("pt",g),gUrl("en",g),"/es"+gUrl("en",g).replace(/^\/en/,"")]){const s=desc(u);k++;
+   if(s===undefined)bad("jogo "+g.id+": página "+u+" não existe");else if(num(s)!==g.n)bad(u+": a descrição diz "+num(s)+", mas o jogo tem "+g.n)}}
+ for(const[kind,file,pt,en]of[["shape","world","/formas/","/shapes/"],["flag","flags","/bandeiras/","/flags/"]]){const n=load(path.join(DD,file+".js")).D.length;
+  for(const u of[pt,"/en"+en,"/es"+en]){const s=desc(u);k++;if(num(s)!==n)bad(u+": a descrição diz "+num(s)+", mas o jogo tem "+n)}}
+ ok(GXJ.length+" jogos: contagem dos dados = n; "+k+" descrições PT/EN/ES com o número certo")}
 console.log(fail?"\n"+fail+" problema(s)":"\nTudo certo.");process.exit(fail?1:0);
