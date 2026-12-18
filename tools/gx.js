@@ -8,15 +8,17 @@ const minv=a=>a.reduce((x,y)=>x<y?x:y,Infinity),maxv=a=>a.reduce((x,y)=>x>y?x:y,
 const CONT=[["África","América do Norte","América do Sul","Ásia","Europa","Oceania"],["Africa","North America","South America","Asia","Europe","Oceania"]];
 const capLim=n=>60*Math.max(1,Math.ceil(n*10/60-0.5));
 const lim=(n,per)=>Math.max(120,Math.min(900,Math.round(n*per/30)*30));
+// bandeiras por continente: no máximo 4 min (pedido do usuário: 10:30 na Europa era tempo demais)
+const flLim=n=>Math.min(240,Math.max(60,Math.ceil(n*5.5/30)*30));
 // ---------- 1) bandeiras por continente
 const FC=[["africa","África","Africa","da África","of Africa"],["america-do-norte","América do Norte","North America","da América do Norte","of North America"],["america-do-sul","América do Sul","South America","da América do Sul","of South America"],["asia","Ásia","Asia","da Ásia","of Asia"],["europa","Europa","Europe","da Europa","of Europe"],["oceania","Oceania","Oceania","da Oceania","of Oceania"]];
 // Kosovo não está em data2.json: entra nas bandeiras (Europa) a partir do world.js, na ordem do nome em inglês (decrescente).
 const XK=world.D.find(r=>r[6]==="xk"),FCC=XK&&!countries.some(r=>r[6]==="xk")?(a=>{const i=a.findIndex(r=>r[5].localeCompare(XK[5],"en")<0);a.splice(i<0?a.length:i,0,XK.slice(0,7));return a})(countries.slice()):countries;
 FC.forEach(([slug,pt,en,dePt,deEn],c)=>{const rows=FCC.filter(r=>r[2]===c).map(r=>[r[0],r[1],c,1,"",r[5],r[6]]);
- const meta={id:"fl-"+slug,t:"f",name:["Bandeiras "+dePt,"Flags "+deEn],ph:["Digite um país…","Type a country…"],lim:lim(rows.length,14),reg:[[pt],[en]],flatReg:1};
+ const meta={id:"fl-"+slug,t:"f",name:["Bandeiras "+dePt,"Flags "+deEn],ph:["Digite um país…","Type a country…"],lim:flLim(rows.length),reg:[[pt],[en]],flatReg:1};
  out(meta.id,"const D="+JSON.stringify(rows.map(r=>[r[0],r[1],0,r[3],r[4],r[5],r[6]]))+";const META="+JSON.stringify(meta)+";");
  games.push({cc:["za","us","br","jp","fr","au"][c],id:meta.id,sec:"bandeiras",slug:["bandeiras-"+slug,"flags-"+slug],name:meta.name,n:rows.length,lim:meta.lim,type:"f",feat:c===4||c===2,
-  desc:["Digite os "+rows.length+" países "+dePt+" e veja as bandeiras serem reveladas.","Type all "+rows.length+" countries "+deEn+" and watch the flags appear."]});});
+  desc:["Veja as "+rows.length+" bandeiras "+dePt+" e digite o país de cada uma.","See the "+rows.length+" flags "+deEn+" and type the country of each one."]});});
 // ---------- 1b) países por continente e rankings (mapa-múndi recortado)
 {let skip=false;const XMG=(()=>{try{return JSON.parse(fs.readFileSync(__dirname+"/../data/xland.json","utf8")).merge||{}}catch(e){return{}}})(),core4=r=>{const t=XMG[r[6]];return t&&r[4].endsWith(t)?r[4].slice(0,-t.length):r[4]};// territórios anexados (Guam, Malvinas…) não entram no enquadramento
  const bb=(rows,xr)=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;rows.forEach(r=>{const re=/([Mlz])([^Mlz]*)/g;let m,cx=0,cy=0,sub=-1;while((m=re.exec(core4(r)))){if(m[1]==="z")continue;if(m[1]==="M"){sub++;const n0=(m[2].match(/-?\d*\.?\d+/g)||[]).map(Number);skip=r[6]==="dk"&&n0[0]<950}if(skip)continue;const n=(m[2].match(/-?\d*\.?\d+/g)||[]).map(Number);for(let i=0;i+1<n.length;i+=2){if(m[1]==="M"){cx=n[i];cy=n[i+1]}else{cx+=n[i];cy+=n[i+1]}if(xr&&(cx<xr[0]||cx>xr[1]))continue;x0=Math.min(x0,cx);x1=Math.max(x1,cx);y0=Math.min(y0,cy);y1=Math.max(y1,cy)}}});

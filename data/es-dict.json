@@ -170,10 +170,10 @@
 "List of countries with outline, flag, area, neighbors, languages and currency.": "Lista de países con silueta, bandera, superficie, vecinos, idiomas y moneda.",
 "Countries of the world | Meridian": "Países del mundo | Meridiano",
 "World flags — type the country of every flag | Meridian": "Banderas del mundo — escribe el país de cada bandera | Meridiano",
-"The grid has one slot for every flag in the world, grouped by continent. Type the country name and its flag is revealed. The clock counts down: 15 minutes for 195 countries.": "La cuadrícula tiene un espacio para cada bandera del mundo, agrupadas por continente. Escribe el nombre del país y se revela su bandera. La cuenta atrás es de 15 minutos para 195 países.",
+"Every flag in the world is on screen, grouped by continent. Type the country of each one and its name appears under the right flag. The clock counts down: 15 minutes for 195 countries.": "Todas las banderas del mundo aparecen en pantalla, agrupadas por continente. Escribe el país de cada una y su nombre aparece debajo de la bandera correcta. El tiempo corre hacia atrás: 15 minutos para 195 países.",
 "Want to learn more about each country? See the": "¿Quieres saber más de cada país? Mira las",
 "country pages": "páginas de países",
-"A grid with the flags of 195 countries: type the name and the flag is revealed. 15-minute countdown. Free.": "Una cuadrícula con las banderas de 195 países: escribe el nombre y se revela la bandera. Cuenta atrás de 15 minutos. Gratis.",
+"The flags of 195 countries on screen: type the country of each one. 15-minute countdown. Free.": "Las banderas de 195 países en pantalla: escribe el país de cada una. Cuenta regresiva de 15 minutos. Gratis.",
 "Game of the day — a new game every day | Meridian": "Juego del día — un juego nuevo cada día | Meridiano",
 "One game a day, the same for everyone. Play today's or catch up on the last days.": "Un juego al día, el mismo para todos. Juega el de hoy o ponte al día con los últimos días.",
 "Enable JavaScript to see today's game, or browse all games.": "Activa JavaScript para ver el juego de hoy o consulta todos los juegos.",
@@ -2306,5 +2306,6 @@
 "Mandarin, Cantonese, Wu, Min, Hakka and the minority languages, prefecture by prefecture.": "Mandarín, cantonés, wu, min, hakka y las lenguas minoritarias, prefectura por prefectura.",
 "Where each variety of Chinese and each minority language is spoken.": "Dónde se habla cada variedad del chino y cada lengua minoritaria.",
 "Languages of China map": "Mapa de las lenguas de China",
-"Map of the languages of China, prefecture by prefecture": "Mapa de las lenguas de China, prefectura por prefectura"
+"Map of the languages of China, prefecture by prefecture": "Mapa de las lenguas de China, prefectura por prefectura",
+"All the flags are on screen. Type the country of each one and its name appears under the right flag.": "Todas las banderas aparecen en pantalla. Escribe el país de cada una y su nombre aparece debajo de la bandera correcta."
 }
