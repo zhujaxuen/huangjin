@@ -24,7 +24,7 @@ sec.innerHTML='<div class="top"><a class="link" id="fback"></a><div class="rec">
 const host=$("sh");if(host)host.prepend(sec);else document.querySelector("main").prepend(sec);
 /* voltar: volta para a página anterior do site; sem ela, vai para Todos os jogos */{const a=$("fback");let r="";try{const x=new URL(document.referrer);if(x.origin===location.origin&&x.pathname!==location.pathname)r=x.href}catch(e){}a.href=r||U.games||U.home||"/";a.onclick=e=>{if(r&&history.length>1){e.preventDefault();history.back()}}}$("fback").textContent=s("back");$("ftitle").textContent=M.name[i];$("fgive").textContent=s("give");$("fbl").textContent=s("best")+":";$("fhint").textContent=s(CH?"hintC":"hintT");
 if(!CH){$("fin").placeholder=M.ph[i];$("fskip").textContent=s("skip")}
-document.title=M.name[i]+" — "+(document.title.split("—").pop()||"").trim();
+
 const p=$("sqp"),svg=p.ownerSVGElement;
 let Q,qi,score,miss,tm,t0,over,res,lives;
 const rec=()=>{try{return JSON.parse(localStorage.getItem("fill:"+M.id)||"null")}catch(e){return null}};

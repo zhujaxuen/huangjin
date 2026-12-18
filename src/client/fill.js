@@ -42,7 +42,7 @@ const host=$("sh");if(host)host.prepend(sec);else document.querySelector("main")
 if(SS){$("fmap").classList.add("sdmap");if(M.home!=null){$("fmap").classList.add("sdh");requestAnimationFrame(()=>els[M.home]&&els[M.home].classList.add("rta"))}}
 if(RT){$("fmap").classList.add("rtmap");const pr=document.createElement("p");pr.id="fpr";pr.className="fprompt frt";$("fhint").parentNode.insertBefore(pr,$("fhint"));const sk=document.createElement("button");sk.className="sm";sk.id="fskip";sk.type="button";sk.textContent=en?"Skip":"Pular";$("fgive").parentNode.insertBefore(sk,$("fgive"))}
 if(CK){$("fin").hidden=true;const pr=document.createElement("b");pr.id="fpr";pr.className="fprompt";$("fin").parentNode.insertBefore(pr,$("fin"))}
-{const tl=(document.title.split("—").pop()||"").trim();document.title=T[GID][i].includes("—")?T[GID][i]+" | "+tl.split("|").pop().trim():T[GID][i]+" — "+tl}
+/* o título da aba vem pronto do build (com emoji e sem travessão) */
 const svg=document.querySelector("#fmap svg"),mapEl=$("fmap");
 let els,fitMap=()=>{},markEl=()=>null,zoomBox=()=>{};
 if(isF){mapEl.className="fgrid";mapEl.innerHTML="";let last=-1;els=[];

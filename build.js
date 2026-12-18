@@ -88,6 +88,7 @@ const smE=sitemap.concat(sitemap.filter(s=>s.url.startsWith("/en/")).map(s=>({ur
 w("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n`+smE.map(s=>`<url><loc>${SITE}${s.url}</loc>${alts(s.alt)}</url>`).join("\n")+"\n</urlset>");
 require("./lib/es-site.js")(OUT,SITE);require("./lib/zh-site.js")(OUT,SITE,U);
 require("./lib/search.js")(OUT,sitemap);// índice da busca lateral (depois do espanhol, que lê as páginas /es/)
+require("./lib/titles.js")(OUT);// prévia do link: emoji no título e sem travessão (último passo)
 w("robots.txt",`User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 if(ADS)w("ads.txt",`google.com, ${ADS.replace(/^ca-/,"")}, DIRECT, f08c47fec0942fa0\n`);
 

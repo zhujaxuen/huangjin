@@ -37,7 +37,7 @@ const kloc=x=>Array.isArray(x)?x[lang==="en"?1:0]:x;
 const KZ=typeof KQ==="undefined"?[]:MVSH.QUIZ.filter(m=>KQ[m.id]).map(m=>({id:"k:"+m.id,k:1,t:m.t[lang==="en"?1:0],q:KQ[m.id].map(x=>({p:kloc(x.p),o:x.o.map(kloc),c:x.c}))}));
 const qsave=()=>{try{localStorage.setItem("quizzes",JSON.stringify(QS))}catch(e){}side()};
 function btn(par,label,fn,cls){const b=document.createElement("button");b.className="sm "+(cls||"");b.textContent=label;b.onclick=fn;par.appendChild(b);return b}
-function qshow(n){["qhub","qedit","qplay","qend"].forEach(x=>$(x).hidden=x!==n);$("lang").hidden=n!=="qhub";if(n==="qhub"){hub();const a=document.querySelector("article.seo");if(a)a.hidden=false}if(n!=="qend")document.title=t("brand")+" — "+q("name")}
+function qshow(n){["qhub","qedit","qplay","qend"].forEach(x=>$(x).hidden=x!==n);$("lang").hidden=n!=="qhub";if(n==="qhub"){hub();const a=document.querySelector("article.seo");if(a)a.hidden=false}if(n!=="qend")document.title="❓ "+q("name")+" | "+t("brand")}
 function item(z,box,mine){
   const d=document.createElement("div");d.className="qitem";
   const l=document.createElement("div"),h=document.createElement("h3"),p=document.createElement("p"),a=document.createElement("div");a.className="acts";
