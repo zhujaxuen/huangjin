@@ -19,11 +19,13 @@ const globe=(cx,cy,r,id)=>{const s=r/300,lw=(n)=>(n*s).toFixed(1);
 const icon=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><rect width="1000" height="1000" rx="200" fill="#2A1F18"/>${globe(500,500,330,"i")}</svg>`;
 fs.writeFileSync(path.join(OUT,"icon.svg"),icon);
 
-const og=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#2A1F18"/>
-<rect x="36" y="36" width="1128" height="558" rx="18" fill="none" stroke="#EBDDC0" stroke-width="4"/>
+// prévia do link no estilo "clean": fundo branco, texto escuro sem serifa, só o nome em serifa (como no menu)
+const SANS="Segoe UI, Roboto, Helvetica, Arial, sans-serif";
+const og=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#FFFFFF"/>
+<rect x="36" y="36" width="1128" height="558" rx="24" fill="#FBFAF7" stroke="#E6E1D6" stroke-width="3"/>
 ${globe(945,315,180,"o")}
-<text x="96" y="268" font-family="Georgia, serif" font-weight="bold" font-size="112" fill="#EBDDC0">Meridiano</text>
-<text x="100" y="352" font-family="Georgia, serif" font-size="46" fill="#E2AE45">Jogos de mapas e quizzes</text>
-<text x="100" y="412" font-family="Georgia, serif" font-size="30" fill="#A69679">Países, bandeiras, capitais e mais</text>
-<text x="100" y="520" font-family="Consolas, monospace" font-size="24" letter-spacing="2" fill="#A69679">GRÁTIS · SEM CADASTRO · PT · EN · ES</text></svg>`;
+<text x="96" y="268" font-family="Georgia, serif" font-weight="bold" font-size="112" fill="#1F1B16">Meridiano</text>
+<text x="100" y="350" font-family="${SANS}" font-weight="600" font-size="46" fill="#B07A1E">Jogos de mapas e quizzes</text>
+<text x="100" y="410" font-family="${SANS}" font-size="30" fill="#5E5A52">Países, bandeiras, capitais e mais</text>
+<text x="100" y="520" font-family="${SANS}" font-weight="600" font-size="24" letter-spacing="2" fill="#8A847A">GRÁTIS · SEM CADASTRO · PT · EN · ES</text></svg>`;
 sharp(Buffer.from(og)).png({compressionLevel:9}).toFile(path.join(OUT,"og.png")).then(()=>console.log("src/brand: icon.svg e og.png gerados"));

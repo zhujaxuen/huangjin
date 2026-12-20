@@ -7,7 +7,7 @@ const CN=[["Norte","Nordeste","Leste","Centro-Sul","Sudoeste","Noroeste"],["Nort
 const lim=n=>Math.max(60,Math.min(900,Math.round(n*5/30)*30));
 const DESC={p:["Aparece o nome de uma região e você clica onde ela fica no mapa.","A region name appears and you click where it is on the map."],c:["Aparece o nome de uma capital e você clica onde ela fica no mapa.","A capital name appears and you click where it is on the map."],f:["Aparece o nome de um país e você clica na bandeira certa.","A country name appears and you click the right flag."]};
 const out=[];
-const mk=(id,sec,slug,name,n,type,cc,src,metaOver,pre)=>{const L=lim(n),nm=[name[0]+" — clicar no mapa",name[1]+" — click on the map"];
+const mk=(id,sec,slug,name,n,type,cc,src,metaOver,pre)=>{const L=lim(n),nm=type==="f"?[name[0]+" — clicar na bandeira",name[1]+" — click the flag"]:[name[0]+" — clicar no mapa",name[1]+" — click on the map"];
  const meta=Object.assign({id:"ck-"+id,t:type,name:nm,ph:["",""],lim:L,ck:1},metaOver);
  fs.writeFileSync(R("data/gx/ck-"+id+".js"),pre+"const META="+JSON.stringify(meta)+";");
  out.push({id:"ck-"+id,sec,slug:[slug[0]+"-clique",slug[1]+"-click"],name:nm,n,lim:L,type,feat:false,desc:id==="cn-linguas"?["Aparece uma língua ou dialeto e você clica onde ele é falado. Onde se fala hakka?","A language or dialect appears and you click where it is spoken. Where is Hakka spoken?"]:DESC[type],cc:cc||"",ck:1,of:id})};

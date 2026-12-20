@@ -149,7 +149,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .freg.hit{stroke:var(--line)}.freg.miss{stroke:var(--ink);stroke-width:2}
 .blank .fctx,.blank .fxl{display:none}.fxl{fill:var(--land);opacity:.55;stroke:var(--lst,#B7A27A);stroke-width:.8;vector-effect:non-scaling-stroke;pointer-events:none}.blank .freg:not(.hit):not(.miss){fill:transparent;stroke:none}.fmodes{display:flex;gap:6px;margin:0 0 10px}.fmodes button{font:600 13px var(--mono);padding:5px 11px;border:2px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}.fmodes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.fmodes button:disabled{opacity:.45;cursor:default}
 .fhalo{display:none;fill:#fff;fill-opacity:.3;stroke:#fff;stroke-opacity:.6;stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}.ckm .fhalo{display:inline;pointer-events:all;cursor:pointer}.ckm .fh2:not(.on){display:none}.fhalo.on{display:inline;fill-opacity:.42;stroke-opacity:1;stroke-width:2.5}.blank .fhalo:not(.on){display:none}.fmk{fill:var(--mute);stroke:var(--sea);opacity:.6}.fmk.on{opacity:1;stroke:var(--line)}
-.fdot{stroke:var(--line)}.fdot.miss{stroke:#fff}
+.fdot{stroke:var(--line)}.fdc:not(.hit):not(.miss){fill:#fff;stroke:#555;stroke-width:1.5;vector-effect:non-scaling-stroke;cursor:pointer}.fdc:not(.hit):not(.miss):hover{fill:#ffe066}.fdot.miss{stroke:#fff}
 #flist h3{margin:0 0 6px;font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}#flist h3 small{font-size:12px}
 #flist ul{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 #flist li{border:2px solid var(--line);border-radius:6px;padding:3px 9px;font-size:14px;background:var(--panel)}#flist li.miss{background:var(--bad);color:#fff;border-color:var(--bad)}
@@ -235,7 +235,7 @@ main:has(.hm),main:has(#dpage){max-width:1240px}
 .symg{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:10px 0 18px}.syc{border:2px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;background:var(--panel);display:grid;gap:2px;min-width:0}.syc b{font:700 1.7rem/1.1 "Noto Sans CJK SC","Noto Sans SC","PingFang SC","Microsoft YaHei","Noto Sans Arabic","Noto Sans KR",var(--serif),sans-serif}.syc.lg b{font-size:1.25rem}.syc.xl b{font-size:.98rem}.syc b{overflow-wrap:anywhere}.syc span{font:600 .8rem var(--mono);color:var(--acc);overflow-wrap:anywhere}.syc em{font-style:normal;font-size:.74rem;color:var(--mute);overflow-wrap:anywhere}.gxpage.wide{max-width:none}
 
 .xpw{margin:2px 0 12px}.xpw a{display:grid;gap:4px;padding:9px 11px;border:2px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);text-decoration:none}.xpw .xl{font-weight:700;font-size:13px}.xpw .xb{display:block;height:7px;border:1.5px solid var(--line);border-radius:5px;overflow:hidden}.xpw .xb i{display:block;height:100%;background:var(--acc)}.xpw .xs{font:500 11px var(--mono);color:var(--mute)}.xpline{font-weight:700;margin:6px 0}.fbar #fagain{flex:0 0 auto}
-.fmodes.lock button:not([aria-pressed=true]){opacity:.4;cursor:not-allowed}
+.fmodes.lock{display:none}
 /* página Todos os jogos: cartões da mesma altura, "ver todos" como botão, três bandeiras */
 .gxl{grid-auto-rows:1fr}.gxl>.card,.gxc>.card{height:100%;box-sizing:border-box}.gxc{grid-template-rows:1fr auto;align-content:stretch}
 .gxh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.gxh h2{margin-bottom:0}

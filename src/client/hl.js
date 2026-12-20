@@ -26,7 +26,7 @@ function render(over,ok){root.innerHTML="";
 function guess(d){if(locked||dead)return;locked=true;if(!t0){t0=Date.now();tm=setInterval(tick,250)}const ok=(val(R)>val(L)?1:-1)===d;
  if(ok){streak++;if(streak>best())setBest(streak);if(window.MVBADGES)MVBADGES.onHL(streak,m);render(true,true);setTimeout(()=>{if(dead)return;recent.push(L[0]);recent=recent.slice(-6);L=R;R=pick(L);locked=false;render(false)},1100)}
  else endGame()}
-function endGame(up){if(dead)return;dead=true;clearInterval(tm);const nb=streak>b0;const got=window.MVBADGES?MVBADGES.onHL(streak,m):[];render(true,false);if(window.MVEND)MVEND.end(root,"hl-"+m,streak,0,t0?Math.min(LIM,Math.round((Date.now()-t0)/1000)):0,document.title.split(" — ")[0]);
+function endGame(up){if(dead)return;dead=true;clearInterval(tm);const nb=streak>b0;const got=window.MVBADGES?MVBADGES.onHL(streak,m):[];render(true,false);if(window.MVEND)MVEND.end(root,"hl-"+m,streak,0,t0?Math.min(LIM,Math.round((Date.now()-t0)/1000)):0,(window.MVEND&&MVEND.tn?MVEND.tn():document.title));
   const e=$("div","hlend");e.append($("h2",null,(left()<=0?t("up")+" ":"")+t("over")+" "+streak));if(nb&&streak>0)e.append($("p",null,t("rec")));
   if(got.length)e.append($("p","bdg","🏅 "+(en?"New badge: ":"Novo selo: ")+MVBADGES.text(got)));
   const b=$("button","again",t("again"));b.type="button";b.onclick=newGame;e.appendChild(b);root.appendChild(e);locked=false}
