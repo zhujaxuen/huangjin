@@ -7,6 +7,8 @@ const BR={"Lusaca":"Lusaka","Sana":"Sanaa","Tasquente":"Tashkent","Tunes":"Túni
 "Nova Deli":"Nova Délhi","Tiblíssi":"Tbilisi","Copenhaga":"Copenhague","Brazavile":"Brazzaville","Jamena":"N'Djamena",
 "Yaoundé":"Iaundé","Thimbu":"Thimphu","Erevan":"Ierevan","Andorra-a-Velha":"Andorra la Vella","Djibouti":"Djibuti",
 "Helsínquia":"Helsinque","Ouagadougou":"Uagadugu","Cidade do Cabo":"Pretória"};
+// países com duas capitais: as duas valem (a do mapa continua a mesma)
+const ALIAS={"cap-tz":["Dodoma"],"cap-bj":["Porto-Novo","Porto Novo"]};
 const EN={"Nur-Sultan":"Astana","Cape Town":"Pretoria","Melekeok":"Ngerulmud"};
 // lon/lat para ajustar a posição de Pretória pelas capitais vizinhas em cada arquivo
 const LL={"cap-ls":[27.48,-29.31],"cap-bw":[25.91,-24.65],"cap-mz":[32.57,-25.97],"cap-sz":[31.13,-26.32],"cap-na":[17.08,-22.56],"cap-zw":[31.05,-17.83],"cap-zm":[28.28,-15.42],"cap-mg":[47.52,-18.88]},PRE=[28.19,-25.75];
@@ -20,6 +22,7 @@ const dir=path.join(__dirname,"../data/gx");let n=0;
 for(const f of fs.readdirSync(dir)){const p=path.join(dir,f);let s=fs.readFileSync(p,"utf8");const m=s.match(/const D=(\[[\s\S]*?\]);/);if(!m||!/"cap-[a-z]{2}"/.test(m[1]))continue;
  const D=JSON.parse(m[1]);let ch=0;
  D.forEach(d=>{if(typeof d[6]!=="string"||!d[6].startsWith("cap-"))return;const nw=BR[d[0]];if(nw){const al=new Set(d[1]);al.add(d[0]);al.delete(nw);d[1]=[...al];d[0]=nw;ch++}
+  if(ALIAS[d[6]]){const al=new Set(d[1]);ALIAS[d[6]].forEach(x=>{if(!al.has(x)){al.add(x);ch++}});d[1]=[...al]}
   if(EN[d[5]]){d[1]=[...new Set([...d[1],d[5]])].filter(x=>x!==EN[d[5]]);d[5]=EN[d[5]];ch++}
   if(d[6]==="cap-za"&&d[0]==="Pretória"&&!d.pre){const xy=fit(D);if(xy)d[7]=xy;else console.log(f,": sem vizinhos para Pretória");}});
  if(ch){s=s.replace(m[0],"const D="+JSON.stringify(D)+";");fs.writeFileSync(p,s);n++;console.log(f,ch)}}
