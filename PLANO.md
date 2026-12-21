@@ -25,7 +25,7 @@ Um site grande, **barato de manter, rápido e simples**, com **muitos jogos** de
 
 ## 3. O que o site tem hoje (dez/2026)
 - **Jogos de mapa (preencher):** Países do mundo (195), Bandeiras do mundo, Sete Cumes, Estados e Capitais do Brasil, Províncias e Capitais da China, mais **68 jogos genéricos** (`tools/gx.js`): bandeiras e países por continente, rankings (população, PIB, área), capitais (mundo, continentes, aleatórias, mais populosas), estados/regiões de ~40 países e 5 jogos de formas. Quase todos têm um gêmeo **"clicar no mapa"** (`ck-*`).
-- **Outros jogos:** Maior ou menor (área, população, PIB), Jogo do dia, 43 quizzes de conhecimento (`data/kq.json`), Crie seu Quiz.
+- **Outros jogos:** Maior ou menor (área, população, PIB), Tema da semana, 43 quizzes de conhecimento (`data/kq.json`), Crie seu Quiz.
 - **Progressão:** 13 selos (Rei Macaco, Mestre do mundo, Curupira, Rota 66, Rota da Seda, Condor dos Andes, Grande Safári, Grand Tour, Navegador Polinésio, Pirata do Caribe, Enciclopédia Ambulante, Constância, Olho clínico), XP/nível, sequência de dias, estatísticas pessoais por item.
 - **Aprender:** idiomas (mandarim com HSK 1–3, radicais e tons; japonês, coreano, árabe, russo: escrita, palavras, frases com áudio, mapa de símbolos), blog (2 posts), passaportes e vistos, atlas com uma página por país.
 - **Idiomas do site:** PT (raiz), EN (`/en/`), ES (`/es/`, gerado a partir do EN, tradução automática).
