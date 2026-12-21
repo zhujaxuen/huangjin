@@ -63,5 +63,7 @@ hl.length>=190&&hl.filter(r=>!(r[4]>0&&r[5]>0)).length<=2?ok("Maior ou menor: "+
    if(s===undefined)bad("jogo "+g.id+": página "+u+" não existe");else if(num(s)!==g.n)bad(u+": a descrição diz "+num(s)+", mas o jogo tem "+g.n)}}
  for(const[kind,file,pt,en]of[["shape","world","/formas/","/shapes/"],["flag","flags","/bandeiras/","/flags/"]]){const n=load(path.join(DD,file+".js")).D.length;
   for(const u of[pt,"/en"+en,"/es"+en]){const s=desc(u);k++;if(num(s)!==n)bad(u+": a descrição diz "+num(s)+", mas o jogo tem "+n)}}
+ {const g=GXJ.find(x=>x.id==="q-sem-litoral");// post do blog = mesma contagem do jogo
+  if(g)for(const u of["/aprender/blog/paises-sem-litoral/","/en/learn/blog/landlocked-countries/","/es/learn/blog/landlocked-countries/"]){const s=desc(u);k++;if(num(s)!==g.n)bad(u+": o post diz "+num(s)+" países sem litoral, mas o jogo tem "+g.n)}}
  ok(GXJ.length+" jogos: contagem dos dados = n; "+k+" descrições PT/EN/ES com o número certo")}
 console.log(fail?"\n"+fail+" problema(s)":"\nTudo certo.");process.exit(fail?1:0);
