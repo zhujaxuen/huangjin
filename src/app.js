@@ -107,7 +107,7 @@ let pz=null;
 function qplay(z){
   pz={z:z,t0:Date.now(),i:0,s:0,k:false,q:z.q.map(x=>x.a?{p:x.p,a:x.a}:{p:x.p,i:x.i,oi:x.oi,o:shuffle(x.o.map((s,j)=>[s,j===x.c,x.oi&&x.oi[j]]))})};
   pz.lim=15*pz.q.length;clearInterval(pz.tm);pz.tm=setInterval(qtick,250);
-  qshow("qplay");{const a=document.querySelector("article.seo");if(a)a.hidden=!!z.k;if(z.k&&z.t)document.title=z.t+" | Meridiano"}qq();qtick();
+  qshow("qplay");{const a=document.querySelector("article.seo");if(a)a.hidden=!!z.k;if(z.k&&z.t)document.title=(window.ESTR&&ESTR(z.t)||z.t)+" | Meridiano"}qq();qtick();
 }
 function qtick(){if(!pz||pz.done)return;if($("qplay").hidden){clearInterval(pz.tm);return}const l=Math.max(0,pz.lim-Math.floor((Date.now()-pz.t0)/1000));
   $("qprog").textContent=(pz.i+1)+"/"+pz.q.length+" · ⏱ "+Math.floor(l/60)+":"+String(l%60).padStart(2,"0");if(l<=0)qfinish()}

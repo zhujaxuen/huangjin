@@ -40,6 +40,9 @@ for(const b of S.BADGES)for(const it of b.items){if(!(it.fill||it.kq||it.hl||it.
  for(const b of S.BADGES)for(const it of b.items)if(!S.iurl(it,U))bad("selo "+b.id+": botão Jogar sem endereço ("+JSON.stringify(it)+")")}
 ok(S.BADGES.length+" selos com itens válidos");
 const FOTOS=JSON.parse(fs.readFileSync(path.join(__dirname,"..","data","quiz-fotos.json"),"utf8"));
+// todo texto em inglês dos quizzes precisa de tradução em data/es-kq.json (nome igual nos dois idiomas = ele mesmo)
+{const E=JSON.parse(fs.readFileSync(path.join(__dirname,"..","data","es-kq.json"),"utf8")),K=JSON.parse(fs.readFileSync(path.join(__dirname,"..","data","kq.json"),"utf8")),en=x=>Array.isArray(x)?x[1]:x;
+ for(const id in K){const f=new Set();for(const q of K[id])for(const x of[q.p,...q.o]){const t=en(x);if(/[a-z]/i.test(t)&&!E[t]&&!E[id+":"+t])f.add(t)}if(f.size)bad("quiz "+id+" sem espanhol em data/es-kq.json: "+[...f].join(" | "))}}
 const KQ=JSON.parse(fs.readFileSync(path.join(__dirname,"..","data","kq.json"),"utf8"));
 for(const z of S.QUIZ){const qs=KQ[z.id];if(!qs){bad("quiz sem perguntas: "+z.id);continue}
   qs.forEach((q,k)=>{if(!(q.o.length>=2&&q.o.length<=4&&q.c>=0&&q.c<q.o.length))bad("quiz "+z.id+" pergunta "+(k+1)+" inválida");[].concat(q.i||[],q.oi||[]).forEach(n=>{if(!fs.existsSync(path.join(__dirname,"..","src","quiz",n.includes(".")?n:n+".svg")))bad("quiz "+z.id+": imagem inexistente "+n);if(n.includes(".")&&!(FOTOS[n]||[])[2])bad("foto sem crédito em data/quiz-fotos.json: "+n)})})}

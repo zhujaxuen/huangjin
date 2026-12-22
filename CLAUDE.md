@@ -72,7 +72,7 @@ Seção `formas`: 5 jogos tipo `s` em `tools/gx.js` (bloco 4): `sq-3erros` (4 op
 - Quizzes: edite data/kq-new.txt e rode `node tools/kqnew.js` (mescla em data/kq.json; primeira opção = certa, "pt~en" quando muda). Registre o id em QUIZ (src/client/shared.js).
 - Selos novos: EUA, Ásia, América do Sul, África, Europa, Oceania, América do Norte+Caribe, Enciclopédia Ambulante (antes "Sabichão"). Itens `{fill:"<gx id>"}` usam FILL com gx:1 (URL por u["gx:"+id]).
 - tests/gx.py trata jogos ck (só confere o prompt #fpr).
-- Pendente: traduções ES dos novos quizzes/idiomas (caem para inglês; ver data/es-missing.json).
+- Traduções ES dos quizzes: completas desde dez/2026.
 
 ## Rodada: Crie seu Quiz
 - Sem "copiar código". Rascunhos em localStorage (`quizzes`); perguntas `{p,o,c}` (múltipla) ou `{p,a:[...]}` (digitada).
@@ -94,7 +94,7 @@ Seção `formas`: 5 jogos tipo `s` em `tools/gx.js` (bloco 4): `sq-3erros` (4 op
 - Dois modos nos jogos de digitar (não em bandeiras/clicar/Sete Cumes): "Com contornos" e "Mapa vazio" (`fmode:<jogo>`; recorde separado `fill:<jogo>:v`; selos só no modo normal). Botão "Jogar de novo" fica na barra, no lugar de Desistir.
 - Groenlândia vira parte da Dinamarca (path unido em tools/world.js; bb() de tools/gx.js ignora a parte x<950 do dk); Macau removido; Hong Kong fica → 195 países no mapa-múndi.
 - XP/nível/sequência: `MVXP` em src/client/badges.js (chave `xp` = jogos/quizzes DIFERENTES com ≥60%; nível L pede 5·L·(L+1)/2 no total: 5, 15, 30, 50…; sequência usa a chave `stats`). Widget `#xpw` no topo do menu, linha no fim de jogo/quiz, caixa "nível" na home.
-- Quizzes novos `mun-*` (idiomas, escritas, moedas ×2, capitais, bandeiras, recordes, fronteiras); aparecem em Mundo e natureza. Pendente: tradução ES deles.
+- Quizzes novos `mun-*` (idiomas, escritas, moedas ×2, capitais, bandeiras, recordes, fronteiras); aparecem em Mundo e natureza.
 - tests/fill2.py cobre 2 letras, Congo, zoom, modos, tema e XP.
 
 ## Rodada: textos naturais, fim de jogo, espanhol (dez/2026)
@@ -111,7 +111,7 @@ Seção `formas`: 5 jogos tipo `s` em `tools/gx.js` (bloco 4): `sq-3erros` (4 op
 - `q-rota` ("De um país ao outro", META.rt + META.nb): 6 rotas sorteadas por partida (2 de cada distância 3/4/5 arestas) de um banco de pares próximos no mapa (≤11% da largura) entre os 120 países mais populosos. Adjacência sem a ponte França–Brasil/Suriname. Verde = no caminho mais curto, laranja = fora dele; botão Pular mostra a solução listrada. Mapa ganha `.rtmap` (terra visível).
 - `q-az` (META.az): um país por letra (letra do nome no idioma da página); letra repetida faz o campo piscar; total = letras que têm país (PT 23).
 - Rápidos de lista: `q-ilhas` (45), `q-ue` (27), `q-china-viz` (14), com gêmeos de clicar.
-- Quizzes novos da China (inspirados nos temas mais jogados do JetPunk, conteúdo próprio): `china-dinastias`, `china-cidades`, `china-natureza`, `china-zodiaco`, `china-invencoes`. ES em data/es-kq.json (o build não acusa quiz sem tradução: conferir à mão) e títulos em es-client E.
+- Quizzes novos da China (inspirados nos temas mais jogados do JetPunk, conteúdo próprio): `china-dinastias`, `china-cidades`, `china-natureza`, `china-zodiaco`, `china-invencoes`. ES em data/es-kq.json (o `npm test` falha se faltar tradução de pergunta ou opção; nome igual nos dois idiomas entra como ele mesmo; chave `"<quiz>:<texto>"` vale só naquele quiz, ex.: `nat-florestas:Amazon` = Amazonia) e títulos em es-client E.
 - Dicas `META.hint` são texto do cliente: a tradução ES vai em `data/es-client.json` (E), não em es-dict.
 - `cn-cidades` (Maiores cidades da China, 30 pontos, seção capitais) vem de `tools/cncity.js`: ajusta a projeção linear de tools/cn.js pelas capitais de data/cnc.js (erro ≤1 px) e grava data/gx/cn-cidades.js + entrada em gx.json; depois `node tools/ck.js`. Textos da página dizem "cidade" (lib/gx.js testa o id).
 
