@@ -34,7 +34,7 @@ const sample=()=>({id:"s",t:lang==="en"?"World capitals":"Capitais do mundo",q:[
 {p:lang==="en"?"Capital of Australia?":"Capital da Austrália?",o:["Sydney","Melbourne","Canberra","Perth"],c:2}]});
 let QS=[];try{QS=JSON.parse(localStorage.getItem("quizzes")||"[]")}catch(e){}
 const kloc=x=>Array.isArray(x)?x[lang==="en"?1:0]:x;
-const KZ=typeof KQ==="undefined"?[]:MVSH.QUIZ.filter(m=>KQ[m.id]).map(m=>({id:"k:"+m.id,k:1,t:m.t[lang==="en"?1:0],q:KQ[m.id].map(x=>({p:kloc(x.p),o:x.o.map(kloc),c:x.c}))}));
+const KZ=typeof KQ==="undefined"?[]:MVSH.QUIZ.filter(m=>KQ[m.id]).map(m=>({id:"k:"+m.id,k:1,t:m.t[lang==="en"?1:0],q:KQ[m.id].map(x=>({p:kloc(x.p),o:x.o.map(kloc),c:x.c,i:x.i,oi:x.oi}))}));
 const qsave=()=>{try{localStorage.setItem("quizzes",JSON.stringify(QS))}catch(e){}side()};
 function btn(par,label,fn,cls){const b=document.createElement("button");b.className="sm "+(cls||"");b.textContent=label;b.onclick=fn;par.appendChild(b);return b}
 function qshow(n){["qhub","qedit","qplay","qend"].forEach(x=>$(x).hidden=x!==n);$("lang").hidden=n!=="qhub";if(n==="qhub"){hub();const a=document.querySelector("article.seo");if(a)a.hidden=false}if(n!=="qend")document.title="❓ "+q("name")+" | "+t("brand")}
@@ -105,16 +105,24 @@ function esave(){
 }
 let pz=null;
 function qplay(z){
-  pz={z:z,t0:Date.now(),i:0,s:0,k:false,q:z.q.map(x=>x.a?{p:x.p,a:x.a}:{p:x.p,o:shuffle(x.o.map((s,j)=>[s,j===x.c]))})};
+  pz={z:z,t0:Date.now(),i:0,s:0,k:false,q:z.q.map(x=>x.a?{p:x.p,a:x.a}:{p:x.p,i:x.i,oi:x.oi,o:shuffle(x.o.map((s,j)=>[s,j===x.c,x.oi&&x.oi[j]]))})};
   pz.lim=15*pz.q.length;clearInterval(pz.tm);pz.tm=setInterval(qtick,250);
   qshow("qplay");{const a=document.querySelector("article.seo");if(a)a.hidden=!!z.k;if(z.k&&z.t)document.title=z.t+" | Meridiano"}qq();qtick();
 }
 function qtick(){if(!pz||pz.done)return;if($("qplay").hidden){clearInterval(pz.tm);return}const l=Math.max(0,pz.lim-Math.floor((Date.now()-pz.t0)/1000));
   $("qprog").textContent=(pz.i+1)+"/"+pz.q.length+" · ⏱ "+Math.floor(l/60)+":"+String(l%60).padStart(2,"0");if(l<=0)qfinish()}
+// imagens dos quizzes (src/quiz): desenho .svg ou foto .jpg; a foto leva crédito (data/quiz-fotos.json) e o link do original só depois da resposta, porque o nome do arquivo entrega o lugar
+const qsrc=n=>"/quiz-img/"+n+(n.includes(".")?"":".svg");
+function qcred(n,done){const p=$("qcr"),f=n&&typeof KQF!=="undefined"&&KQF[n];p.hidden=!f;p.textContent="";if(!f)return;
+  const L=document.documentElement.lang.slice(0,2),w=(a,b,c)=>L==="es"?c:L==="en"?b:a,ln=(h,x)=>{const a=document.createElement("a");a.href=h;a.target="_blank";a.rel="noopener";a.textContent=x;return a},m=f[1].match(/^CC (BY[-A-Z]*) ([\d.]+)$/);
+  p.append(w("Foto","Photo","Foto")+": "+f[0]+", ",f[1]==="PD"?w("domínio público","public domain","dominio público"):ln(m?"https://creativecommons.org/licenses/"+m[1].toLowerCase()+"/"+m[2]+"/":"https://creativecommons.org/publicdomain/zero/1.0/",f[1]),w(" (recortada)"," (cropped)"," (recortada)"));
+  if(done)p.append(" · ",ln("https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(f[2].replace(/ /g,"_")),"Wikimedia Commons"))}
 function qq(){
   const x=pz.q[pz.i];pz.k=false;
   $("qpt").textContent=pz.z.t;$("qprog").textContent=(pz.i+1)+"/"+pz.q.length;$("qpq").textContent=x.p;$("qnext").hidden=true;
-  $("qch").innerHTML="";
+  $("qch").innerHTML="";$("qch").classList.toggle("pics",!!x.oi);
+  {const im=$("qimg");im.hidden=!x.i;if(x.i)im.src=qsrc(x.i);else im.removeAttribute("src");qcred(x.i)}
+  {const y=pz.q[pz.i+1];if(y)[].concat(y.i||[],y.oi||[]).forEach(n=>{new Image().src=qsrc(n)})}
   if(x.a){
     const inp=document.createElement("input");inp.placeholder=q("tph2");inp.autocomplete="off";inp.maxLength=120;
     const go=document.createElement("button");go.textContent=q("chk");
@@ -126,10 +134,10 @@ function qq(){
     go.onclick=fin;inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();fin()}};
     $("qch").append(inp,go);inp.focus();return;
   }
-  x.o.forEach(o=>{const b=document.createElement("button");b.textContent=o[0];b.onclick=()=>{
+  x.o.forEach(o=>{const b=document.createElement("button");b.textContent=o[0];if(o[2]){const m=document.createElement("img");m.src=qsrc(o[2]);m.alt="";m.width=320;m.height=200;b.prepend(m)}b.onclick=()=>{
     if(pz.k)return;pz.k=true;
     document.querySelectorAll("#qch button").forEach((e,n)=>{e.disabled=true;if(x.o[n][1])e.classList.add("ok")});
-    if(o[1])pz.s++;else b.classList.add("bad");
+    if(o[1])pz.s++;else b.classList.add("bad");qcred(x.i,true);
     $("qnext").textContent=pz.i===pz.q.length-1?q("fin"):q("next");$("qnext").hidden=false;$("qnext").focus();
   };$("qch").appendChild(b)});
 }

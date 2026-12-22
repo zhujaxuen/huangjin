@@ -39,9 +39,10 @@ for(const b of S.BADGES)for(const it of b.items){if(!(it.fill||it.kq||it.hl||it.
 {const U=new Function(fs.readFileSync(path.join(ROOT,"index.html"),"utf8").match(/window\.U=(\{[^}]*\})/)[1].replace(/^/,"return "))();
  for(const b of S.BADGES)for(const it of b.items)if(!S.iurl(it,U))bad("selo "+b.id+": botão Jogar sem endereço ("+JSON.stringify(it)+")")}
 ok(S.BADGES.length+" selos com itens válidos");
+const FOTOS=JSON.parse(fs.readFileSync(path.join(__dirname,"..","data","quiz-fotos.json"),"utf8"));
 const KQ=JSON.parse(fs.readFileSync(path.join(__dirname,"..","data","kq.json"),"utf8"));
 for(const z of S.QUIZ){const qs=KQ[z.id];if(!qs){bad("quiz sem perguntas: "+z.id);continue}
-  qs.forEach((q,k)=>{if(!(q.o.length>=2&&q.o.length<=4&&q.c>=0&&q.c<q.o.length))bad("quiz "+z.id+" pergunta "+(k+1)+" inválida")})}
+  qs.forEach((q,k)=>{if(!(q.o.length>=2&&q.o.length<=4&&q.c>=0&&q.c<q.o.length))bad("quiz "+z.id+" pergunta "+(k+1)+" inválida");[].concat(q.i||[],q.oi||[]).forEach(n=>{if(!fs.existsSync(path.join(__dirname,"..","src","quiz",n.includes(".")?n:n+".svg")))bad("quiz "+z.id+": imagem inexistente "+n);if(n.includes(".")&&!(FOTOS[n]||[])[2])bad("foto sem crédito em data/quiz-fotos.json: "+n)})})}
 for(const b of S.BADGES)for(const it of b.items)if(it.kq&&!KQ[it.kq])bad("selo "+b.id+" usa quiz inexistente "+it.kq);
 ok(S.QUIZ.length+" quizzes de conhecimento validados");
 for(const g of Object.keys(S.GN))if(!fs.existsSync(path.join(__dirname,"..","site","assets",({shape:"data",flag:"data"})[g]?"data.js":g+"-data.js")))bad("faltam dados do jogo "+g);

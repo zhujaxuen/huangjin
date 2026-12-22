@@ -10,11 +10,11 @@ const T={week:["Tema da semana","Theme of the week"],see:["Ver os jogos →","Se
  pod:["País do dia","Country of the day"],atlas:["Ver no atlas →","See in the atlas →"],hl:["Maior ou menor","Higher or lower"],hld:["Qual país tem mais área, gente ou PIB? Faça a maior sequência.","Which country has more area, people or GDP? Build the longest streak."],
  quiz:["Crie seu quiz","Make your quiz"],quizd:["Crie um quiz para outras pessoas jogarem. Nós revisamos antes de publicar.","Create a quiz for others to play. We review it before publishing."],
  news:["Novidades","What's new"],nw:[["Países por continente e rankings (50 mais populosos, 50 maiores economias)","Countries by continent and rankings (50 most populous, 50 biggest economies)"],["15 quizzes: natureza, maravilhas do mundo e religiões","15 quizzes: nature, world wonders and religions"],["Idiomas: mapa de símbolos e flashcards em rodadas","Languages: symbol map and flashcards in rounds"]],all:["Ver todos os jogos →","See all games →"],ad:["Publicidade","Advertisement"],min:["min","min"],
- nextw:["Próximos temas","Coming up"]};
+ nextw:["Próximos temas","Coming up"],allw:["Todos os temas","All themes"]};
 const t=k=>T[k][i];
 const dayN=o=>{const n=new Date();n.setDate(n.getDate()-(o||0));return Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)};
-// semana de segunda a domingo; 20808 = 21/12/2026 (segunda), primeira semana da lista
-const WK=HM.weeks||[],wkN=Math.floor((dayN(0)-20808)/7),week=o=>WK[(((wkN+(o||0))%WK.length)+WK.length)%WK.length];
+// HM.ws = dia da primeira segunda-feira (data/site.json, weekStart); sem ele as datas não valem e fica o primeiro tema
+const WK=HM.weeks||[],LIVE=HM.ws!=null,wkN=LIVE?Math.max(0,Math.floor((dayN(0)-HM.ws)/7)):0,week=o=>WK[(((wkN+(o||0))%WK.length)+WK.length)%WK.length];
 const loc=document.documentElement.lang.slice(0,2)==="es"?"es-ES":en?"en-US":"pt-BR";
 const wkDay=(o,d)=>{const n=new Date(),m=(n.getDay()+6)%7;return new Date(n.getFullYear(),n.getMonth(),n.getDate()-m+7*o+(d||0))};
 const dm=d=>d.toLocaleDateString(loc,{day:"numeric",month:"short"}).replace(/\./g,"");
@@ -24,11 +24,11 @@ let D_=[];
 const sil=()=>{const r=D_[Math.floor(Math.random()*D_.length)];const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 1000 1000");s.setAttribute("aria-hidden","true");const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",r?r[4]:"");s.appendChild(p);return s};
 const flag=c=>{const m=el("img");m.alt="";m.src="/flags/"+c+".svg";m.loading="lazy";return m};
 const FL=["br","jp","fr","au","in","eg","ca","mx","it","ar","za","kr"];
-function thumb(g,one){const d=el("div","th");if(g.p&&one){d.classList.add("fl");d.appendChild(flag(rnd(g.p.split(" "),1)[0]))}else if(g.p){d.classList.add("fl3");rnd(g.p.split(" "),3).forEach(c=>d.appendChild(flag(c)))}else if(g.c){d.classList.add("fl");d.appendChild(flag(g.c))}else if(g.t==="f"){d.classList.add("fl");d.appendChild(flag(FL[Math.floor(Math.random()*FL.length)]))}else if(g.t==="c"){d.classList.add("dots");for(let k=0;k<9;k++){const b=el("i");b.style.left=(8+Math.random()*80)+"%";b.style.top=(8+Math.random()*78)+"%";d.appendChild(b)}}else if(D_.length)d.appendChild(sil());else{d.classList.add("dots");for(let k=0;k<7;k++){const b=el("i");b.style.left=(8+Math.random()*80)+"%";b.style.top=(8+Math.random()*78)+"%";d.appendChild(b)}};return d}
+function thumb(g,one){if(g.t==="q")return el("div","th hz","❓");const d=el("div","th");if(g.p&&one){d.classList.add("fl");d.appendChild(flag(rnd(g.p.split(" "),1)[0]))}else if(g.p){d.classList.add("fl3");rnd(g.p.split(" "),3).forEach(c=>d.appendChild(flag(c)))}else if(g.c){d.classList.add("fl");d.appendChild(flag(g.c))}else if(g.t==="f"){d.classList.add("fl");d.appendChild(flag(FL[Math.floor(Math.random()*FL.length)]))}else if(g.t==="c"){d.classList.add("dots");for(let k=0;k<9;k++){const b=el("i");b.style.left=(8+Math.random()*80)+"%";b.style.top=(8+Math.random()*78)+"%";d.appendChild(b)}}else if(D_.length)d.appendChild(sil());else{d.classList.add("dots");for(let k=0;k<7;k++){const b=el("i");b.style.left=(8+Math.random()*80)+"%";b.style.top=(8+Math.random()*78)+"%";d.appendChild(b)}};return d}
 function card(g,cls){const a=el("a","gc"+(cls?" "+cls:""));a.href=g.u;a.appendChild(thumb(g));const b=el("div","gb");b.appendChild(el("h3","",g.n));b.appendChild(el("p","",g.d));b.appendChild(el("span","chip",mm(g.m)));a.appendChild(b);return a}
 const secH=(txt,link)=>{const h=el("div","sech");h.appendChild(el("h2","",txt));if(link){const a=el("a","more",link[0]);a.href=link[1];h.appendChild(a)}return h};
 const ad=(kind,name)=>{const a=el("div","ad ad-"+kind);a.dataset.slot=name;a.setAttribute("role","complementary");a.appendChild(el("span","",t("ad")));return a};
-function weekHero(tag){const w=week(0),d=el(tag,"hero"),l=el("div","dd"),r=el("div","dr");l.appendChild(el("b","",t("week")));l.appendChild(el("span","",dm(wkDay(0))+" - "+dm(wkDay(0,6))));d.appendChild(l);
+function weekHero(tag,o){const w=week(o||0),d=el(tag,"hero"),l=el("div","dd"),r=el("div","dr");l.appendChild(el("b","",t("week")));if(LIVE)l.appendChild(el("span","",dm(wkDay(0))+" - "+dm(wkDay(0,6))));d.appendChild(l);
  r.appendChild(el("h3","",w.n));r.appendChild(el("p","",w.d));if(tag==="a"){d.href=U.week||"/";const row=el("div","drow");row.appendChild(el("span","go",t("see")));row.appendChild(el("span","chip",w.g.length+" "+t("n")));r.appendChild(row)}d.appendChild(r);return d}
 // ---- estatísticas locais
 function stats(){let plays=0,rec=0;try{for(let k=0;k<localStorage.length;k++){const n=localStorage.key(k);if(n.indexOf("hist:")===0){try{plays+=JSON.parse(localStorage.getItem(n)).length}catch(e){}}else if(n.indexOf("fill:")===0)rec++}}catch(e){}
@@ -64,9 +64,11 @@ function home(){D_=typeof D!=="undefined"?D:[];const root=$("cards");if(!root)re
  const qc=el("a","rc rl");qc.href=U.quiz||"/";qc.appendChild(el("h3","",t("quiz")));qc.appendChild(el("p","",t("quizd")));rail.appendChild(qc);
  const nw=el("div","rc");nw.appendChild(el("h4","",t("news")));const ul=el("ul");T.nw.forEach(x=>ul.appendChild(el("li","",x[i])));nw.appendChild(ul);rail.appendChild(nw)}
 // ---- página /tema-da-semana/
-function weekPage(){const box=$("wpage");if(!box)return;D_=typeof D!=="undefined"?D:D_;box.innerHTML="";box.appendChild(weekHero("div"));
- const gs=el("div","gcs");week(0).g.forEach(k=>gs.appendChild(card(HM.games[k])));box.appendChild(gs);box.appendChild(ad("h","hub"));
+function weekPage(){const box=$("wpage");if(!box)return;D_=typeof D!=="undefined"?D:D_;const o=LIVE?0:Math.min(Math.max((parseInt(location.hash.slice(1),10)||1)-1,0),WK.length-1);box.innerHTML="";box.appendChild(weekHero("div",o));
+ const gs=el("div","gcs");week(o).g.forEach(k=>gs.appendChild(card(typeof k==="number"?HM.games[k]:k)));box.appendChild(gs);box.appendChild(ad("h","hub"));
+ if(!LIVE){box.appendChild(secH(t("allw")));const q=el("div","qrow");WK.forEach((w,k)=>{const a=el("a","qc");a.href="#"+(k+1);if(k===o)a.setAttribute("aria-current","true");a.appendChild(el("b","",w.n));a.appendChild(el("span","",w.g.length+" "+t("n")));q.appendChild(a)});box.appendChild(q);return}
  box.appendChild(secH(t("nextw")));const ul=el("ul","nextw");for(let k=1;k<=3;k++){const li=el("li");li.appendChild(el("span","",dm(wkDay(k))+" - "+dm(wkDay(k,6))));li.appendChild(el("b","",week(k).n));ul.appendChild(li)}box.appendChild(ul)}
+if(!LIVE)addEventListener("hashchange",()=>{weekPage();scrollTo(0,0)});
 const run=()=>{try{home();weekPage()}catch(e){console.error(e)}};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
 })();

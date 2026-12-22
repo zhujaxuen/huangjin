@@ -287,34 +287,34 @@ Quantos países-membros tem a ONU?|How many member states does the UN have?|193;
 Qual é o maior planeta do Sistema Solar?|Which is the largest planet in the Solar System?|Júpiter~Jupiter;Saturno~Saturn;Netuno~Neptune;Terra~Earth
 
 #mar-antigo
-Qual é a única das Sete Maravilhas do Mundo Antigo que ainda existe?|Which of the Seven Wonders of the Ancient World still exists?|Grande Pirâmide de Gizé~Great Pyramid of Giza;Colosso de Rodes~Colossus of Rhodes;Farol de Alexandria~Lighthouse of Alexandria;Mausoléu de Halicarnasso~Mausoleum at Halicarnassus
-Onde ficavam, segundo a tradição, os Jardins Suspensos?|According to tradition, where were the Hanging Gardens?|Babilônia~Babylon;Atenas~Athens;Roma~Rome;Cartago~Carthage
-O Farol de Alexandria ficava em qual país atual?|In which present-day country stood the Lighthouse of Alexandria?|Egito~Egypt;Grécia~Greece;Turquia~Turkey;Líbia~Libya
-O Colosso de Rodes representava qual deus?|Which god did the Colossus of Rhodes represent?|Hélio~Helios;Zeus;Apolo~Apollo;Posêidon~Poseidon
-Em que local ficava a estátua de Zeus, uma das maravilhas?|Where did the statue of Zeus, one of the wonders, stand?|Olímpia~Olympia;Delfos~Delphi;Atenas~Athens;Esparta~Sparta
-O Templo de Ártemis ficava em Éfeso, hoje em qual país?|The Temple of Artemis stood at Ephesus, now in which country?|Turquia~Turkey;Grécia~Greece;Egito~Egypt;Itália~Italy
-O Mausoléu de Halicarnasso foi construído para qual governante?|For which ruler was the Mausoleum at Halicarnassus built?|Mausolo~Mausolus;Dario~Darius;Ciro~Cyrus;Xerxes
-Quantas eram as maravilhas do mundo antigo?|How many wonders were there in the ancient world?|7;5;10;12
+Qual é a única das Sete Maravilhas do Mundo Antigo que ainda existe?|Which of the Seven Wonders of the Ancient World still exists?|Grande Pirâmide de Gizé~Great Pyramid of Giza;Colosso de Rodes~Colossus of Rhodes;Farol de Alexandria~Lighthouse of Alexandria;Mausoléu de Halicarnasso~Mausoleum at Halicarnassus|piramide;rodes;farol;mausoleu
+Onde ficavam, segundo a tradição, os Jardins Suspensos?|According to tradition, where were the Hanging Gardens?|Babilônia~Babylon;Atenas~Athens;Roma~Rome;Cartago~Carthage|jardins
+O Farol de Alexandria ficava em qual país atual?|In which present-day country stood the Lighthouse of Alexandria?|Egito~Egypt;Grécia~Greece;Turquia~Turkey;Líbia~Libya|farol
+O Colosso de Rodes representava qual deus?|Which god did the Colossus of Rhodes represent?|Hélio~Helios;Zeus;Apolo~Apollo;Posêidon~Poseidon|rodes
+Em que local ficava a estátua de Zeus, uma das maravilhas?|Where did the statue of Zeus, one of the wonders, stand?|Olímpia~Olympia;Delfos~Delphi;Atenas~Athens;Esparta~Sparta|zeus
+O Templo de Ártemis ficava em Éfeso, hoje em qual país?|The Temple of Artemis stood at Ephesus, now in which country?|Turquia~Turkey;Grécia~Greece;Egito~Egypt;Itália~Italy|artemis
+O Mausoléu de Halicarnasso foi construído para qual governante?|For which ruler was the Mausoleum at Halicarnassus built?|Mausolo~Mausolus;Dario~Darius;Ciro~Cyrus;Xerxes|mausoleu
+Quantas eram as maravilhas do mundo antigo?|How many wonders were there in the ancient world?|7;5;10;12|mundo-antigo
 
 #mar-moderno
-Qual país abriga Petra, a cidade esculpida na rocha?|Which country is home to Petra, the city carved into rock?|Jordânia~Jordan;Egito~Egypt;Síria~Syria;Israel
-Machu Picchu fica em qual país?|In which country is Machu Picchu?|Peru;Bolívia~Bolivia;Equador~Ecuador;Colômbia~Colombia
-Em que cidade fica o Cristo Redentor?|In which city is Christ the Redeemer?|Rio de Janeiro;São Paulo;Salvador;Brasília
-O Taj Mahal foi construído como túmulo para quem?|For whom was the Taj Mahal built as a tomb?|Mumtaz Mahal;Nur Jahan;Cleópatra~Cleopatra;Hatshepsut
-Chichén Itzá foi uma cidade de qual civilização?|Chichén Itzá was a city of which civilization?|Maia~Maya;Asteca~Aztec;Inca;Olmeca~Olmec
-O Coliseu fica em qual cidade?|In which city is the Colosseum?|Roma~Rome;Atenas~Athens;Milão~Milan;Nápoles~Naples
-A Grande Muralha fica em qual país?|In which country is the Great Wall?|China;Mongólia~Mongolia;Coreia do Sul~South Korea;Japão~Japan
+Qual país abriga Petra, a cidade esculpida na rocha?|Which country is home to Petra, the city carved into rock?|Jordânia~Jordan;Egito~Egypt;Síria~Syria;Israel|petra.jpg
+Machu Picchu fica em qual país?|In which country is Machu Picchu?|Peru;Bolívia~Bolivia;Equador~Ecuador;Colômbia~Colombia|machu-picchu.jpg
+Em que cidade fica o Cristo Redentor?|In which city is Christ the Redeemer?|Rio de Janeiro;São Paulo;Salvador;Brasília|cristo.jpg
+O Taj Mahal foi construído como túmulo para quem?|For whom was the Taj Mahal built as a tomb?|Mumtaz Mahal;Nur Jahan;Cleópatra~Cleopatra;Hatshepsut|taj-mahal.jpg
+Chichén Itzá foi uma cidade de qual civilização?|Chichén Itzá was a city of which civilization?|Maia~Maya;Asteca~Aztec;Inca;Olmeca~Olmec|chichen-itza.jpg
+O Coliseu fica em qual cidade?|In which city is the Colosseum?|Roma~Rome;Atenas~Athens;Milão~Milan;Nápoles~Naples|coliseu.jpg
+A Grande Muralha fica em qual país?|In which country is the Great Wall?|China;Mongólia~Mongolia;Coreia do Sul~South Korea;Japão~Japan|muralha.jpg
 Em que ano foram escolhidas as Novas Sete Maravilhas do Mundo?|In what year were the New Seven Wonders of the World chosen?|2007;1999;2015;1985
 
 #mar-natureza
-As Cataratas do Iguaçu ficam na fronteira do Brasil com qual país?|The Iguazu Falls lie on Brazil's border with which country?|Argentina;Paraguai~Paraguay;Uruguai~Uruguay;Bolívia~Bolivia
-A baía de Ha Long, famosa por rochedos de calcário, fica em qual país?|Ha Long Bay, famous for limestone karsts, is in which country?|Vietnã~Vietnam;Tailândia~Thailand;China;Filipinas~Philippines
-Os dragões-de-komodo vivem em ilhas de qual país?|Komodo dragons live on islands of which country?|Indonésia~Indonesia;Austrália~Australia;Filipinas~Philippines;Madagascar
-A Montanha da Mesa (Table Mountain) fica em qual cidade?|In which city is Table Mountain?|Cidade do Cabo~Cape Town;Joanesburgo~Johannesburg;Durban;Nairóbi~Nairobi
-O Monte Everest fica na fronteira entre quais países?|On the border of which countries does Mount Everest stand?|Nepal e China~Nepal and China;Índia e Paquistão~India and Pakistan;Butão e Índia~Bhutan and India;Nepal e Índia~Nepal and India
-A Grande Barreira de Corais fica na costa de qual país?|Off the coast of which country is the Great Barrier Reef?|Austrália~Australia;Indonésia~Indonesia;Filipinas~Philippines;Brasil~Brazil
-As Cataratas do Niágara ficam na fronteira dos EUA com qual país?|Niagara Falls lies on the US border with which country?|Canadá~Canada;México~Mexico;Cuba;Groenlândia~Greenland
-O Grand Canyon fica em qual estado americano?|In which US state is the Grand Canyon?|Arizona;Califórnia~California;Utah;Nevada
+As Cataratas do Iguaçu ficam na fronteira do Brasil com qual país?|The Iguazu Falls lie on Brazil's border with which country?|Argentina;Paraguai~Paraguay;Uruguai~Uruguay;Bolívia~Bolivia|iguacu.jpg
+A baía de Ha Long, famosa por rochedos de calcário, fica em qual país?|Ha Long Bay, famous for limestone karsts, is in which country?|Vietnã~Vietnam;Tailândia~Thailand;China;Filipinas~Philippines|ha-long.jpg
+Os dragões-de-komodo vivem em ilhas de qual país?|Komodo dragons live on islands of which country?|Indonésia~Indonesia;Austrália~Australia;Filipinas~Philippines;Madagascar|komodo.jpg
+A Montanha da Mesa (Table Mountain) fica em qual cidade?|In which city is Table Mountain?|Cidade do Cabo~Cape Town;Joanesburgo~Johannesburg;Durban;Nairóbi~Nairobi|montanha-mesa.jpg
+O Monte Everest fica na fronteira entre quais países?|On the border of which countries does Mount Everest stand?|Nepal e China~Nepal and China;Índia e Paquistão~India and Pakistan;Butão e Índia~Bhutan and India;Nepal e Índia~Nepal and India|everest.jpg
+A Grande Barreira de Corais fica na costa de qual país?|Off the coast of which country is the Great Barrier Reef?|Austrália~Australia;Indonésia~Indonesia;Filipinas~Philippines;Brasil~Brazil|corais.jpg
+As Cataratas do Niágara ficam na fronteira dos EUA com qual país?|Niagara Falls lies on the US border with which country?|Canadá~Canada;México~Mexico;Cuba;Groenlândia~Greenland|niagara.jpg
+O Grand Canyon fica em qual estado americano?|In which US state is the Grand Canyon?|Arizona;Califórnia~California;Utah;Nevada|grand-canyon.jpg
 
 #rel-mundo
 Qual é a religião com mais seguidores no mundo?|Which religion has the most followers in the world?|Cristianismo~Christianity;Islamismo~Islam;Hinduísmo~Hinduism;Budismo~Buddhism
