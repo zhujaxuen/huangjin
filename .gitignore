@@ -6,3 +6,4 @@ build/
 *.zip
 .DS_Store
 __pycache__/
+duelo/placar.json*
