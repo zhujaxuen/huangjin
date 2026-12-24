@@ -589,3 +589,15 @@ O Festival Chongyang, no 9º dia do 9º mês, homenageia principalmente quem?|Th
 O Ano-Novo Chinês sempre cai entre quais meses do calendário ocidental?|Chinese New Year always falls between which months of the Western calendar?|Fim de janeiro e meados de fevereiro~Late January and mid-February;Dezembro e janeiro~December and January;Março e abril~March and April;Fevereiro e março~February and March
 O Festival da Água, Ano-Novo do povo dai, acontece em qual mês?|The Water-Splashing Festival, the Dai New Year, takes place in which month?|Abril~April;Janeiro~January;Agosto~August;Outubro~October
 Qual é o nome oficial do feriado do Ano-Novo Chinês na China?|What is the official name of the Chinese New Year holiday in China?|Festa da Primavera~Spring Festival;Festa da Colheita~Harvest Festival;Festa do Dragão~Dragon Festival;Festa da Lua~Moon Festival
+
+#brasil-festas
+Em qual cidade os bois Garantido e Caprichoso se enfrentam todo ano, no fim de junho?|In which city do the Garantido and Caprichoso ox teams face off every year in late June?|Parintins;Manaus;Santarém;Boa Vista
+O Círio de Nazaré, uma das maiores procissões católicas do mundo, acontece em outubro em qual cidade?|The Círio de Nazaré, one of the largest Catholic processions in the world, takes place in October in which city?|Belém;Fortaleza;Recife;São Luís
+O Galo da Madrugada, bloco gigante do sábado de Carnaval, desfila em qual cidade?|Galo da Madrugada, a giant street parade on Carnival Saturday, takes place in which city?|Recife;Salvador;Rio de Janeiro;Belo Horizonte
+Qual cidade catarinense faz a Oktoberfest mais famosa do Brasil?|Which city in Santa Catarina hosts Brazil's most famous Oktoberfest?|Blumenau;Joinville;Florianópolis;Chapecó
+Campina Grande, que faz uma das maiores festas de São João do país, fica em qual estado?|Campina Grande, home to one of the country's biggest São João (June) festivals, is in which state?|Paraíba;Ceará;Alagoas;Piauí
+O tacacá, caldo quente com tucupi, goma e jambu, é típico de qual região?|Tacacá, a hot broth with tucupi, tapioca starch and jambu leaves, is typical of which region?|Norte~North;Nordeste~Northeast;Sul~South;Sudeste~Southeast
+O barreado, carne cozida por horas em panela de barro bem vedada, é tradição do litoral de qual estado?|Barreado, beef cooked for hours in a sealed clay pot, is a tradition of the coast of which state?|Paraná;Espírito Santo;São Paulo;Bahia
+O que a moqueca baiana leva e a capixaba não?|What goes into Bahian moqueca but not into the Espírito Santo version?|Dendê e leite de coco~Palm oil and coconut milk;Tomate e cebola~Tomato and onion;Coentro e alho~Cilantro and garlic;Peixe e limão~Fish and lime
+O bolinho do acarajé é feito com massa de quê?|What is the dough of acarajé fritters made from?|Feijão-fradinho~Black-eyed peas;Mandioca~Cassava;Milho~Corn;Grão-de-bico~Chickpeas
+Como se chama a bebida de erva-mate com água fria, muito popular em Mato Grosso do Sul?|What is the name of the yerba mate drink made with cold water, very popular in Mato Grosso do Sul?|Tereré;Chimarrão;Cajuína;Quentão
