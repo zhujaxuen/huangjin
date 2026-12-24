@@ -189,7 +189,7 @@ const ring=(q,t)=>{q=q.slice(0,-1);const h=q.length>>1;return dp(q.slice(0,h+1),
 const clean=(s,en)=>String(s||"").replace(/ (Prefecture|Province|State|Governorate|Region|Oblast|Department|County|Canton)$/i,"").replace(/^de /,"").replace(/^del /,"").trim();
 const key=x=>String(x).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"");
 const sl=t=>String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const rep=[];
+const rep=[];const ADM=require("./admfix.js");// nomes corrigidos e linhas sem nome fora
 const OVR={"US|District of Columbia":["Distrito de Columbia","District of Columbia",["dc","washington dc"]],"RU|Altay":["Krai de Altai","Altai Krai",[]],"RU|Gorno-Altay":["República de Altai","Altai Republic",[]],"RU|Moskovskaya":["Oblast de Moscou","Moscow Oblast",[]],"RU|Moskva":["Moscou","Moscow City",["moscow","moscovo"]],
 "AR|Buenos Aires":["Buenos Aires","Buenos Aires Province",[]],"AR|Ciudad de Buenos Aires":["Cidade de Buenos Aires","Buenos Aires City",["caba"]],"PE|Lima":["Lima","Lima Region",[]],"PE|Lima Province":["Província de Lima","Lima Province",[]],
 "UA|Kiev":["Oblast de Kiev","Kyiv Oblast",[]],"UA|Kiev City":["Kiev","Kyiv City",["kyiv"]],"KZ|Almaty":["Região de Almaty","Almaty Region",[]],"KZ|Almaty City":["Almaty","Almaty City",[]]};
@@ -215,13 +215,13 @@ for(const [iso,uPt,uEn,dePt,deEn,sPt,sEn,clip,regPt] of CFG){
  // regiões
  const rg=[...new Set(units.map(u=>u.p.region).filter(Boolean))];let useReg=regPt&&rg.length>=2&&rg.length<=8&&units.every(u=>u.p.region);
  const regs=useReg?rg.filter(x=>regPt[x]):[];if(useReg&&regs.length!==rg.length)useReg=false;
- const D=units.map(u=>{const d=pathOf(u.polys),b=u.polys[0].map(q=>pj(q[0],q[1])),xs=b.map(q=>q[0]),ys=b.map(q=>q[1]);
+ const D=ADM.fix(units.map(u=>{const d=pathOf(u.polys),b=u.polys[0].map(q=>pj(q[0],q[1])),xs=b.map(q=>q[0]),ys=b.map(q=>q[1]);
   const al=[u.nm,u.en,u.pt].concat(u.ex).filter(Boolean);const nmPt=u.pt,nmEn=u.en;
-  return[nmPt,al,useReg?rg.indexOf(u.p.region):0,1,d,nmEn,iso+"-"+key(u.nm),[Math.round((minv(xs)+maxv(xs))/2),Math.round((minv(ys)+maxv(ys))/2)],(maxv(xs)-minv(xs))<45&&(maxv(ys)-minv(ys))<45?1:0]});
+  return[nmPt,al,useReg?rg.indexOf(u.p.region):0,1,d,nmEn,iso+"-"+key(u.nm),[Math.round((minv(xs)+maxv(xs))/2),Math.round((minv(ys)+maxv(ys))/2)],(maxv(xs)-minv(xs))<45&&(maxv(ys)-minv(ys))<45?1:0]}));
  // nomes duplicados
  const seen={};D.forEach(r=>{const k=key(r[0]);seen[k]=(seen[k]||0)+1});const dup=Object.keys(seen).filter(k=>seen[k]>1);if(dup.length)rep.push(iso+": nomes repetidos "+dup.join(","));
  const ctx=D.map(r=>r[4]).join("");const id="adm-"+iso.toLowerCase();
- const meta={id,t:"p",name:[uPt[0].toUpperCase()+uPt.slice(1)+" "+dePt,uEn[0].toUpperCase()+uEn.slice(1)+" "+deEn],ph:["Digite um(a) "+sPt+"…","Type a "+sEn+"…"],lim:lim(D.length,7),reg:useReg?[rg.map(x=>regPt[x]),rg]:[[uPt[0].toUpperCase()+uPt.slice(1)],[uEn[0].toUpperCase()+uEn.slice(1)]],flatReg:useReg?0:1};
+ const meta={id,t:"p",name:[uPt[0].toUpperCase()+uPt.slice(1)+" "+dePt,uEn[0].toUpperCase()+uEn.slice(1)+" "+deEn],ph:[ADM.ph(sPt),"Type a "+sEn+"…"],lim:lim(D.length,7),reg:useReg?[rg.map(x=>regPt[x]),rg]:[[uPt[0].toUpperCase()+uPt.slice(1)],[uEn[0].toUpperCase()+uEn.slice(1)]],flatReg:useReg?0:1};
  out(id,"const D="+JSON.stringify(D)+";const CTX="+JSON.stringify(ctx)+";const VB=[0,0,"+W+","+H+"];const META="+JSON.stringify(meta)+";");
  const feat=["US","JP","CA","MX","AU","RU","AR","PY"].includes(iso);
  games.push({cc:iso.toLowerCase(),id,sec:"estados",slug:[sl(uPt.split(" ")[0])+"-"+sl(cr[0]),sl(uEn.split(" ")[0])+"-"+sl(cr[5])],name:meta.name,n:D.length,lim:meta.lim,type:"p",feat,

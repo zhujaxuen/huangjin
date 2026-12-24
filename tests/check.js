@@ -70,4 +70,11 @@ hl.length>=190&&hl.filter(r=>!(r[4]>0&&r[5]>0)).length<=2?ok("Maior ou menor: "+
  {const g=GXJ.find(x=>x.id==="q-sem-litoral");// post do blog = mesma contagem do jogo
   if(g)for(const u of["/aprender/blog/paises-sem-litoral/","/en/learn/blog/landlocked-countries/","/es/learn/blog/landlocked-countries/"]){const s=desc(u);k++;if(num(s)!==g.n)bad(u+": o post diz "+num(s)+" países sem litoral, mas o jogo tem "+g.n)}}
  ok(GXJ.length+" jogos: contagem dos dados = n; "+k+" descrições PT/EN/ES com o número certo")}
+// 8 toda região/capital/bandeira dos jogos tem nome (PT e EN), sem repetição e sem artigo solto ("da Kalmar"); sem nome, o jogo não dá para completar
+{const DD=path.join(__dirname,"..","data","gx");let k=0;
+ for(const f of fs.readdirSync(DD)){const c={};vm.createContext(c);vm.runInContext(fs.readFileSync(path.join(DD,f),"utf8")+";this.D=typeof D!=='undefined'?D:null",c);if(!c.D)continue;const seen=[new Set(),new Set()];
+  c.D.forEach((d,n)=>{k++;[d[0],d[5]].forEach((x,i)=>{if(!String(x||"").trim())bad(f+": item "+(n+1)+" ("+d[6]+") sem nome em "+(i?"EN":"PT"));else if(seen[i].has(x))bad(f+": nome repetido: "+x);seen[i].add(x)});
+   if(/^(da|do|das|dos) /.test(d[0]))bad(f+": nome começa com artigo: "+d[0])})}
+ const A=path.join(ROOT,"assets","es");for(const f of fs.readdirSync(A).filter(f=>/^gx-/.test(f))){const m=fs.readFileSync(path.join(A,f),"utf8").match(/"ph":\["[^"]*","(Type [^"]*)"/);const g=fs.readFileSync(path.join(A,f),"utf8").match(/"reg":\[\[[^\]]*\],\[[^\]]*"((?:States|Provinces|Regions|Departments|Prefectures|Cantons|Counties|Districts|Governorates|Voivodeships)[^"]*)"/);if(g)bad("es/"+f+": grupo sem espanhol (RGn em lib/es-site.js): "+g[1]);if(m)bad("es/"+f+": campo sem espanhol (data/es-client.json): "+m[1])}
+ ok(k+" itens dos jogos com nome em PT e EN")}
 console.log(fail?"\n"+fail+" problema(s)":"\nTudo certo.");process.exit(fail?1:0);
