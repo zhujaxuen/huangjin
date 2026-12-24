@@ -70,4 +70,12 @@ hl.length>=190&&hl.filter(r=>!(r[4]>0&&r[5]>0)).length<=2?ok("Maior ou menor: "+
  {const g=GXJ.find(x=>x.id==="q-sem-litoral");// post do blog = mesma contagem do jogo
   if(g)for(const u of["/aprender/blog/paises-sem-litoral/","/en/learn/blog/landlocked-countries/","/es/learn/blog/landlocked-countries/"]){const s=desc(u);k++;if(num(s)!==g.n)bad(u+": o post diz "+num(s)+" países sem litoral, mas o jogo tem "+g.n)}}
  ok(GXJ.length+" jogos: contagem dos dados = n; "+k+" descrições PT/EN/ES com o número certo")}
+// 7 capitais: a capital oficial (world-countries) tem de ser aceita nos jogos de capitais, e nenhuma capital antiga aparece no mapa
+{const WC={};require("world-countries").forEach(c=>WC["cap-"+c.cca2.toLowerCase()]=c.capital);const key=x=>String(x).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"");
+ const SKIP=["City of San Marino"],OLD={"cap-bi":"Bujumbura","cap-za":"Cape Town","cap-kz":"Nur-Sultan"},dir=path.join(__dirname,"..","data","gx");let k=0;
+ for(const f of fs.readdirSync(dir)){const m=fs.readFileSync(path.join(dir,f),"utf8").match(/const D=(\[[\s\S]*?\]);/);if(!m||!/"cap-[a-z]{2}"/.test(m[1]))continue;
+  for(const d of JSON.parse(m[1])){const c=WC[d[6]];if(!c)continue;k++;const has=[d[0],d[5],...d[1]].map(key);
+   c.forEach(x=>{if(!SKIP.includes(x)&&!has.includes(key(x)))bad(f+": "+d[0]+" ("+d[6]+") não aceita a capital "+x)});
+   if(OLD[d[6]]&&d[5]===OLD[d[6]])bad(f+": "+d[6]+" ainda mostra a capital antiga "+d[5])}}
+ ok(k+" capitais dos jogos aceitam a capital oficial")}
 console.log(fail?"\n"+fail+" problema(s)":"\nTudo certo.");process.exit(fail?1:0);
