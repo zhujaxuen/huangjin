@@ -28,8 +28,8 @@ Nome provisório. Roda só neste computador e **não faz parte do site** (o `bui
 - Abre segunda à 0h e fecha domingo às 23h59 (Brasília). Voto, palpite sobre o próprio estado e só então o mapa. Um voto por jogador, sem troca. Menos de 20 votos ou empate = cinza.
 - Os votos do protótipo são sorteados (`urna` em `servidor.js`): **apagar isso antes de ir ao ar**.
 
-## Anúncio
-- Um banner no fim da página (início, resultado, guerra, ranking, votação), longe dos botões. Nenhum durante o duelo. O AdSense proíbe recarregar anúncio sozinho e obrigar a ver anúncio antes do jogo.
+## Dinheiro
+- Sem anúncios (decisão do usuário, dez/2026). O site vai ao ar só com o link de doação.
 
 ## Falta para ir ao ar
 Servidor na Cloudflare, reconexão de quem perde o sinal, barrar robôs e abas duplicadas, treino com robô fora do ranking, impedir voto repetido (hoje basta limpar o navegador), textos em EN e ES (se for o caso), página de Privacidade atualizada, nome definitivo.
