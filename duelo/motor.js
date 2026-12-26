@@ -1,5 +1,5 @@
 // Regras do duelo, sem nada de rede: perguntas, pontos, rating, robô e a guerra das divisas.
-// É de propósito separado do servidor: na hora de ir para a Cloudflare, só o servidor.js muda.
+// Fila, salas e placar ficam em nucleo.js; a rede, em servidor.js (aqui) e worker.mjs (Cloudflare).
 const D=require("./dados.json");
 const T=8000,N=5; // 8 s por pergunta, 5 perguntas
 const MODOS={

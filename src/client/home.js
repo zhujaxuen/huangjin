@@ -39,6 +39,8 @@ function home(){D_=typeof D!=="undefined"?D:[];const root=$("cards");if(!root)re
  const main=el("div","hm-main"),rail=el("aside","hm-rail");root.appendChild(main);root.appendChild(rail);
  // tema da semana
  main.appendChild(weekHero("a"));
+ // duelo de estados: só em português e só com o servidor no ar (data/site.json, duelo.url)
+ if(HM.duel){const d=el("a","hero duel"),l=el("div","dd"),r=el("div","dr"),w=el("div","drow");d.href=HM.duel;l.appendChild(el("b","","Ao vivo"));l.appendChild(el("span","","Duelo"));r.appendChild(el("h3","","Seu estado contra o deles"));r.appendChild(el("p","","Você e alguém de outro estado respondem às mesmas 5 perguntas, com 8 segundos cada. Quem vence empurra a divisa no mapa do Brasil."));w.appendChild(el("span","go","Duelar →"));r.appendChild(w);d.appendChild(l);d.appendChild(r);main.appendChild(d)}
  const nws=HM.games.filter(x=>x.w);if(nws.length){main.appendChild(secH(t("nw2")));const ng=el("div","gcs");nws.slice(0,3).forEach(x=>ng.appendChild(card(x)));main.appendChild(ng)}
  // progresso
  const S=stats(),pg=el("div","prog");[[S.plays,"games"],[S.st,"streak"],[S.bd,"badges"],[S.rec,"records"],[(()=>{let d=0;try{d=Object.keys(JSON.parse(localStorage.getItem("xp")||"{}").done||{}).length}catch(e){}let L=0;while(5*(L+1)*(L+2)/2<=d)L++;return L})(),"level"]].forEach(x=>{const b=el("div","pb");b.appendChild(el("b","",x[0]));b.appendChild(el("span","",t(x[1])));pg.appendChild(b)});
@@ -58,7 +60,7 @@ function home(){D_=typeof D!=="undefined"?D:[];const root=$("cards");if(!root)re
  // aprender
  main.appendChild(secH(t("learn")));const lg=el("div","tiles learn");[["ids","idd",U.idiomas||U.learn],["b","bd",U.blogh||U.learn],["f","fd",U.mandarim||U.hsk||U.learn]].forEach(x=>{const a=el("a","tile lt");a.href=x[2]||"/";a.appendChild(el("h3","",t(x[0])));a.appendChild(el("p","",t(x[1])));lg.appendChild(a)});main.appendChild(lg);
  // lateral
- const row0=D_.length?D_[(Math.imul(dayN(0),40503)>>>0)%D_.length]:null;
+ const row0=window.PODAY?D_.find(r=>r[6]===PODAY()[0]):null;
  if(row0){const p=el("div","rc pod");p.appendChild(el("h4","",t("pod")));const f=flag(row0[6]);p.appendChild(f);p.appendChild(el("h3","",en?row0[5]:row0[0]));const sl=typeof ATLAS!=="undefined"&&ATLAS.find(a=>a[0]===row0[6]);const a=el("a","more",t("atlas"));a.href=(U.countries||"/")+(sl?(en?sl[4]:sl[3])+"/":"");p.appendChild(a);rail.appendChild(p)}
  const hc=el("a","rc rl");hc.href=U.hl||"/";hc.appendChild(el("h3","",t("hl")));hc.appendChild(el("p","",t("hld")));rail.appendChild(hc);
  rail.appendChild(ad("v","rail"));

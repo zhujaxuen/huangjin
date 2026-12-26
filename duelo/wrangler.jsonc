@@ -1,0 +1,10 @@
+// Configuração da Cloudflare. Nome provisório. Enviar só com autorização do dono do site.
+{
+ "name": "divisa",
+ "main": "worker.mjs",
+ "compatibility_date": "2026-12-01",
+ "assets": { "directory": "./nuvem", "binding": "ASSETS", "run_worker_first": ["/ws", "/figura/*", "/bandeiras/*"] },
+ "durable_objects": { "bindings": [{ "name": "ARENA", "class_name": "Arena" }] },
+ "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Arena"] }],
+ "observability": { "enabled": true }
+}

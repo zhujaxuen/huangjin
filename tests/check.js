@@ -85,4 +85,7 @@ hl.length>=190&&hl.filter(r=>!(r[4]>0&&r[5]>0)).length<=2?ok("Maior ou menor: "+
    if(/^(da|do|das|dos) /.test(d[0]))bad(f+": nome começa com artigo: "+d[0])})}
  const A=path.join(ROOT,"assets","es");for(const f of fs.readdirSync(A).filter(f=>/^gx-/.test(f))){const m=fs.readFileSync(path.join(A,f),"utf8").match(/"ph":\["[^"]*","(Type [^"]*)"/);const g=fs.readFileSync(path.join(A,f),"utf8").match(/"reg":\[\[[^\]]*\],\[[^\]]*"((?:States|Provinces|Regions|Departments|Prefectures|Cantons|Counties|Districts|Governorates|Voivodeships)[^"]*)"/);if(g)bad("es/"+f+": grupo sem espanhol (RGn em lib/es-site.js): "+g[1]);if(m)bad("es/"+f+": campo sem espanhol (data/es-client.json): "+m[1])}
  ok(k+" itens dos jogos com nome em PT e EN")}
+// 9 duelo de estados: só aparece com endereço em data/site.json, e nunca em EN e ES (o servidor é só em português)
+{const due=process.env.DUELO||(JSON.parse(fs.readFileSync(path.join(__dirname,"..","data","site.json"),"utf8")).duelo||{}).url,tem=p=>/"duel":|Duelo de estados/.test(fs.readFileSync(path.join(ROOT,p,"index.html"),"utf8"));
+ if(tem("")!==!!due||tem("en")||tem("es"))bad("entrada do duelo fora do lugar");else ok("entrada do duelo "+(due?"ligada só em português":"desligada"))}
 console.log(fail?"\n"+fail+" problema(s)":"\nTudo certo.");process.exit(fail?1:0);
