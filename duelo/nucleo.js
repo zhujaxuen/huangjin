@@ -56,7 +56,7 @@ function cria({sql,site,rapido=1}){
  function guerra(){const c={},b={};G.dono.forEach((u,i)=>{c[u]=(c[u]||0)+1;const o=M.D.hex[i][2];b[o]=(b[o]||0)+1});return{dono:G.dono.map(u=>UFS.indexOf(u)),ufs:UFS,saldo:UFS.map(u=>({uf:u,q:c[u]||0,s:(c[u]||0)-b[u]})).sort((a,b)=>b.s-a.s),noites:G.noites.slice(0,6)}}
  // ================= O Brasil decide (votação da semana)
  const POP={SP:44,MG:21,RJ:16,BA:14,PR:11,RS:11,PE:9,CE:9,PA:8,SC:8,GO:7,MA:7,AM:4,ES:4,PB:4,RN:3,MT:4,AL:3,PI:3,DF:3,MS:3,SE:2,RO:2,TO:2,AC:1,AP:1,RR:1},urnas={};
- function urna(id){if(urnas[id])return urnas[id];let v=le("urna:"+id);if(!v){const n=Q.pergunta(id).o.length;v={};
+ function urna(id){if(urnas[id])return urnas[id];const n=Q.pergunta(id).o.length;let v=le("urna:"+id);if(v&&!site&&v.SP.length!==n){v=null;sql("DELETE FROM voto WHERE sem=?",id)} /* protótipo: as opções mudaram, sorteia de novo */if(!v){v={};
    if(site)for(const u of UFS)v[u]=Array(n).fill(0);
    else{const s=Q.semana(agora()),corre=s.id===id?Math.max(.15,(agora()-s.ini)/(7*Q.DIA)):1;for(const u of UFS){const f=Array.from({length:n},()=>Math.random()**1.5+.08),t=f.reduce((a,b)=>a+b),q=POP[u]*14*corre*(.8+Math.random()*.4);v[u]=f.map(x=>Math.round(q*x/t))}grava("urna:"+id,v)}}return urnas[id]=v} // fora do site: votos de exemplo, sorteados
  const votoDe=(sem,j)=>sql("SELECT op,palpite,uf FROM voto WHERE sem=? AND id=?",sem,j.id)[0];
