@@ -2,8 +2,7 @@
 // dos 9 países grandes que o Natural Earth 50m divide (domínio público): EUA, Canadá, Brasil, Rússia, China,
 // Austrália, Índia, Indonésia e África do Sul. Crimeia e Sebastopol ficam com a Ucrânia (como no mapa-múndi).
 // Uso: node tools/visit.js /caminho/ne_50m_admin_1_states_provinces.geojson
-// nomes corrigidos (o Natural Earth traz "do Tibete", "Sujuão"…): português com o pinyin entre parênteses
-const NMO={"cn-xz":["Tibete (Xizang)","Tibet (Xizang)","Tíbet (Xizang)"],"cn-bj":["Pequim (Beijing)","Beijing","Pekín (Beijing)"],"cn-sh":["Xangai (Shanghai)","Shanghai","Shanghái"],"cn-sc":["Sichuan","Sichuan","Sichuan"],"cn-xj":["Xinjiang","Xinjiang","Xinjiang"]};
+// nomes corrigidos: tabela em tools/visitfix.js
 const fs=require("fs"),R=p=>__dirname+"/../"+p;
 const G=JSON.parse(fs.readFileSync(process.argv[2],"utf8"));
 const W=new Function(fs.readFileSync(R("data/world.js"),"utf8")+";return{D,VB}")();
@@ -27,11 +26,11 @@ W.D.forEach(r=>{const cc=r[6];out.push([cc,r[0],r[5],esN(cc,r[5]),SUB.has(cc)?""
 let nSub=0;G.features.forEach(f=>{const p=f.properties,cc=(p.iso_a2||"").toLowerCase();if(!SUB.has(cc))return;if(/^UA-/.test(p.iso_3166_2||""))return;
  const polys=f.geometry.type==="Polygon"?[f.geometry.coordinates]:f.geometry.coordinates;
  let rings=polys.map(pl=>ring(pl[0].map(pj),0.35)).filter(r=>r.length>2);const big=rings.reduce((m,r)=>Math.max(m,area(r)),0);rings=rings.filter(r=>area(r)>Math.min(0.4,big*0.5));
- const en=p.name_en||p.name,id=(p.iso_3166_2||cc+"-"+nSub).toLowerCase(),o=NMO[id];out.push([id,o?o[0]:p.name_pt||en,o?o[1]:en,o?o[2]:p.name_es||en,path(rings),cc,0]);nSub++});
+ const en=p.name_en||p.name,id=(p.iso_3166_2||cc+"-"+nSub).toLowerCase();out.push([id,p.name_pt||en,en,p.name_es||en,path(rings),cc,0]);nSub++});
 // Macau: só na lista das províncias da China (como ponto), não como país (pedido do usuário)
 {const w10=require("world-atlas/countries-10m.json"),tc=require("topojson-client"),K=2000/360,f=tc.feature(w10,w10.objects.countries).features.find(f=>f.id==="446");
  const g=f.geometry,P=g.type==="Polygon"?[g.coordinates]:g.coordinates,r1=v=>Math.round(v*10)/10;
  const d=P.map(pl=>{const q=pl[0].map(([lo,la])=>[r1((lo+180)*K),r1((84-la)*K)]);let x=q[0][0],y=q[0][1],s="";for(let i=1;i<q.length;i++){const dx=r1(q[i][0]-x),dy=r1(q[i][1]-y);if(!dx&&!dy)continue;s+=" "+dx+" "+dy;x=r1(x+dx);y=r1(y+dy)}return"M"+q[0][0]+" "+q[0][1]+"l"+s.trim().replace(/ -/g,"-")+"z"}).join("");
  out.push(["cn-mo","Macau","Macao","Macao",d,"cn",0])}// contorno real (world-atlas 10m), sem bolinha
-fs.writeFileSync(R("data/visit.js"),"// gerado por tools/visit.js\nconst VB="+JSON.stringify(W.VB)+";const V="+JSON.stringify(out)+";\n");
+fs.writeFileSync(R("data/visit.js"),"// gerado por tools/visit.js\nconst VB="+JSON.stringify(W.VB)+";const V="+JSON.stringify(require("./visitfix.js").fix(out))+";\n");
 console.log("países",W.D.length,"estados",nSub,"KB",Math.round(fs.statSync(R("data/visit.js")).size/1024));

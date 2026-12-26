@@ -85,7 +85,14 @@ hl.length>=190&&hl.filter(r=>!(r[4]>0&&r[5]>0)).length<=2?ok("Maior ou menor: "+
    if(/^(da|do|das|dos) /.test(d[0]))bad(f+": nome começa com artigo: "+d[0])})}
  const A=path.join(ROOT,"assets","es");for(const f of fs.readdirSync(A).filter(f=>/^gx-/.test(f))){const m=fs.readFileSync(path.join(A,f),"utf8").match(/"ph":\["[^"]*","(Type [^"]*)"/);const g=fs.readFileSync(path.join(A,f),"utf8").match(/"reg":\[\[[^\]]*\],\[[^\]]*"((?:States|Provinces|Regions|Departments|Prefectures|Cantons|Counties|Districts|Governorates|Voivodeships)[^"]*)"/);if(g)bad("es/"+f+": grupo sem espanhol (RGn em lib/es-site.js): "+g[1]);if(m)bad("es/"+f+": campo sem espanhol (data/es-client.json): "+m[1])}
  ok(k+" itens dos jogos com nome em PT e EN")}
-// 9 duelo de estados: só aparece com endereço em data/site.json, e nunca em EN e ES (o servidor é só em português)
+// 9 "Países que visitei": estados com nome inteiro e sem repetição dentro do país (PT/EN/ES), e em PT iguais aos dos jogos de estados
+{const c={};vm.createContext(c);vm.runInContext(fs.readFileSync(path.join(__dirname,"..","data","visit.js"),"utf8")+";this.V=V",c);const LN=["PT","EN","ES"],seen=new Set();
+ c.V.forEach(r=>[1,2,3].forEach(i=>{const n=String(r[i]||"").trim(),k=i+"|"+r[5]+"|"+n;if(!n)bad("visitados: "+r[0]+" sem nome em "+LN[i-1]);else if(seen.has(k))bad("visitados: nome repetido em "+(r[5]||"países")+" ("+LN[i-1]+"): "+n);seen.add(k);
+  if(/^(Federal|Judaico|Jewish)$|^Estado de (?!l)|^(da|do|das|dos) /.test(n)&&r[5])bad("visitados: "+r[0]+" com nome cortado ou com prefixo ("+LN[i-1]+"): "+n)}));
+ let k=0;for(const cc of new Set(c.V.map(r=>r[5]).filter(Boolean))){const f=path.join(__dirname,"..","data","gx","adm-"+cc+".js");if(!fs.existsSync(f))continue;const g={};vm.createContext(g);vm.runInContext(fs.readFileSync(f,"utf8")+";this.D=D",g);
+  const pt={};g.D.forEach(d=>pt[d[5]]=d[0]);c.V.filter(r=>r[5]===cc&&pt[r[2]]).forEach(r=>{k++;if(pt[r[2]]!==r[1])bad("visitados: "+r[0]+" é “"+r[1]+"”, mas no jogo de estados é “"+pt[r[2]]+"”")})}
+ ok(c.V.length+" nomes em Países que visitei, "+k+" iguais aos dos jogos de estados")}
+// 10 duelo de estados: só aparece com endereço em data/site.json, e nunca em EN e ES (o servidor é só em português)
 {const due=process.env.DUELO||(JSON.parse(fs.readFileSync(path.join(__dirname,"..","data","site.json"),"utf8")).duelo||{}).url,tem=p=>/"duel":|Duelo de estados/.test(fs.readFileSync(path.join(ROOT,p,"index.html"),"utf8"));
  if(tem("")!==!!due||tem("en")||tem("es"))bad("entrada do duelo fora do lugar");else ok("entrada do duelo "+(due?"ligada só em português":"desligada"))}
 console.log(fail?"\n"+fail+" problema(s)":"\nTudo certo.");process.exit(fail?1:0);
