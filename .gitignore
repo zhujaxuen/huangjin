@@ -9,3 +9,4 @@ __pycache__/
 duelo/placar*
 duelo/nuvem/
 duelo/.wrangler/
+data/local.json

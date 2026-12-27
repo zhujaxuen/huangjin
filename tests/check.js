@@ -70,6 +70,11 @@ hl.length>=190&&hl.filter(r=>!(r[4]>0&&r[5]>0)).length<=2?ok("Maior ou menor: "+
  {const g=GXJ.find(x=>x.id==="q-sem-litoral");// post do blog = mesma contagem do jogo
   if(g)for(const u of["/aprender/blog/paises-sem-litoral/","/en/learn/blog/landlocked-countries/","/es/learn/blog/landlocked-countries/"]){const s=desc(u);k++;if(num(s)!==g.n)bad(u+": o post diz "+num(s)+" países sem litoral, mas o jogo tem "+g.n)}}
  ok(GXJ.length+" jogos: contagem dos dados = n; "+k+" descrições PT/EN/ES com o número certo")}
+// 6b fichas do Atlas: capital e população nos 3 idiomas
+{const nt=(p,lb)=>{let k=0;const base=path.join(ROOT,p);for(const d of fs.readdirSync(base)){const f=path.join(base,d,"index.html");if(!fs.existsSync(f))continue;k++;const h=fs.readFileSync(f,"utf8");
+   if(!/<dt>Capital<\/dt><dd><span>[^<]+<\/span>/.test(h))bad("/"+p+"/"+d+"/: ficha sem capital");if(!new RegExp("<dt>"+lb+"</dt><dd><span>[\\d.,]+ [^<]+</span>").test(h))bad("/"+p+"/"+d+"/: ficha sem população")}return k};
+ const a=nt("paises","População"),b=nt("en/countries","Population"),c=nt("es/countries","Población");
+ a>=190&&a===b&&b===c?ok(a+" fichas de países com capital e população (PT, EN e ES)"):bad("fichas de países: "+[a,b,c].join("/"))}
 // 7 capitais: a capital oficial (world-countries) tem de ser aceita nos jogos de capitais, e nenhuma capital antiga aparece no mapa
 {const WC={};require("world-countries").forEach(c=>WC["cap-"+c.cca2.toLowerCase()]=c.capital);const key=x=>String(x).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"");
  const SKIP=["City of San Marino"],OLD={"cap-bi":"Bujumbura","cap-za":"Cape Town","cap-kz":"Nur-Sultan"},dir=path.join(__dirname,"..","data","gx");let k=0;
@@ -93,6 +98,12 @@ hl.length>=190&&hl.filter(r=>!(r[4]>0&&r[5]>0)).length<=2?ok("Maior ou menor: "+
   const pt={};g.D.forEach(d=>pt[d[5]]=d[0]);c.V.filter(r=>r[5]===cc&&pt[r[2]]).forEach(r=>{k++;if(pt[r[2]]!==r[1])bad("visitados: "+r[0]+" é “"+r[1]+"”, mas no jogo de estados é “"+pt[r[2]]+"”")})}
  ok(c.V.length+" nomes em Países que visitei, "+k+" iguais aos dos jogos de estados")}
 // 10 duelo de estados: só aparece com endereço em data/site.json, e nunca em EN e ES (o servidor é só em português)
-{const due=process.env.DUELO||(JSON.parse(fs.readFileSync(path.join(__dirname,"..","data","site.json"),"utf8")).duelo||{}).url,tem=p=>/"duel":|Duelo de estados/.test(fs.readFileSync(path.join(ROOT,p,"index.html"),"utf8"));
+{const due=require("../lib/ads.js").DUE,tem=p=>/"duel":|Duelo de estados/.test(fs.readFileSync(path.join(ROOT,p,"index.html"),"utf8"));
  if(tem("")!==!!due||tem("en")||tem("es"))bad("entrada do duelo fora do lugar");else ok("entrada do duelo "+(due?"ligada só em português":"desligada"))}
+// 11 página de cada país: mapa "Onde fica", jogos com link que existe, nenhum idioma ou moeda só com o código
+{let k=0,g=0;const loc={};for(const p of["paises","en/countries","es/countries"])for(const d of fs.readdirSync(path.join(ROOT,p))){const f=path.join(ROOT,p,d,"index.html");if(!fs.existsSync(f))continue;const h=fs.readFileSync(f,"utf8"),w="/"+p+"/"+d+"/",m=h.match(/class="where" data-src="([^"]+)" data-c="(\w+)"/);k++;
+  if(!m)bad(w+": sem o mapa Onde fica");else{const j=loc[m[1]]=loc[m[1]]||JSON.parse(fs.readFileSync(path.join(ROOT,m[1]),"utf8"));if(!j.c.some(r=>r[0]===m[2]))bad(w+": o país não está no mapa "+m[1])}
+  const dl=(h.match(/<dl class="facts">[\s\S]*?<\/dl>/)||[""])[0];(dl.match(/<dt>(?:Idiomas|Languages|Moneda|Moeda|Currency)<\/dt><dd>[^<]*/g)||[]).forEach(x=>x.replace(/.*<dd>/,"").split(", ").forEach(q=>{if(!q||/^[a-z]{3}$/.test(q)&&q!=="lao"||/^[A-Z]{3}$/.test(q))bad(w+": código sem nome: "+q)}));
+  const ps=h.slice(h.indexOf('<dl class="facts">'),h.indexOf("</article>")),u=[...ps.matchAll(/href="(\/[^"?#]*)/g)].map(x=>x[1]);const q=(ps.match(/class="qc"/g)||[]).length;g+=q;if(q<6)bad(w+": só "+q+" jogos");u.forEach(x=>{if(!fs.existsSync(path.join(ROOT,x,"index.html")))bad(w+": link quebrado "+x)})}
+ ok(k+" páginas de países com mapa e jogos ("+g+" links de jogos)")}
 console.log(fail?"\n"+fail+" problema(s)":"\nTudo certo.");process.exit(fail?1:0);
