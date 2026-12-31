@@ -71,7 +71,7 @@ Antes de decidir: checar domínio (.com.br e .com), redes sociais, INPI, pronún
 - Variáveis do build: `SITE_URL=https://seudominio.com` (canonical, sitemap, prévia) e `ADSENSE=ca-pub-…`. No PowerShell: `$env:SITE_URL="https://seudominio.com"; npm run build`.
 - `data/site.json`: `giscus` (comentários), `adsense.slots`, `quizSubmit.url` (ex.: Formspree), `partner` (cartão "Leitura de fora" no blog).
 - GitHub Pages (prévia): `.github/workflows/pages.yml` roda os testes, ajusta endereços para `/huangjin/` (`tools/base.js`) e publica com `noindex`. Site definitivo: Cloudflare Pages com domínio próprio (o Pages do GitHub não permite uso comercial).
-- Dados: `sh tools/fetch-data.sh` e a ordem do CLAUDE.md (`aliases → world → gx → ck → passports`). Fontes: Natural Earth (domínio público), world-countries (ODbL), flag-icons (MIT), passport-index-dataset (MIT).
+- Dados: `sh tools/fetch-data.sh` e a ordem do CLAUDE.md (`aliases → world → gx → ck → passports`). Fontes: Natural Earth (domínio público), world-countries (ODbL), bandeiras do world-countries (Wikimedia, domínio público; a do Afeganistão vem do flag-icons, MIT), passport-index-dataset (MIT).
 - Espanhol: gerado de `/en/` (`lib/es-site.js`, `lib/es.js`, `data/es-*.json`); textos sem tradução caem para o inglês (`data/es-missing.json`); tradução por IA, precisa de revisão nativa.
 
 ## 9. Riscos e cuidados

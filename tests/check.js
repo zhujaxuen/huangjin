@@ -75,6 +75,16 @@ hl.length>=190&&hl.filter(r=>!(r[4]>0&&r[5]>0)).length<=2?ok("Maior ou menor: "+
    if(!/<dt>Capital<\/dt><dd><span>[^<]+<\/span>/.test(h))bad("/"+p+"/"+d+"/: ficha sem capital");if(!new RegExp("<dt>"+lb+"</dt><dd><span>[\\d.,]+ [^<]+</span>").test(h))bad("/"+p+"/"+d+"/: ficha sem população")}return k};
  const a=nt("paises","População"),b=nt("en/countries","Population"),c=nt("es/countries","Población");
  a>=190&&a===b&&b===c?ok(a+" fichas de países com capital e população (PT, EN e ES)"):bad("fichas de países: "+[a,b,c].join("/"))}
+// 6d bandeiras: proporção oficial (src/flags), sem voltar ao pacote que redesenha tudo em 4:3
+{const r=JSON.parse(fs.readFileSync(path.join(__dirname,"../data/flag-ratio.json"),"utf8")),cs=JSON.parse(fs.readFileSync(path.join(__dirname,"../data/data2.json"),"utf8")).map(d=>d[6]);let k=0;
+ for(const c of cs){const f=path.join(ROOT,"flags",c+".svg");if(!r[c]||!fs.existsSync(f)){bad("bandeira faltando: "+c);continue}const s=fs.readFileSync(f,"utf8"),m=s.match(/<svg width="([\d.]+)" height="([\d.]+)"/);if(!m||Math.abs(m[1]/m[2]-r[c])>.01||/<title|<!--/.test(s))bad("bandeira fora do padrão (rode node tools/flags.js): "+c);k++}
+ if(r.br!==1.429||r.ch!==1||r.ec!==1.5)bad("proporção das bandeiras não é a oficial");ok(k+" bandeiras na proporção oficial")}
+// 6c idiomas: oficiais e falados (lib/idiomas.js) nas páginas dos 3 idiomas
+{const I=require("../lib/idiomas.js"),pg=u=>fs.readFileSync(path.join(ROOT,u,"index.html"),"utf8"),tem=(u,...x)=>{const h=pg(u);x.forEach(t=>{if(!h.includes(t))bad("/"+u+"/: faltou no quadro de idiomas: "+t)})};
+ const falta=JSON.parse(fs.readFileSync(path.join(__dirname,"../data/data2.json"),"utf8")).filter(d=>!I.L[d[6]]).map(d=>d[6]);if(falta.length)bad("países sem idioma em lib/idiomas.js: "+falta.join(", "));
+ if(I.L.br.of.join()!=="por"||I.L.br.tb.length)bad("Brasil: só português (decisão do usuário)");
+ tem("paises/zambia","<dt>Idioma oficial</dt><dd><span>inglês</span>","<dt>Também se fala</dt><dd><span>bemba, ");tem("en/countries/bolivia","<dt>Official languages</dt>","and 33 more");tem("es/countries/zambia","<dt>También se habla</dt><dd><span>bemba, ");
+ ok(Object.keys(I.L).length+" países com idiomas oficiais e falados")}
 // 7 capitais: a capital oficial (world-countries) tem de ser aceita nos jogos de capitais, e nenhuma capital antiga aparece no mapa
 {const WC={};require("world-countries").forEach(c=>WC["cap-"+c.cca2.toLowerCase()]=c.capital);const key=x=>String(x).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"");
  const SKIP=["City of San Marino"],OLD={"cap-bi":"Bujumbura","cap-za":"Cape Town","cap-kz":"Nur-Sultan"},dir=path.join(__dirname,"..","data","gx");let k=0;

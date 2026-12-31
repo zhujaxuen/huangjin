@@ -37,14 +37,26 @@ function corrige(q,r){ // r={ms,x,y} ou {ms,o}
  if(q.tipo==="op"){const ok=r.o===q.certa;return{pts:ok?Math.round(tempo(r.ms)):0,ok,o:r.o,ms:r.ms}}
  const d=km(ll(q.tipo,r.x,r.y),q.alvo);return{pts:Math.round(tempo(r.ms)*mira(q.tipo,d)),km:Math.round(d),x:r.x,y:r.y,ms:r.ms}}
 const gabarito=q=>q.tipo==="op"?{certa:q.certa,nome:q.nome}:{xy:xy(q.tipo,...q.alvo).map(v=>+v.toFixed(1)),nome:q.nome};
-// ---- robô: erra e demora parecido com gente
+// ---- robô: quatro níveis; sabe a resposta e erra por sorteio
 const normal=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random());
 const BOTS=["Caju","Pequi","Umbu","Jabuticaba","Açaí","Cupuaçu","Pitanga","Graviola","Bacuri","Cajá","Goiaba","Mangaba"];
-function robo(q){const ms=Math.min(7600,Math.max(1300,3600+normal()*1300));
- if(q.tipo==="op")return{ms,o:Math.random()<[.92,.8,.62][q.dif||0]?q.certa:Math.floor(Math.random()*4)};
- const med=q.pub.sub?300:220,d=med*Math.exp(normal()*.9),a=Math.random()*6.2832;
+// níveis (decisão do usuário): erra = parte das perguntas que ele erra, em média; ms = tempo típico de resposta; km = mira no mapa quando acerta; longe = distância quando erra.
+// peso = quanto o erro se concentra nas difíceis (fáceis, médias, difíceis). O "deus" só erra nas difíceis, e nem sempre.
+const NIVEIS={
+ facil:{n:"Fácil",erra:.40,ms:4700,km:110,longe:[350,1000],peso:[.6,1,1.5],r:900},
+ medio:{n:"Médio",erra:.25,ms:3800,km:70,longe:[300,900],peso:[.4,1,1.7],r:1150},
+ dificil:{n:"Difícil",erra:.10,ms:2900,km:35,longe:[250,700],peso:[.2,.8,2],r:1450},
+ deus:{n:"Deus",erra:.05,ms:2100,km:15,longe:[200,500],peso:[0,0,1],r:1800}};
+const difi=q=>q.tipo==="op"?q.dif||0:q.pub.sub?(q.tam>=100000?0:q.tam>=25000?1:2):q.tam>=500000?0:q.tam>=200000?1:2;
+// quanto de cada dificuldade existe em cada tipo de pergunta: é o que faz a média bater com "erra"
+const parte=l=>[0,1,2].map(d=>l.filter(x=>difi(x)===d).length/l.length),PARTE={cidades:parte(GRANDES.map(c=>cid(c))),todas:parte(D.cidades.map(c=>cid(c,1)))};
+for(const[k,l]of[["capital",D.capitais],["silhueta",D.sil],["bandeira",D.paises]])PARTE[k]=[0,1,2].map(d=>l.filter(x=>(x.dif||0)===d).length/l.length);
+const chance=(q,nv)=>{const N=NIVEIS[nv],p=PARTE[q.tipo==="op"?q.pub.o:q.pub.sub?"todas":"cidades"];return Math.min(.95,N.erra*N.peso[difi(q)]/p.reduce((a,x,d)=>a+x*N.peso[d],0))};
+function robo(q,nv="medio"){const N=NIVEIS[nv],errou=Math.random()<chance(q,nv),ms=Math.min(7600,Math.max(1000,N.ms*(.9+.12*difi(q))*(errou?1.2:1)*Math.exp(normal()*.2)));
+ if(q.tipo==="op")return{ms,errou,o:errou?(q.certa+1+Math.floor(Math.random()*3))%4:q.certa};
+ const d=errou?N.longe[0]+Math.random()*(N.longe[1]-N.longe[0]):Math.min(N.longe[0]*.8,N.km*Math.exp(normal()*.5)),a=Math.random()*6.2832;
  const lat=q.alvo[1]+d*Math.sin(a)/111.3,lon=q.alvo[0]+d*Math.cos(a)/(111.3*Math.max(.3,Math.cos(q.alvo[1]*Math.PI/180)));
- const p=xy(q.tipo,lon,lat);return{ms,x:+p[0].toFixed(1),y:+p[1].toFixed(1)}}
+ const p=xy(q.tipo,lon,lat);return{ms,errou,x:+p[0].toFixed(1),y:+p[1].toFixed(1)}}
 // ---- apelidos sorteados (sem texto livre: nada para moderar)
 const BICHO=["Capivara","Onça","Tucano","Arara","Quati","Tatu","Jacaré","Boto","Sagui","Tamanduá","Calango","Bem-te-vi","Jabuti","Ariranha","Siriema","Lobo-guará","Preguiça","Carcará","Muriqui","Paca"];
 const JEITO=["Veloz","Feliz","Valente","Errante","Elegante","Gentil","Feroz","Audaz","Sagaz","Tenaz","Radiante","Imbatível","Confiante","Persistente","Genial","Fenomenal"];
@@ -72,4 +84,4 @@ function virada(dono,dia){dono=dono.slice();const ap={};for(const u in dia)if(di
 // ---- dados de exemplo (só no protótipo): um dia de duelos entre estados
 const PESO={SP:9,MG:6,RJ:5,BA:4,PR:4,RS:4,PE:3,CE:3,SC:3,GO:3,PA:2,DF:2,AM:2,ES:2,PB:2,RN:2,MA:2};
 function diaExemplo(){const r={};for(const u in D.ufs){const j=Math.round((8+Math.random()*22)*(PESO[u]||1)),f=.5+normal()*.09;r[u]=[j,Math.round(j*Math.min(.8,Math.max(.2,f)))]}return r}
-module.exports={D,T,N,MODOS,DE,BOTS,MIN,perguntas,corrige,gabarito,robo,apelido,apelidoOk,elo,aprov,inicio,virada,diaExemplo,sorte,normal,km,ll,xy,tempo,mira,BICHO,JEITO};
+module.exports={NIVEIS,chance,D,T,N,MODOS,DE,BOTS,MIN,perguntas,corrige,gabarito,robo,apelido,apelidoOk,elo,aprov,inicio,virada,diaExemplo,sorte,normal,km,ll,xy,tempo,mira,BICHO,JEITO};

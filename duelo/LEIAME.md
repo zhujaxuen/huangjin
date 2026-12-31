@@ -27,7 +27,8 @@ Nome provisório. Roda só neste computador e **não faz parte do site** (o `bui
 - A fila **não** separa por rating de propósito: se todos jogassem só com iguais, todo estado tenderia a 50% e o ranking não diria nada.
 - Guerra: às 21h, em cada divisa, o estado com melhor aproveitamento no dia avança. Mínimo de 10 duelos no dia, no máximo 8% do território perdido por noite, capital não cai, mapa novo todo mês.
 
-- Robô: nunca entra sozinho, só no botão "Treinar com um robô". O treino só mexe no ranking no protótipo; no site, não. Ele sabe a resposta e erra de propósito, por sorteio (`robo` em `motor.js`).
+- Robô: quatro níveis (decisão do usuário): Fácil erra 40% das perguntas, Médio 25%, Difícil 10%, Deus 5% (`NIVEIS` em `motor.js`). O Deus só erra nas difíceis, e nem sempre. Cada nível também responde mais rápido que o anterior, porque os pontos caem com o tempo. No mapa, "errar" é tocar longe.
+- O robô nunca entra sozinho nem se passa por gente: a pessoa escolhe em "Jogar contra o robô" ou na fila de espera, e o nome dele começa com "Robô". Nunca mexe no ranking nem na guerra (nem no protótipo). O placar da pessoa contra cada nível fica só no aparelho dela.
 
 ## O Brasil decide
 - Abre segunda à 0h e fecha domingo às 23h59 (Brasília). Voto, palpite sobre o próprio estado e só então o mapa. Um voto por jogador, sem troca. Menos de 20 votos ou empate = cinza.

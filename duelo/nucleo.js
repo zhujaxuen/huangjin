@@ -10,8 +10,8 @@ const MAXCON=60,MAXMSG=60;     // conexões por rede; mensagens por conexão a c
 const zero=()=>Object.fromEntries(UFS.map(u=>[u,[0,0]]));
 const letras=(n,abc)=>Array.from(crypto.getRandomValues(new Uint32Array(n)),x=>abc[x%abc.length]).join("");
 const dia=t=>new Date(t-FUSO).toISOString().slice(0,10),noite=t=>dia(t-21*H); // noite: o último dia que já passou das 21h de Brasília
-const BASE=site=>JSON.stringify({site:site?1:0,ufs:M.D.ufs,modos:M.MODOS,de:M.DE,hex:M.D.hex.map(h=>h.slice(0,5)),hexL:M.D.hexL,bicho:M.BICHO,jeito:M.JEITO});
-// tira do desenho da bandeira os nomes internos ("flag-icons-br"), que entregariam a resposta
+const BASE=site=>JSON.stringify({site:site?1:0,ufs:M.D.ufs,modos:M.MODOS,niveis:Object.fromEntries(Object.entries(M.NIVEIS).map(([k,x])=>[k,{n:x.n,erra:x.erra}])),de:M.DE,hex:M.D.hex.map(h=>h.slice(0,5)),hexL:M.D.hexL,bicho:M.BICHO,jeito:M.JEITO});
+// troca os nomes internos do desenho da bandeira, que poderiam entregar a resposta (src/flags já vem sem título nem comentários)
 function limpa(svg){let n=0;const t={};for(const m of svg.matchAll(/\bid="([^"]+)"/g))t[m[1]]=t[m[1]]||"a"+n++;return svg.replace(/\bid="([^"]+)"/g,(_,i)=>`id="${t[i]}"`).replace(/#([\w-]+)/g,(s,i)=>Object.hasOwn(t,i)?"#"+t[i]:s)}
 // rede de onde vem a conexão, embaralhada com um sal que muda toda semana: o endereço (IP) nunca é guardado
 async function redeDe(ip,sal){ip=String(ip||"").toLowerCase();const v4=ip.match(/^(?:::ffff:)?(\d+\.\d+\.\d+\.\d+)$/);let p=v4&&v4[1];
@@ -68,13 +68,13 @@ function cria({sql,site,rapido=1}){
  // ================= jogadores ligados
  const porId=new Map(),redes=new Map(),fila=[],salas=new Map(),figuras=new Map();
  const manda=(j,o)=>{if(j&&j.ws)j.ws.envia(JSON.stringify(o))},todos=o=>porId.forEach(j=>manda(j,o));
- const ficha=(j,m)=>({n:j.n,uf:j.uf,robo:j.robo?1:0,r:j.robo?j.r:eloDe(j,m)});
+ const ficha=(j,m)=>({n:j.n,uf:j.uf,robo:j.robo?1:0,nv:j.nv,r:j.robo?j.r:eloDe(j,m)});
  function sai(j){const i=fila.indexOf(j);if(i>=0)fila.splice(i,1);if(j.cod){salas.delete(j.cod);j.cod=null}if(j.convite){j.convite.espera=null;j.convite=null}if(j.espera){const o=j.espera;j.espera=null;o.convite=null;manda(o,{t:"sala-nao"})}}
  const solta=j=>{sai(j);if(j.duelo)j.duelo.largou(j)},some=j=>{clearTimeout(j.some);solta(j);if(porId.get(j.id)===j)porId.delete(j.id)};
- const novoRobo=(contra,modo)=>({robo:1,n:"Robô "+M.sorte(M.BOTS),uf:M.sorte(UFS.filter(u=>u!==contra.uf)),r:Math.max(1000,eloDe(contra,modo)-40+Math.floor(Math.random()*80))});
+ const novoRobo=(contra,nv)=>({robo:1,nv,n:"Robô "+M.sorte(M.BOTS),uf:M.sorte(UFS.filter(u=>u!==contra.uf)),r:M.NIVEIS[nv].r});
  const par=(a,b)=>"par:"+dia(agora())+":"+[a.id,b.id].sort().join("|");
  // por que este duelo não mexe no ranking (null = mexe)
- const semValor=(a,b)=>!site?null:a.robo||b.robo?"robo":a.rede===b.rede?"rede":usos(par(a,b))>=MAXPAR?"par":null;
+ const semValor=(a,b)=>a.robo||b.robo?"robo":!site?null:a.rede===b.rede?"rede":usos(par(a,b))>=MAXPAR?"par":null;
  // três ou mais acertos mais rápidos do que uma pessoa consegue ler e apertar
  const veloz=l=>l.filter(x=>x.ok?x.ms<450:x.km<=30&&x.ms<700).length>=3;
  // ================= duelos
@@ -87,7 +87,7 @@ function cria({sql,site,rapido=1}){
   prox(){this.i++;if(this.i>=M.N)return this.acaba();const q=this.q[this.i];this.r=[null,null];this.aberta=true;this.t0=agora();this.pub={...q.pub};
    if(q.pub.o!=="silhueta"&&q.cc){const k=letras(18,"abcdefghijkmnpqrstuvwxyz23456789");figuras.set(k,q.cc);setTimeout(()=>figuras.delete(k),30000);this.pub.img="/figura/"+k}
    this.cada(x=>{this.mede(x);manda(x,{t:"q",i:this.i,ms:M.T,tot:M.T,...this.pub})});
-   this.j.forEach((x,k)=>{if(x.robo){const r=M.robo(q);this["b"+k]=setTimeout(()=>this.responde(k,r),esp(r.ms))}});this.tm=setTimeout(()=>this.mostra(),esp(M.T+450))}
+   this.j.forEach((x,k)=>{if(x.robo){const r=M.robo(q,x.nv);this["b"+k]=setTimeout(()=>this.responde(k,r),esp(r.ms))}});this.tm=setTimeout(()=>this.mostra(),esp(M.T+450))}
   mede(x){x.tp=agora();manda(x,{t:"p"})} // mede a demora da internet de cada um, descontada do tempo de resposta (até 300 ms)
   chega(j,m){if(!this.aberta||m.i!==this.i||this.r[j.lado])return;const q=this.q[this.i],ms=Math.min(M.T,Math.max(0,(agora()-this.t0)*rapido-Math.min(300,j.rtt||0)));
    if(q.tipo==="op"){if(![0,1,2,3].includes(m.o))return;this.responde(j.lado,{ms,o:m.o})}
@@ -113,7 +113,7 @@ function cria({sql,site,rapido=1}){
    if(b){sai(a);sai(b);new Duelo(a,b,a.modo,semValor(a,b))}else if(esperou>10000&&!a.avisado){a.avisado=1;manda(a,{t:"ninguem"})}}if(fila.length)tf=setTimeout(junta,Math.max(40,esp(400)))}
  // ================= o que o navegador pode pedir
  const ACAO={
-  fila(j,m){if(!Object.hasOwn(M.MODOS,m.modo))return;solta(j);j.modo=m.modo;if(m.robo){const r=novoRobo(j,m.modo);return void new Duelo(j,r,m.modo,semValor(j,r))}j.desde=agora();j.avisado=0;fila.push(j);if(!tf)tf=setTimeout(junta,40)},
+  fila(j,m){if(!Object.hasOwn(M.MODOS,m.modo))return;solta(j);j.modo=m.modo;if(m.robo){const r=novoRobo(j,typeof m.nv==="string"&&Object.hasOwn(M.NIVEIS,m.nv)?m.nv:"medio");return void new Duelo(j,r,m.modo,semValor(j,r))}j.desde=agora();j.avisado=0;fila.push(j);if(!tf)tf=setTimeout(junta,40)},
   sair(j){solta(j)},
   criar(j,m){if(!Object.hasOwn(M.MODOS,m.modo))return;solta(j);let c;do c=letras(4,"ABCDEFGHJKLMNPQRSTUVWXYZ");while(salas.has(c));j.cod=c;j.modo=m.modo;salas.set(c,j);manda(j,{t:"sala",cod:c,modo:m.modo})},
   sala(j,m){const o=salas.get(String(m.cod).toUpperCase());if(!o||o===j||o.espera)return manda(j,{t:"sala-nao"});solta(j);if(!o.ws){o.espera=j;j.convite=o;return manda(j,{t:"espera"})}sai(o);new Duelo(o,j,o.modo,"amigo")},

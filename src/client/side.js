@@ -31,3 +31,7 @@ window.sideCont=()=>{const w=$("contw"),box=$("cont");if(!w||!box)return;let R=n
  w.hidden=!R.length;box.innerHTML="";$("contH").textContent=en?"Continue playing":"Continue jogando";
  R.forEach(x=>{const a=document.createElement("a");a.className="stat";a.href=x.u;const n=document.createElement("span"),b=document.createElement("b");n.textContent=String(x.n||"").split(/ — | \| /)[0];n.title=n.textContent;b.textContent=x.t?x.s+"/"+x.t:"🔥 "+x.s;a.append(n,b);box.appendChild(a)})};
 pod();search();sideRefresh();sideCont()})();
+
+// celular: barra de navegação embaixo (marca a seção atual) e lupa, que abre o menu já na busca
+(()=>{const b=document.querySelector(".bnav");if(!b)return;const p=location.pathname,L=[...b.querySelectorAll("a")].map(a=>[a,new URL(a.href).pathname]).filter(x=>p.startsWith(x[1])&&(p===x[1]||x[1].split("/").length>3||!/^\/(en\/|es\/|)$/.test(x[1]))).sort((x,y)=>y[1].length-x[1].length)[0];if(L){L[0].classList.add("on");L[0].setAttribute("aria-current","page")}
+const open=f=>{document.body.classList.add("open");const q=document.getElementById("q");if(f&&q){q.focus();document.getElementById("side").scrollTop=0}},m=document.getElementById("bmenu"),s=document.getElementById("msrch");if(m)m.onclick=()=>open(0);if(s)s.onclick=()=>open(1)})();

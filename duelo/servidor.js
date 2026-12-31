@@ -2,7 +2,7 @@
 // Sem dependências; só aceita conexões daqui (127.0.0.1). As regras ficam em nucleo.js, o mesmo código que roda na Cloudflare (worker.mjs).
 // SITE=1 liga o modo do site (sem exemplos, robô fora do ranking, travas). Placar: duelo/placar.db ou placar-site.db (fora do git).
 const http=require("http"),fs=require("fs"),path=require("path"),crypto=require("crypto"),{DatabaseSync}=require("node:sqlite"),N=require("./nucleo.js");
-const SITE=process.env.SITE==="1",PORTA=+process.env.PORT||8100,ARQ=process.env.PLACAR||path.join(__dirname,SITE?"placar-site.db":"placar.db"),PUB=path.join(__dirname,"publico"),FLAGS=path.join(__dirname,"../node_modules/flag-icons/flags/4x3");
+const SITE=process.env.SITE==="1",PORTA=+process.env.PORT||8100,ARQ=process.env.PLACAR||path.join(__dirname,SITE?"placar-site.db":"placar.db"),PUB=path.join(__dirname,"publico"),FLAGS=path.join(__dirname,"../src/flags");
 const RAPIDO=+process.env.RAPIDO||1; // testes: divide as esperas
 const db=new DatabaseSync(ARQ),prep={};db.exec("PRAGMA journal_mode=WAL;PRAGMA synchronous=NORMAL");
 const nucleo=N.cria({sql:(q,...p)=>(prep[q]=prep[q]||db.prepare(q)).all(...p),site:SITE,rapido:RAPIDO});

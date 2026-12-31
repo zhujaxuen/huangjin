@@ -18,9 +18,8 @@ const LIM=M.lim,CH=M.m==="c",LV=M.lives||3;
 const pool=()=>{if(CH)return shuf(all);const p=M.pool==="deus"?all.filter(r=>DEUS.has(r.cc)):all.filter(r=>r.diff===M.pool&&!DEUS.has(r.cc));return shuf(p).slice(0,M.n)};
 const sec=document.createElement("section");sec.id="fill";sec.className="sqgame";
 sec.innerHTML='<div class="top"><a class="link" id="fback"></a><div class="rec"><span id="fbl"></span> <b id="fbest">–</b></div></div><h1 id="ftitle"></h1>'+
- '<div class="fbar"><span class="fcount"><b id="fn">0</b>/<span id="ft"></span></span>'+(CH?'<span class="sqlv" id="sqlv"></span>':'')+'<span class="ftime" id="ftime"></span>'+(CH?'':'<button class="sm" id="fskip" type="button"></button>')+'<button class="sm" id="fgive" type="button"></button></div>'+
- '<p class="fhint" id="fhint"></p><div class="sqbox" id="sqbox"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path id="sqp"/></svg></div>'+
- (CH?'<div class="sqopts" id="sqopts"></div>':'<div class="fbar"><input id="fin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></div>')+'<div class="fend" id="fend" hidden></div>';
+ '<p class="fhint" id="fhint"></p><div class="fbar" id="fbar"><div class="fask">'+(CH?'<small id="sqlv"></small><b id="fqs"></b>':'<input id="fin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="done" spellcheck="false">')+'</div><div class="fst"><span class="fcount"><b id="fn">0</b><span id="ft"></span></span><span class="ftime" id="ftime"></span>'+(CH?'':'<button class="sm" id="fskip" type="button"></button>')+'<button class="sm" id="fgive" type="button"></button></div></div><div class="sqbox" id="sqbox"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path id="sqp"/></svg></div>'+
+ (CH?'<div class="sqopts" id="sqopts"></div>':'')+'<div class="fend" id="fend" hidden></div>';
 const host=$("sh");if(host)host.prepend(sec);else document.querySelector("main").prepend(sec);
 /* voltar: volta para a página anterior do site; sem ela, vai para Todos os jogos */{const a=$("fback");let r="";try{const x=new URL(document.referrer);if(x.origin===location.origin&&x.pathname!==location.pathname)r=x.href}catch(e){}a.href=r||U.games||U.home||"/";a.onclick=e=>{if(r&&history.length>1){e.preventDefault();history.back()}}}$("fback").textContent=s("back");$("ftitle").textContent=M.name[i];$("fgive").textContent=s("give");$("fbl").textContent=s("best")+":";$("fhint").textContent=s(CH?"hintC":"hintT");
 if(!CH){$("fin").placeholder=M.ph[i];$("fskip").textContent=s("skip")}
@@ -37,7 +36,7 @@ function show(){const r=Q[qi];p.setAttribute("d",r.d);p.removeAttribute("transfo
  if(CH){const near=shuf(all.filter(x=>x!==r&&x.cont===r.cont&&Math.abs(x.diff-r.diff)<2)),far=shuf(all.filter(x=>x!==r&&x.cont!==r.cont));
   const o=shuf([r].concat(near.slice(0,3)).concat(far).slice(0,4)),box=$("sqopts");box.innerHTML="";
   o.forEach(x=>{const e=document.createElement("button");e.type="button";e.className="sqopt";e.textContent=x.name;e.onclick=()=>pick(x,e);box.appendChild(e)})}
- else{$("fin").value="";$("fin").focus()}}
+ else{$("fin").value="";if(innerWidth>700||t0)$("fin").focus({preventScroll:true})}}
 function start(){if(!t0){t0=Date.now();tm=setInterval(tick,250);tick()}}
 function next(){qi++;if(qi>=Q.length)return finish("done");show()}
 function pick(x,btn){if(over)return;start();const r=Q[qi];const bs=[...document.querySelectorAll(".sqopt")];
@@ -55,8 +54,8 @@ function finish(why){if(over)return;over=true;clearInterval(tm);const sec=t0?Mat
  if(isRec){const q=document.createElement("p");q.textContent=s("rec");e.appendChild(q)}
  const g=document.createElement("div");g.className="sqres";res.forEach(([r,ok])=>{const c=document.createElement("figure");c.className=ok?"hit":"miss";c.innerHTML='<svg viewBox="0 0 1000 1000"><path d="'+r.d+'"/></svg><figcaption></figcaption>';c.querySelector("figcaption").textContent=r.name;g.appendChild(c);const sv=c.querySelector("svg"),pp=sv.firstChild,b=(()=>{svg.appendChild(pp);const bb=pp.getBBox();sv.appendChild(pp);return bb})(),w=Math.max(b.width,b.height)*1.1;sv.setAttribute("viewBox",[b.x+b.width/2-w/2,b.y+b.height/2-w/2,w,w].join(" "))});
  e.appendChild(g);
- const o=$("sqopts");if(o)o.hidden=true;const f=$("fin");if(f)f.parentNode.hidden=true;$("sqbox").hidden=true;$("fgive").hidden=true;const sk=$("fskip");if(sk)sk.hidden=true;
- if(window.MVXP&&t0){const p=document.createElement("p");p.className="xpline";p.textContent=MVXP.line(MVXP.play("sq-"+M.id,score,tot));e.insertBefore(p,g)}const b=document.createElement("button");b.className="sm";b.type="button";b.textContent=s("again");b.onclick=()=>location.reload();$("fgive").after(b);if(window.MVEND&&t0)MVEND.end(e,M.id,score,CH?0:tot,sec,M.name[i],res.map(x=>[x[0].cc,x[0].pt,x[0].en,x[1]]));e.hidden=false;showBest()}
+ const o=$("sqopts");if(o)o.hidden=true;const f=$("fin");if(f)f.hidden=true;$("sqbox").hidden=true;$("fgive").hidden=true;$("fbar").classList.add("over");{const a=document.querySelector(".fask"),d=document.createElement("b");a.innerHTML="";d.textContent=h.textContent.split(" · ")[0];a.appendChild(d)}const sk=$("fskip");if(sk)sk.hidden=true;
+ if(window.MVXP&&t0){const p=document.createElement("p");p.className="xpline";p.textContent=MVXP.line(MVXP.play("sq-"+M.id,score,tot));e.insertBefore(p,g)}const b=document.createElement("button");b.className="sm";b.id="fagain";b.type="button";b.textContent=s("again");b.onclick=()=>location.reload();$("fgive").after(b);if(window.MVEND&&t0)MVEND.end(e,M.id,score,CH?0:tot,sec,M.name[i],res.map(x=>[x[0].cc,x[0].pt,x[0].en,x[1]]));e.hidden=false;showBest()}
 $("fgive").onclick=()=>finish();if(!CH){$("fskip").onclick=skip;$("fin").addEventListener("input",()=>typed(false));$("fin").addEventListener("keydown",e=>{if(e.key!=="Enter")return;const v=key($("fin").value);if(v&&!over){const f=fuzzy(v,[Q[qi]]);if(f){typed(true);return}}if(!v)skip()})}
-Q=pool();qi=0;score=0;miss=0;over=false;res=[];t0=0;$("ft").textContent=CH?"∞":Q.length;$("ftime").textContent=fmt(LIM);lv();showBest();show();
+Q=pool();qi=0;score=0;miss=0;over=false;res=[];t0=0;$("ft").textContent=CH?"":"/"+Q.length;if(CH)$("fqs").textContent=i?"Which country is this?":"Que país é este?";$("ftime").textContent=fmt(LIM);lv();showBest();show();
 })();
